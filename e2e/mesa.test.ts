@@ -1,0 +1,279 @@
+import { randomUUID } from 'node:crypto';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { preview } from 'vite';
+import chromium from '@sparticuz/chromium';
+import { chromium as playwright, type Browser, type Page } from 'playwright-core';
+import { SignJWT } from 'jose';
+import { Miniflare } from 'miniflare';
+import { createFakeSupabase, type FakeSupabase } from '../test/support/supabase-fake';
+
+const host = '127.0.0.1';
+const jwtSecret = randomUUID();
+
+// Só as rotas usadas pela interface. O SDK continua responsável por armazenar a sessão.
+// Cada contexto recebe uma única identidade. Todas as consultas do navegador usam RLS.
+async function login(browser: Browser, sb: FakeSupabase, name: string) {
+  const email = name + '@example.invalid';
+  const password = randomUUID();
+  const id = randomUUID();
+  const token = await new SignJWT({ role: 'authenticated', email })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(id)
+    .setAudience('authenticated')
+    .setIssuer(sb.url + '/auth/v1')
+    .setExpirationTime('1h')
+    .sign(new TextEncoder().encode(jwtSecret));
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 640 },
+    isMobile: true,
+    hasTouch: true,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  context.setDefaultTimeout(8000);
+  let failCampaignDetails = name === 'mestre';
+  await context.route('**/*', async (route) => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin !== sb.url) return route.abort();
+    const path = url.pathname;
+    const post = req.method() === 'POST';
+    if ((path === '/auth/v1/signup' || path === '/auth/v1/token') && post) {
+      const body = req.postDataJSON();
+      if (body.email !== email || body.password !== password) return route.fulfill({ status: 401 });
+      if (path === '/auth/v1/signup') {
+        await sb.pg.query('insert into auth.users(id,email,raw_user_meta_data) values ($1,$2,$3)', [
+          id,
+          email,
+          JSON.stringify(body.data),
+        ]);
+        if (name === 'mestre') return route.fulfill({ json: { id, email, identities: [] } });
+      }
+      return route.fulfill({
+        json: {
+          access_token: token,
+          token_type: 'bearer',
+          expires_in: 3600,
+          refresh_token: randomUUID(),
+          user: { id, email, role: 'authenticated', app_metadata: {}, user_metadata: {} },
+        },
+      });
+    }
+    if (!path.startsWith('/rest/v1/')) return route.continue();
+    if (req.headers().authorization !== 'Bearer ' + token) return route.fulfill({ status: 401 });
+    const query = (sql: string, params: unknown[]) => sb.asUser(id, sql, params);
+    const filter = (key: string) => url.searchParams.get(key)?.replace(/^eq\./, '');
+    if (path === '/rest/v1/campaigns') {
+      if (post) {
+        const body = req.postDataJSON();
+        const [row] = await query('insert into campaigns(name,owner_id) values ($1,$2) returning id', [
+          body.name,
+          body.owner_id,
+        ]);
+        return route.fulfill({ json: row });
+      }
+      const key = filter('id');
+      if (key && failCampaignDetails) {
+        return route.fulfill({ status: 503, headers: { 'Retry-After': '0' }, json: { message: 'indisponível' } });
+      }
+      const rows = key
+        ? await query('select name,invite_code from campaigns where id=$1', [key])
+        : await query('select id,name,invite_code,owner_id from campaigns order by created_at desc', []);
+      return route.fulfill({ json: key ? rows[0] : rows });
+    }
+    if (path === '/rest/v1/campaign_members') {
+      const rows = await query(
+        `select m.user_id,m.role,m.revoked_at,json_build_object('display_name',p.display_name) profiles
+        from campaign_members m left join profiles p on p.id=m.user_id where m.campaign_id=$1`,
+        [filter('campaign_id')],
+      );
+      return route.fulfill({ json: rows });
+    }
+    if (path === '/rest/v1/rpc/join_campaign' && post) {
+      try {
+        const [row] = await query('select join_campaign($1) as id', [req.postDataJSON().p_invite_code]);
+        return route.fulfill({ json: row!.id });
+      } catch (error) {
+        if ((error as Error).message !== 'invalid_invite') throw error;
+        return route.fulfill({ status: 400, json: { message: 'invalid_invite', code: 'P0002' } });
+      }
+    }
+    return route.fulfill({ status: 404 });
+  });
+  const page = await context.newPage();
+  await page.goto(sb.url);
+  await page.getByRole('button', { name: /Cadastre-se/ }).click();
+  await page.getByLabel('Nome de exibição').fill(name);
+  await page.getByLabel('E-mail').fill(email);
+  await page.getByPlaceholder('Senha').fill(password);
+  await page.getByRole('button', { name: 'Criar conta' }).click();
+  if (name === 'mestre') {
+    await page.getByText(/Confirme pelo link/).waitFor();
+    await page.getByRole('button', { name: /Já tem conta/ }).click();
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  }
+  await page.getByPlaceholder('Código de convite').waitFor();
+  return { page, restoreCampaign: () => { failCampaignDetails = false; } };
+}
+
+async function send(page: Page, field: string, text: string) {
+  const input = page.getByPlaceholder(field);
+  await input.fill(text);
+  await input.press('Enter');
+  await page.getByText(text).waitFor();
+}
+
+it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas privadas', async () => {
+  const sb = await createFakeSupabase();
+  const workerPort = 18788;
+  sb.url = 'http://' + host + ':14173';
+  let browser: Browser | undefined;
+  let web: Awaited<ReturnType<typeof preview>> | undefined;
+  let mf: Miniflare | undefined;
+  try {
+    const start = () =>
+      new Miniflare({
+        host,
+        port: workerPort,
+        modules: true,
+        scriptPath: resolve('.wrangler/e2e/index.js'),
+        compatibilityDate: '2026-07-01',
+        durableObjects: { CAMPAIGN_ROOM: { className: 'CampaignRoom', useSQLite: true } },
+        bindings: {
+          ENVIRONMENT: 'test',
+          SUPABASE_URL: sb.url,
+          SUPABASE_PUBLISHABLE_KEY: 'test',
+          SUPABASE_SECRET_KEY: sb.secretKey,
+          SUPABASE_JWT_SECRET: jwtSecret,
+        },
+        outboundService: async (req) => {
+          if (new URL(req.url).origin !== sb.url) throw new Error('Destino externo bloqueado');
+          const res = await sb.fetch(req.url, {
+            method: req.method,
+            headers: Object.fromEntries(req.headers),
+            body: await req.text(),
+          });
+          return new Response(await res.text(), {
+            status: res.status,
+            headers: { 'content-type': 'application/json' },
+          }) as never;
+        },
+      });
+    mf = start();
+    await mf.ready;
+    web = await preview({
+      configFile: false,
+      logLevel: 'silent',
+      build: { outDir: 'dist/web' },
+      preview: {
+        host,
+        port: 14173,
+        strictPort: true,
+        proxy: { '/api': { target: 'http://' + host + ':' + workerPort, ws: true, changeOrigin: true } },
+      },
+    });
+    browser = await playwright.launch({
+      executablePath: await chromium.executablePath(),
+      args: ['--disable-gpu'],
+    });
+    const { page: master, restoreCampaign } = await login(browser, sb, 'mestre');
+    const { page: player } = await login(browser, sb, 'jogador');
+    await master.getByPlaceholder('Nome (ex.').fill('Tingen');
+    await master.getByRole('button', { name: /Criar \(/ }).click();
+    await master.getByText('ao vivo').waitFor();
+    await master
+      .getByRole('alert')
+      .filter({ hasText: /dados da campanha/ })
+      .waitFor({ timeout: 16000 });
+    restoreCampaign();
+    await master.getByRole('button', { name: 'Tentar novamente' }).click();
+    await master.getByRole('button', { name: 'Copiar convite' }).click();
+    await master.getByText('Convite copiado').waitFor();
+    const code = await master.evaluate(() => navigator.clipboard.readText());
+    expect(code).toBe(await master.locator('code').innerText());
+    const secret = 'Segredo ' + randomUUID();
+    let leaked = false;
+    player.on('websocket', (ws) =>
+      ws.on('framereceived', (frame) => {
+        if (String(frame.payload).includes(secret)) leaked = true;
+      }),
+    );
+    await master.getByText(/Copie o convite/).waitFor();
+    const invite = player.getByLabel('Código de convite');
+    await invite.fill('incorreto');
+    await invite.press('Enter');
+    await player
+      .getByRole('alert')
+      .filter({ hasText: /Código inválido/ })
+      .waitFor();
+    await invite.fill('  ' + code.toUpperCase() + '  ');
+    await player.getByRole('button', { name: 'Entrar', exact: true }).click();
+    await player.getByText('ao vivo').waitFor();
+    expect(player.url()).toBe(master.url());
+    await player.getByText(/O mestre vai criar/).waitFor();
+    await master.getByText(/Escolha o jogador no painel/).waitFor();
+    const ownerLabel = 'Quem controla a ficha?';
+    await master
+      .getByLabel(ownerLabel)
+      .locator('option')
+      .filter({ hasText: /^jogador$/ })
+      .waitFor({ state: 'attached' });
+    await send(master, 'Nova pista', 'Carta do mestre');
+    await player.getByText('Carta do mestre').waitFor();
+    await send(master, 'Segredo da trama', secret);
+    await player.getByText(/Jogador · evento #2/).waitFor();
+    await send(player, 'Nova pista', 'Resposta do jogador');
+    await master.getByText('Resposta do jogador').waitFor();
+    await master.getByText(/evento #3 · tudo salvo/).waitFor();
+    const rows = await sb.asService('select payload from campaign_events order by seq');
+    expect(rows).toHaveLength(3);
+    expect(JSON.stringify(rows[2])).toContain('Resposta do jogador');
+    // Um novo runtime sem estado de DO deve reconstruir a sala a partir do PostgreSQL.
+    await mf.dispose();
+    await player.getByText('reconectando…', { exact: true }).waitFor();
+    expect(await player.getByLabel('Nova pista ou anotação pública').isDisabled()).toBe(true);
+    mf = start();
+    await mf.ready;
+    await player.getByText('ao vivo').waitFor();
+    await master.getByText('ao vivo').waitFor();
+    await send(master, 'Nova pista', 'Depois da queda');
+    await player.getByText('Depois da queda').waitFor();
+    await master.getByText(/evento #4 · tudo salvo/).waitFor();
+    await player.reload();
+    await player.getByText('ao vivo').waitFor();
+    await player.getByText('Carta do mestre').waitFor();
+    await player.getByText('Resposta do jogador').waitFor();
+    expect(await player.getByText(secret).count()).toBe(0);
+    await player.getByText('Depois da queda').waitFor();
+    await master.reload();
+    await master.getByText(secret).waitFor();
+    expect(leaked).toBe(false);
+    const owner = master.getByLabel(ownerLabel);
+    await master.getByPlaceholder('Nome', { exact: true }).fill('Vidente de Tingen');
+    const create = master.getByRole('button', { name: 'Criar ficha' });
+    expect(await create.isDisabled()).toBe(true);
+    await owner.selectOption({ label: 'jogador' });
+    await create.click();
+    await player.getByText('Vidente de Tingen').waitFor();
+    await player.getByText(/Esta é sua ficha/).waitFor();
+    await player.getByLabel('Novo item').fill('Caderno');
+    await player.getByRole('button', { name: 'Adicionar' }).click();
+    await master.getByText(/Caderno ×1/).waitFor();
+    await player.getByText(/Caderno ×1/).waitFor();
+    for (const page of [master, player]) {
+      const layout = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        unlabeled: [...document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(
+          (el) => !el.labels?.length && !el.hasAttribute('aria-label'),
+        ).length,
+        small: [...document.querySelectorAll('button')].filter((el) => el.getBoundingClientRect().height < 44).length,
+      }));
+      expect(layout).toEqual({ width: 320, unlabeled: 0, small: 0 });
+    }
+  } finally {
+    await browser?.close();
+    await web?.close();
+    await mf?.dispose();
+    await sb.pg.close();
+  }
+});

@@ -1,0 +1,43 @@
+{
+  "name": "lotm-rpg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:web && wrangler dev --env local",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:worker": "wrangler deploy --env=\"\" --dry-run --outdir .wrangler/dist",
+    "build": "npm run build:web && npm run build:worker",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test:e2e": "npm run build:web && wrangler deploy --env local --dry-run --outdir .wrangler/e2e && vitest run --config e2e/vitest.config.ts",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "migrations:print": "cat supabase/migrations/*.sql",
+    "test:integration": "vitest run test/integration.test.ts",
+    "deploy:production": "npm run build:web && wrangler deploy --env=\"\"",
+    "db:test": "vitest run test/sql.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261019.1",
+    "@electric-sql/pglite": "^0.5.10",
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.5.2",
+    "miniflare": "^4.20260730.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "5.8",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.151.3"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
+    "jose": "^6.2.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "3.25"
+  }
+}
