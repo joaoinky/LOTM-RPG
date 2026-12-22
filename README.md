@@ -9,7 +9,7 @@ Crie a campanha, convide o grupo e escolha Vidente, Espectador, Insone ou invest
 
 ### Interface da mesa
 
-Use a barra de seções da sala com toque ou Tab e Enter. Os atalhos não trocam de campanha. [Direção visual e prévias locais](docs/VISUAL.md).
+A campanha abre na Cena. A barra de seções funciona com toque ou Tab e Enter. **Guia básico** abre uma página ilustrada com retorno à mesma seção. O mestre encontra o manual e o prompt no fim do guia da sala. Copiar o prompt não envia dados. O app não chama serviços de IA. [Direção visual e prévias locais](docs/VISUAL.md).
 
 ### Facções e contatos
 
@@ -17,13 +17,13 @@ Em uma sessão como mestre, abra **Conduzir facções**. Ative um modelo ou crie
 
 ### Acervo do mestre
 
-No painel do mestre, abra o acervo com spoilers, procure um registro e monte o cartão público para uma ficha. A consulta usa o Worker local ou hospedado. O arquivo de referência fica fora do bundle da interface. Veja a [auditoria do Livro 1 e suas pendências](docs/ACERVO.md) antes de assumir que uma classificação foi confirmada. O guia inclui apenas a versão e a cobertura do acervo.
+Em **Acervo**, abra o catálogo com spoilers, procure um registro e monte o cartão público para uma ficha. A consulta usa o Worker local ou hospedado. O arquivo de referência fica fora do bundle da interface. Veja a [auditoria do Livro 1 e suas pendências](docs/ACERVO.md) antes de assumir que uma classificação foi confirmada. O guia inclui apenas a versão e a cobertura do acervo.
 
 ### Como atualizar as regras
 
 1. Na mesma mudança, ajuste a versão e os dados de [rules.json](src/shared/rules.json), as validações, a interface e as regressões. As fichas e o servidor usam essa fonte para os Caminhos e o número de marcas.
 2. Revise os exemplos, fontes, política de spoilers e procedimentos em [MESTRE.md](docs/MESTRE.md) e [IA-FONTE.md](docs/IA-FONTE.md). Atualize o protocolo se houver eventos novos.
-3. Rode `npm run guides`, revise e inclua os dois guias juntos. Edite as fichas em `rules.json`. O gerador atualiza o bloco entre os marcadores `cards` do guia humano e acrescenta à versão um identificador derivado do conteúdo das regras. Rode `npm run check` e `npm run test:e2e`. A verificação compara o pacote inteiro com as fontes. A revisão humana continua necessária para detectar regras alteradas apenas no código.
+3. Rode `npm run guides`, revise e inclua os dois guias e o arquivo gerado `src/worker/manuals.json` juntos. Revise também os passos ilustrados em `src/web/Guide.tsx`. Edite as fichas em `rules.json`. O gerador atualiza o bloco entre os marcadores `cards` do guia humano e acrescenta à versão um identificador derivado do conteúdo das regras. Rode `npm run check` e `npm run test:e2e`. A verificação compara o pacote inteiro com as fontes. A revisão humana continua necessária para detectar regras alteradas apenas no código.
 
 
 RPG de mesa presencial (Lord of the Mysteries): cada participante usa o próprio celular/computador.

@@ -1,3 +1,4 @@
+import manuals from './manuals.json';
 import factions from './factions.json';
 import artifacts from './artifacts.json';
 // Worker HTTP: API + encaminhamento para o Durable Object da campanha.
@@ -61,6 +62,12 @@ async function route(req: Request, env: Env): Promise<Response> {
     const campaignId = parts[2];
     if (!UUID_RE.test(campaignId)) throw new HttpError(400, 'bad_request', 'id de campanha inválido');
     const sub = parts.slice(3).join('/');
+
+    if ((sub === 'manual' || sub === 'prompt') && req.method === 'GET') {
+      const {membership} = await requireMember(env,req,campaignId);
+      if (membership.role !== 'master') throw new HttpError(403,'forbidden','material reservado ao mestre');
+      return json({text:manuals[sub]});
+    }
 
     if ((sub === 'artifacts' || sub === 'factions') && req.method === 'GET') {
       const { membership } = await requireMember(env, req, campaignId);

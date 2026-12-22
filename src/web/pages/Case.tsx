@@ -75,6 +75,7 @@ function Field({
 
 export function CaseFile({ state: s, master, act }: { state: SessionState; master: boolean; act: Act }) {
   const session = s.session ?? 1;
+  const [desk,setDesk]=useState('Grupo');
   return (
     <section className="case-file">
       <h2>Dossiê · sessão {session}</h2>
@@ -90,8 +91,12 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
           {s.pressure.label} · {s.pressure.step}/4</span> <progress aria-label="Pressão" max={4} value={s.pressure.step} />
         </p>
       )}
+      {master && <div className="switch" role="group" aria-label="Área do dossiê">
+        {['Grupo','Pistas privadas','Ritmo da mesa'].map(key=>
+          <button key={key} aria-pressed={desk===key} onClick={()=>setDesk(key)}>{key}</button>)}
+      </div>}
       <div className="grid2">
-        <div className="card paper">
+        <div hidden={desk!=='Grupo'} className="card paper">
           <h3>Pistas reveladas</h3>
           {!s.clues?.length && <span className="muted">O mestre compartilha as pistas descobertas aqui.</span>}
           {s.clues?.map((c) => (
@@ -102,7 +107,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
             </article>
           ))}
         </div>
-        <div className="card">
+        <div hidden={desk!=='Grupo'} className="card">
           <h3>Hipóteses do grupo</h3>
           {!s.theories?.length && <small className="muted">Qual detalhe ainda não se encaixa?</small>}
           {s.theories?.map((t) => <p key={t.id}>{t.body}</p>)}
@@ -111,7 +116,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
           </Entry>
         </div>
         {master && (
-          <div className="card secret">
+          <div hidden={desk!=='Pistas privadas'} className="card secret wide">
             <h3>Pistas privadas do mestre</h3>
             <Entry
               label="Guardar pista privada"
@@ -139,7 +144,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
           </div>
         )}
         {master && (
-          <div className="card">
+          <div hidden={desk!=='Ritmo da mesa'} className="card wide">
             <h3>Ritmo da mesa</h3>
             <Entry
               key={JSON.stringify(s.pressure)}

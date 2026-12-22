@@ -50,3 +50,7 @@ Para novos artefatos, `item.add` exige `artifact` com `effect`, `cost` e `contai
 ## Facções
 
 GET /api/campaigns/:id/factions exige mestre ativo da campanha e responde sem cache. faction.move exige revisão 0 na criação ou a revisão vigente para editar. faction.moved tem visibilidade master. A projeção pública omite factions e moves (últimos 60 movimentos). faction.publish verifica a revisão e gera um comunicado público independente, sem referência ao ID privado. faction.reply registra até 12 propostas distintas por oferta. faction.settle é exclusivo do mestre e fecha a oferta. Publicações são históricas. Respostas e consequências não alteram fichas. As coleções são opcionais em checkpoints antigos. O catálogo é carregado em memória só na consulta do mestre.
+
+## Guias
+
+O fragmento `#/c/{id}/{seção}/guia` pertence ao cliente. Mudar de seção não abre outra conexão. A autorização é feita no Worker a cada GET em `/api/campaigns/:id/manual` ou `/api/campaigns/:id/prompt`. Ambos exigem mestre ativo, retornam JSON com texto estático e Cache-Control no-store. Não há campanha embutida no documento. Nenhuma migração SQL nova. O repositório contém documentação pública com spoilers, independente dos controles da aplicação.

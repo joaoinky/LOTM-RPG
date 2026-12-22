@@ -14,7 +14,8 @@ async function previewShot(page:Page, name:string, width=1360, selector?:string)
   await page.setViewportSize({width,height:width<500?844:920});
   await page.evaluate(()=>window.scrollTo(0,0));
   if(selector) await page.locator(selector).first().evaluate(el=>el.scrollIntoView());
-  await page.screenshot({path:'/tmp/lotm-visual-preview/'+name+'.png',animations:'disabled'});
+  await page.evaluate(async()=>{for(const img of document.images) if(img.getClientRects().length) await img.decode()});
+  await page.screenshot({path:'/tmp/lotm-capitulos/'+name+'.png',animations:'disabled',mask:[page.locator('.meta code')]});
   await page.setViewportSize({width:320,height:640});
 }
 
@@ -113,7 +114,7 @@ async function login(browser: Browser, sb: FakeSupabase, name: string) {
   const page = await context.newPage();
   await page.goto(sb.url);
   await page.getByRole('button', { name: /Cadastre-se/ }).waitFor();
-  if(name==='mestre') await previewShot(page,'entrada');
+  if(name==='mestre') { await previewShot(page,'entrada');await help(page,'Entrada'); }
   await page.getByRole('button', { name: /Cadastre-se/ }).click();
   await page.getByLabel('Nome de exibição').fill(name);
   await page.getByLabel('E-mail').fill(email);
@@ -125,12 +126,30 @@ async function login(browser: Browser, sb: FakeSupabase, name: string) {
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   }
   await page.getByPlaceholder('Código de convite').waitFor();
+  if(name==='mestre') {await help(page,'Campanhas');await previewShot(page,'campanhas');}
   return {
     page,
     restoreCampaign: () => {
       failCampaignDetails = false;
     },
   };
+}
+
+async function section(page:Page,name:string){
+  const link=page.getByRole('navigation').getByRole('link',{name,exact:true});
+  await link.click();
+  await page.locator('h1.page-title').filter({hasText:name}).waitFor();
+  expect(await page.locator('.room-content > :visible').count()).toBe(1);
+}
+
+async function help(page:Page,name:string){
+  await page.getByRole('link',{name:'Guia básico',exact:true}).click();
+  await page.locator('.quick h1').filter({hasText:name}).waitFor();
+  expect(await page.locator('.quick li svg').count()).toBeGreaterThanOrEqual(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+  await previewShot(page,'guia-'+name,390);
+  await page.locator('.quick .primary').click();
+  await page.locator('.quick').waitFor({state:'hidden'});
 }
 
 async function send(page: Page, field: string, text: string) {
@@ -230,16 +249,37 @@ async function runRoom(factions:boolean) {
     await player.getByRole('button', { name: 'Entrar', exact: true }).click();
     await player.getByText('ao vivo').waitFor();
     expect(player.url()).toBe(master.url());
+    const roomUrl=player.url().replace(/\/cena$/,'');
+    await help(player,'Cena');
+    await player.goto(roomUrl+'/acervo/guia/prompt');
+    await player.reload();
+    await player.locator('.quick h1').filter({hasText:'Cena'}).waitFor();
+    await player.waitForURL('**/cena/guia');
+    expect(await player.locator('.reference,.quick aside').count()).toBe(0);
+    await player.locator('.quick .primary').click();
+    await master.locator('.help-link').click();
+    await master.getByRole('link',{name:'Manual do mestre'}).click();
+    await master.getByLabel('Capítulo').waitFor();
+    await master.locator('.quick .return').click();
+    await master.getByRole('link',{name:'Prompt portátil'}).click();
+    await master.getByRole('button',{name:'Copiar prompt'}).click();
+    const copied=await master.evaluate(()=>navigator.clipboard.readText());
+    expect(copied).toContain('Conduzir a primeira investigação');
+    expect(copied).not.toContain(code);
+    await master.locator('.quick .return').click();
+    await master.locator('.quick .primary').click();
     await player.getByText(/O mestre vai criar/).waitFor();
     await master.getByText(/Escolha o jogador no painel/).waitFor();
     if (factions) {
       for (const file of readdirSync('dist/web/assets')) {
         if (file.endsWith('.js')) {
           const bundle=readFileSync(resolve('dist/web/assets',file),'utf8');
-          expect(bundle.includes('Falcões Noturnos')||bundle.includes('Twilight Hermit Order')).toBe(false);
+          expect(bundle.includes('Conduzir a primeira investigação')||bundle.includes('Falcões Noturnos')||bundle.includes('Twilight Hermit Order')).toBe(false);
         }
       }
       const click=(page:Page,name:string)=>page.getByRole('button',{name,exact:true}).click();
+      await section(master,'Facções');
+      await help(master,'Facções');
       await click(master,'Conduzir facções');
       await click(master,'Consultar facções do Livro 1');
       const model=master.getByLabel('Modelo de facção');
@@ -264,7 +304,9 @@ async function runRoom(factions:boolean) {
       await master.getByLabel('Texto para o grupo').fill('Perícia independente');
       await master.getByLabel('Custo do favor').fill('Ceder o original');
       await click(master,'Publicar no mural');
+      await section(player,'Facções');
       await player.getByText(/Ceder o original/).waitFor();
+      await previewShot(player,'oferta',390);
       await player.getByLabel('Aceitar, recusar ou negociar?').fill('Entregar uma cópia');
       await click(player,'Propor ao grupo');
       await master.getByText(/Entregar uma cópia/).waitFor();
@@ -286,11 +328,15 @@ async function runRoom(factions:boolean) {
       .locator('option')
       .filter({ hasText: /^jogador$/ })
       .waitFor({ state: 'attached' });
+    await section(master,'Fatos');await section(player,'Fatos');
     await send(master, 'Nova pista', 'A aprendiz não voltou para casa.');
     await player.getByText('A aprendiz não voltou para casa.').waitFor();
+    await section(master,'Painel do mestre');
+    await master.getByRole('button',{name:'Notas secretas',exact:true}).click();
     await send(master, 'Segredo da trama', secret);
     await player.getByText(/Jogador · evento #2/).waitFor();
     await send(player, 'Nova pista', 'Há duas marcas de tinta no bilhete.');
+    await section(master,'Fatos');
     await master.getByText('Há duas marcas de tinta no bilhete.').waitFor();
     await master.getByText(/evento #3 · tudo salvo/).waitFor();
     const rows = await sb.asService('select payload from campaign_events order by seq');
@@ -314,44 +360,64 @@ async function runRoom(factions:boolean) {
     expect(await player.getByText(secret).count()).toBe(0);
     await player.getByText('A oficina ainda está iluminada.').waitFor();
     await master.reload();
+    await section(master,'Painel do mestre');
+    await master.getByRole('button',{name:'Notas secretas',exact:true}).click();
     await master.getByText(secret).waitFor();
+    await section(master,'Dossiê');await section(player,'Dossiê');
     expect(leaked).toBe(false);
     master.on('dialog', (dialog) => void dialog.accept());
     const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
     const clue = 'O relógio saltou das 00h12 para as 00h14. A tinta do segundo carimbo ainda está fresca.';
+    await press(master,'Pistas privadas');
     await master.getByLabel('Título da pista').fill('Bilhete');
     await master.getByLabel('Origem').fill('Estação');
     await master.getByLabel('Texto da pista').fill(clue);
+    await help(master,'Dossiê');
+    expect(await master.getByLabel('Texto da pista').inputValue()).toBe(clue);
     await press(master, 'Guardar pista privada');
     await player.getByText(/evento #5/).waitFor();
+    await player.reload();
+    await player.getByText('ao vivo').waitFor();
+    expect(await player.content()).not.toContain(clue);
     expect(await player.getByText(clue).count()).toBe(0);
     await press(master, 'Revelar ao grupo');
     await player.getByText(clue).waitFor();
     await player.getByLabel('O que pode explicar').fill('E se a estação inteira perdeu um minuto?');
     await press(player, 'Propor hipótese');
+    await press(master,'Grupo');
     await master.getByText('E se a estação inteira perdeu um minuto?').waitFor();
+    await press(master,'Ritmo da mesa');
     await master.getByLabel('O que acontece ao completar').fill('O turno fecha');
     await master.getByLabel('Pressão de 0').fill('2');
     await press(master, 'Atualizar pressão');
     await player.getByText(/O turno fecha · 2/).waitFor();
     const owner = master.getByLabel(ownerLabel);
+    await section(master,'Painel do mestre');
+    await press(master,'Personagem');
     await master.getByLabel('Caminho inicial').selectOption('Vidente');
     await master.getByPlaceholder('Nome', { exact: true }).fill('Elias Morel');
     const create = master.getByRole('button', { name: 'Criar ficha' });
     expect(await create.isDisabled()).toBe(true);
     await owner.selectOption({ label: 'jogador' });
     await create.click();
+    await section(player,'Fichas');
     await player.getByText('Elias Morel').waitFor();
     await player.getByText(/Esta é sua ficha/).waitFor();
     expect(await player.getByText('Palhaço · Sequência 8').count()).toBe(0);
-    await player.getByRole('button',{name:'Fichas',exact:true}).focus();
+    await help(player,'Fichas');
+    await previewShot(player,'ficha');
+    await player.getByRole('link',{name:'Dossiê',exact:true}).focus();
     await player.keyboard.press('Enter');
-    expect(await player.locator('.roster').evaluate(el=>el===document.activeElement)).toBe(true);
-    await player.getByRole('button',{name:'Dossiê',exact:true}).click();
-    expect(await player.locator('.case-file').evaluate(el=>el===document.activeElement)).toBe(true);
+    await player.locator('h1.page-title:focus').filter({hasText:'Dossiê'}).waitFor();
+    await previewShot(player,'dossie');
+    await section(player,'Cena');
     await previewShot(player,'mesa');
     await previewShot(player,'celular',390);
-    await previewShot(master,'mestre',1360,'.case-file');
+    await section(master,'Dossiê');
+    await previewShot(master,'mestre');
+    await section(master,'Cena');
+    await previewShot(master,'cena-mestre');
+    await section(master,'Dossiê');
     for (const page of [master,player]) {
       for (const width of [320,390,768,1024,1360]) {
         await page.setViewportSize({width,height:844});
@@ -359,15 +425,17 @@ async function runRoom(factions:boolean) {
       }
       await page.setViewportSize({width:320,height:640});
     }
-    await master.getByRole('button',{name:'Painel do mestre',exact:true}).click();
-    expect(await master.locator('.master').evaluate(el=>el===document.activeElement)).toBe(true);
+    await section(master,'Fichas');await section(player,'Fichas');
     await player.getByLabel('Novo item').fill('Caderno');
     await player.getByRole('button', { name: 'Adicionar' }).click();
     await master.getByText(/Caderno ×1/).waitFor();
     await player.getByText(/Caderno ×1/).waitFor();
     for (const session of [1, 2, 3]) {
+      await section(master,'Dossiê');await section(player,'Dossiê');
       if (session > 1) await press(master, 'Iniciar sessão ' + session);
       await player.getByText('Dossiê · sessão ' + session).waitFor();
+      await section(master,'Fichas');await section(player,'Fichas');
+      await press(player,'Atuação e avanço');await press(master,'Atuação e avanço');
       await player.getByLabel('Situação inédita').fill(['Guarita', 'Oficina', 'Saguão'][session - 1]!);
       await player
         .getByLabel('O que fiz e o que mudou')
@@ -378,15 +446,18 @@ async function runRoom(factions:boolean) {
       await press(master, 'Confirmar marca');
       await player.getByText('Digestão da 9 · ' + session + '/3').waitFor();
     }
+    await press(master,'Inventário');
     await master.getByLabel('Novo item').fill('Lote da oficina');
     await master.getByLabel('Raridade').selectOption('rare');
     await press(master, 'Adicionar');
+    await press(master,'Atuação e avanço');
     await master.getByLabel('Fonte da fórmula').fill('Arquivo conferido');
     await master.getByLabel('Lote de componentes').selectOption({ label: 'Lote da oficina ×1' });
     await press(master, 'Verificar preparo');
     await press(master, 'Consumir lote e avançar para 8');
     const checkPowers = async () => {
       await player.getByText('ao vivo').waitFor();
+      await press(player,'Atuação e avanço');
       const card = player.locator('.char');
       await card.getByRole('heading', { name: 'Palhaço · Sequência 8' }).waitFor({ state: 'visible' });
       await card.getByText(/Descreva como você recupera o equilíbrio/).waitFor({ state: 'visible' });
@@ -397,8 +468,10 @@ async function runRoom(factions:boolean) {
     await master.getByText(/evento #21 · tudo salvo/).waitFor();
     await player.reload();
     await checkPowers();
+    await section(player,'Dossiê');
     await player.getByText(clue).waitFor();
     await player.getByText('E se a estação inteira perdeu um minuto?').waitFor();
+    await section(player,'Fichas');
     await player.getByText(/Marca confirmada · Evidência independente 3/).waitFor();
     expect(
       await player
@@ -407,12 +480,13 @@ async function runRoom(factions:boolean) {
         .count(),
     ).toBe(0);
     expect(leaked).toBe(false);
+    await press(player,'Inventário');
     const archive = master.locator('.archive');
     expect(await player.locator('.archive').count()).toBe(0);
     expect(await archive.getByLabel('Buscar no acervo').count()).toBe(0);
     const before = await player.locator('.inv li').count();
-    await press(master, 'Acervo');
-    expect(await archive.evaluate(el=>el===document.activeElement)).toBe(true);
+    await section(master,'Acervo');
+    await help(master,'Acervo');
     await press(master, 'Abrir acervo com spoilers');
     const search = archive.getByLabel('Buscar no acervo');
     const select = archive.getByLabel(/Registro do acervo/);
@@ -453,6 +527,7 @@ async function runRoom(factions:boolean) {
     for (const hidden of ['lotm-antigonus', 'Antigonus Family Puppet', 'Os próprios guardas', 'wiki.gg', 'duplas'])
       expect(persisted).not.toContain(hidden);
     await press(master, 'Fechar acervo');
+    await section(master,'Fichas');await press(master,'Inventário');
     await master.getByLabel('Novo item').fill('Lanterna da lacuna');
     await master.getByLabel('Raridade').selectOption('artifact');
     await master.getByLabel('Efeito do artefato').fill('Mostra pegadas');
@@ -469,7 +544,7 @@ async function runRoom(factions:boolean) {
         unlabeled: [...document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(
           (el) => !el.labels?.length && !el.hasAttribute('aria-label'),
         ).length,
-        small: [...document.querySelectorAll('button')].filter((el) => el.getBoundingClientRect().height < 44).length,
+        small: [...document.querySelectorAll('button')].filter((el) => el.getClientRects().length && el.getBoundingClientRect().height < 44).length,
       }));
       expect(layout).toEqual({ width: 320, unlabeled: 0, small: 0 });
     }

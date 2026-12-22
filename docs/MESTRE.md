@@ -4,7 +4,11 @@
 
 ## Orientação na sala
 
-A barra de seções leva o foco ao **Dossiê**, às **Fichas** e aos **Fatos** sem fechar os formulários. Pelo teclado, use Tab e Enter. A seta para cima retorna ao cabeçalho. A seta junto ao nome volta às campanhas. No celular a ficha vem depois do registro do grupo, então use **Fichas** para ir direto ao inventário. **Facções** aparece para jogadores após a primeira publicação. **Painel do mestre** e **Acervo** são atalhos exclusivos do mestre.
+Abra **Cena** para conferir o último fato, o prazo e quem está presente. **Fatos** guarda o registro público. Use **Dossiê → Grupo** para comparar provas e hipóteses, **Pistas privadas** para preparar a próxima revelação e **Ritmo da mesa** para ajustar a pressão ou passar de sessão.
+
+Em **Fichas**, selecione o personagem e alterne entre **Inventário** e **Atuação e avanço**. Use **Painel do mestre** para criar personagens, escrever notas secretas ou conferir participantes. **Facções** aparece ao jogador após a primeira publicação. **Acervo** é exclusivo do mestre.
+
+Em qualquer seção, **Guia básico** abre instruções ilustradas. Volte pelo nome da seção. O link **← Campanhas** sai da sala. Para abrir este manual ou copiar o prompt, entre na sala como mestre e procure os links reservados no fim do guia. Não projete essas telas. Copiar não envia texto nem inclui dados da campanha.
 
 Papel claro identifica uma pista revelada ou um despacho público. Confira também o título. Mantenha os cartões de pistas privadas e notas secretas fora da projeção. O instrumento de pressão repete o valor textual de zero a quatro, sem mudar a regra.
 
@@ -31,7 +35,7 @@ Em **Conduzir facções**, consulte os modelos ou escreva uma célula da mesa. C
 
 ## Consultar uma peça sem revelar a solução
 
-Em **Painel do mestre**, escolha **Abrir acervo com spoilers** apenas em uma tela privada. Busque nome, variante ou código e filtre por grau e fonte. A consulta não altera o inventário. Grau mede perigo. A classificação do índice pode ser provisória. Uma menção no romance não valida cada poder atribuído. Em caso de dúvida, mantenha o efeito desconhecido.
+Em **Acervo**, escolha **Abrir acervo com spoilers** apenas em uma tela privada. Busque nome, variante ou código e filtre por grau e fonte. A consulta não altera o inventário. Grau mede perigo. A classificação do índice pode ser provisória. Uma menção no romance não valida cada poder atribuído. Em caso de dúvida, mantenha o efeito desconhecido.
 
 Para atribuir, escolha uma ficha, escreva o nome público e copie ou adapte separadamente poder, preço e contenção. Leia os três campos antes de confirmar. Campos vazios recebem avisos neutros. Todos os participantes verão o cartão e seu histórico. Quando a identidade for uma surpresa, use um nome de cena. Exemplo de adaptação — “Peça da estação”, “retarda o movimento”, “a escolta também corre risco”, “mantenham contato com um observador”. O resto fica nas notas privadas. Uma peça de grau 0 pode motivar o resgate de um custodiante sem passar às mãos dos jogadores. Anuncie riscos antes da decisão.
 

@@ -1,4 +1,6 @@
-import { Imprint, Index } from '../Identity';
+import { Guide, HelpLink, titles, type Topic } from '../Guide';
+import { Herald } from '../Etching';
+import { Imprint } from '../Identity';
 import { Factions } from './Factions';
 import { Catalog } from './Catalog';
 import rules from '../../shared/rules.json';
@@ -42,7 +44,7 @@ const STATUS_LABEL: Record<string, string> = {
   stopped: 'desconectado',
 };
 
-export function RoomPage({ campaignId, session }: { campaignId: string; session: Session }) {
+export function RoomPage({ campaignId, session, area, help, kind }: { campaignId: string; session: Session; area:string;help:boolean;kind?:string }) {
   const { client } = useClient(campaignId);
   const [members, setMembers] = useState<Member[]>([]);
   const [campaign, setCampaign] = useState<{ name: string; invite_code: string } | null>(null);
@@ -102,20 +104,40 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
   const itemsOf = (cid: string) => Object.values(s.items).filter((i) => i.characterId === cid);
   const unsaved = client.seq - client.lastPersistedSeq;
 
-  return (
-    <main className="page room">
-      <div className="sky"><Imprint/>
-      <header className="bar">
-        <a aria-label="Voltar às campanhas" href="#/" className="ghost">
-          ←
-        </a>
-        <h1>{campaign?.name ?? 'Campanha'}</h1>
-        <span role="status" className={`pill ${client.status}`}>
-          {STATUS_LABEL[client.status]}
-        </span>
-      </header></div>
+  const root = '#/c/'+campaignId;
+  const links:Topic[]=['cena','dossie','fichas','fatos'];
+  if(isMaster || s.dispatches?.length) links.push('faccoes');
+  if(isMaster) links.push('painel','acervo');
+  const page=links.find(k=>k===area)??'cena';
+  const base=root+'/'+page;
+  const [chosen,choose]=useState('');
+  const current=chars.find(c=>c.id===chosen)??chars.find(c=>c.ownerId===me)??chars[0];
+  const next = isMaster && !chars.length ? 'painel' : s.clues?.length?'dossie':'fatos';
+  const latest=s.log.at(-1);
+  const update=s.dispatches?.[0];
+  useEffect(()=>{
+    if(client.status==='live' && (page!==area || (kind && !isMaster)))
+      location.replace(base+(help?'/guia':''));
+  },[client.status,base,help,kind,area,page,isMaster]);
+  useEffect(()=>{
+    window.scrollTo(0,0);
+    const title=document.querySelector<HTMLElement>(help?'.quick':'.page-title');
+    if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+  },[help,page,kind]);
+  return <>
+    {help && <Guide topic={page} base={base} master={isMaster && client.status==='live'} campaignId={campaignId} kind={kind}/>}
+    <main hidden={help} className="page room">
+      <header className="cabinet">
+        <a href="#/" aria-label="Voltar às campanhas"><Imprint/><span className="back-home">← Campanhas</span></a>
+        <strong>{campaign?.name??'Campanha'}</strong>
+        <span role="status" className={`pill ${client.status}`}>{STATUS_LABEL[client.status]}</span>
+        <HelpLink base={base}/>
+      </header>
+      <nav className="chapters" aria-label="Seções da mesa">
+        {links.map(k=><a key={k} href={root+'/'+k} aria-current={page===k?'page':undefined}>{titles[k]}</a>)}
+      </nav>
       <div className="meta muted">
-        <strong className="role">{!client.role ? 'Conectando' : isMaster ? 'Mestre' : 'Jogador'}</strong> · evento #{client.seq} ·{' '}
+        {!client.role ? 'Conectando' : isMaster ? 'Mestre' : 'Jogador'} · evento #{client.seq} ·{' '}
         {client.status !== 'live'
           ? 'aguardando conexão'
           : client.pending.size
@@ -124,7 +146,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
               ? `${unsaved} alteração(ões) aguardando o banco`
               : 'tudo salvo'}
         {client.persistWarning && <span className="warn"> · {client.persistWarning}</span>}
-        {isMaster && campaign && (
+        {isMaster && campaign && page==='cena' && (
           <>
             {' '}
             · convite: <code>{campaign.invite_code}</code>{' '}
@@ -169,8 +191,29 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
         </p>
       )}
 
-      <Index master={isMaster} mural={isMaster || !!s.dispatches?.length} />
-      <fieldset className="room-content" disabled={client.status !== 'live'}>
+      <div className={'folio folio-'+page}>
+        <aside className="frontispiece">
+          <Herald key={page} motif={page}/>
+          <small>{isMaster?'Mestre':'Jogador'} · sessão {s.session??1}</small>
+          <h1 className="page-title">{titles[page]}</h1>
+          {page!=='cena' && <a className="return" href={root+'/cena'}>← Voltar à cena</a>}
+        </aside>
+        <fieldset className="room-content" disabled={client.status !== 'live'}>
+        {page==='cena' && <div className="scene">
+          <small>{s.pressure?'Pressão da cena':'Em andamento'}</small>
+          <h2>{s.pressure?.label??campaign?.name??'Início da sessão'}</h2>
+          {s.pressure && <p className="pressure"><progress max={4} value={s.pressure.step} aria-label="Pressão"/> {s.pressure.step}/4 {s.pressure.step===4?'· Pressão máxima':''}</p>}
+          {latest && <blockquote><small>Último fato · {nameOf(latest.authorId)}</small>{latest.body.slice(0,220)}{latest.body.length>220 && "…"}</blockquote>}
+          {!chars.length ? <p>{isMaster ? (members.some(m=>m.role==='player'&&!m.revoked_at)
+            ?'Escolha o jogador no painel do mestre e crie a primeira ficha.'
+            :'Copie o convite e envie ao grupo. Prepare uma ficha enquanto espera.')
+            :'O mestre vai criar sua ficha. Você já pode registrar uma observação.'}</p>
+            : !latest && <p>{isMaster?'Descreva a primeira cena e pergunte o que o grupo quer investigar.':'O que chamou sua atenção? Conte ao grupo o que quer investigar.'}</p>}
+          <div className="actions">
+            <a className="primary" href={root+'/'+next}>{next==='painel'?'Criar personagem':next==='dossie'?'Examinar pistas':'Registrar um fato'}</a>
+            <a href={root+'/'+(next==='fatos'?'dossie':'fatos')}>{next==='fatos'?'Abrir dossiê':'Ver fatos'}</a>
+          </div>
+          {update && <a className="news" href={root+'/faccoes'}>{update.category} · {update.alias} →</a>}
         <section className="present">
           <h2>Presentes</h2>
           <ul className="chips">
@@ -182,9 +225,11 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           </ul>
         </section>
 
-        <div className="investigation">
+        </div>}
+        <div hidden={page!=='dossie'}>
           <CaseFile state={s} master={isMaster} act={act} />
-        <section className="record">
+        </div>
+        <div hidden={page!=='fatos'}><section className="record">
           <h2>Fatos observados · registro do grupo</h2>
           {!s.log.length && <p className="muted">Registre algo que todos viram ou ouviram. Sugira explicações no dossiê.</p>}
           <ul className="log">
@@ -197,22 +242,13 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           <TextForm placeholder="Nova pista ou anotação pública" onSubmit={(body) => act({ kind: 'log.add', body })} />
         </section>
         </div>
-        <section className="roster">
-          <h2>Personagens</h2>
-          {client.status === 'live' && isMaster && !chars.length && (
-            <p className="guide">
-              {members.some((m) => m.role === 'player' && !m.revoked_at)
-                ? 'Escolha o jogador no painel do mestre e crie a primeira ficha.'
-                : 'Copie o convite e envie ao grupo. Quando alguém entrar, escolha essa pessoa ao criar a ficha.'}
-            </p>
-          )}
-          {client.status === 'live' && !isMaster && !chars.some((c) => c.ownerId === me) && (
-            <p className="guide">
-              O mestre vai criar sua ficha. Enquanto isso, registre uma pista abaixo para toda a mesa.
-            </p>
-          )}
+        <section hidden={page!=='fichas'} className="roster">
+          {!current && <p>{isMaster?<a href={root+'/painel'}>Criar a primeira ficha</a>:'O mestre ainda não criou fichas.'}</p>}
+          {chars.length>1 && <label>Personagem<select value={current?.id} onChange={e=>choose(e.target.value)}>
+            {chars.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+          </select></label>}
           <div className="cards">
-            {chars.map((c) => (
+            {chars.filter(c=>c===current).map((c) => (
               <CharacterCard
                 key={c.id}
                 session={s.session ?? 1}
@@ -228,8 +264,9 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           </div>
         </section>
 
-        <Factions key={campaignId} state={s} master={isMaster} act={act} />
-        {isMaster && (
+        <div hidden={page!=='faccoes'}><Factions key={campaignId} state={s} master={isMaster} act={act} /></div>
+        {isMaster && <div hidden={page!=='acervo'}><Catalog key={campaignId} campaignId={campaignId} chars={chars} act={act}/></div>}
+        {isMaster && <div hidden={page!=='painel'}>
           <MasterPanel
             client={client}
             members={members}
@@ -239,11 +276,11 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
             campaignId={campaignId}
             onToast={setToast}
           />
-        )}
-
+        </div>}
       </fieldset>
+      </div>
     </main>
-  );
+  </>;
 }
 
 function CharacterCard(props: {
@@ -259,6 +296,7 @@ function CharacterCard(props: {
   const { c, items, canEdit, isMaster, act } = props;
   const upd = (changes: { hp?: number; sanity?: number }) =>
     act({ kind: 'character.update', characterId: c.id, changes, expectedVersion: c.version });
+  const [journal,setJournal]=useState(false);
   return (
     <article className="card char">
       <h3>
@@ -288,7 +326,11 @@ function CharacterCard(props: {
           ))}
         </p>
       )}
-      <h4>Inventário</h4>
+      <div className="switch">
+        <button type="button" aria-pressed={!journal} onClick={()=>setJournal(false)}>Inventário</button>
+        <button type="button" aria-pressed={journal} onClick={()=>setJournal(true)}>Atuação e avanço</button>
+      </div>
+      <div hidden={journal}>
       <ul className="inv">
         {items.map((it) => (
           <li key={it.id} className={it.rarity}>
@@ -339,7 +381,8 @@ function CharacterCard(props: {
         ))}
       </ul>
       {canEdit && <AddItem characterId={c.id} allowRare={isMaster} act={act} />}
-      <Journal c={c} items={items} master={isMaster} canEdit={canEdit} act={act} session={props.session} />
+      </div>
+      <div hidden={!journal}><Journal c={c} items={items} master={isMaster} canEdit={canEdit} act={act} session={props.session} /></div>
     </article>
   );
 }
@@ -507,12 +550,16 @@ function MasterPanel(props: {
   const [creating, setCreating] = useState(false);
   const [owner, setOwner] = useState('');
   const [hp, setHp] = useState(10);
+  const [desk,setDesk]=useState('Criar ficha');
   const players = members.filter((m) => m.role === 'player' && !m.revoked_at);
 
   return (
     <section className="master">
-      <h2>Painel do mestre</h2>
-      <form
+      <div className="switch wide" role="group" aria-label="Preparação">
+        {['Criar ficha','Notas secretas','Participantes'].map(key=>
+          <button key={key} aria-pressed={desk===key} onClick={()=>setDesk(key)}>{key==='Criar ficha'?'Personagem':key}</button>)}
+      </div>
+      <form hidden={desk!=='Criar ficha'}
         className="card"
         onSubmit={async (e) => {
           e.preventDefault();
@@ -576,7 +623,7 @@ function MasterPanel(props: {
         </button>
       </form>
 
-      <div className="card secret">
+      <div hidden={desk!=='Notas secretas'} className="card secret">
         <h3>Notas secretas (só você recebe)</h3>
         {!client.state.masterNotes.length && <p className="muted">Anote motivos ocultos e preparativos da próxima cena.</p>}
         <ul>
@@ -590,7 +637,7 @@ function MasterPanel(props: {
         />
       </div>
 
-      <div className="card">
+      <div hidden={desk!=='Participantes'} className="card">
         <h3>Participantes</h3>
         {!players.length && <p className="muted">Os jogadores aparecem aqui ao entrar com o convite.</p>}
         <ul>
@@ -615,7 +662,7 @@ function MasterPanel(props: {
           ))}
         </ul>
       </div>
-      <Catalog key={props.campaignId} campaignId={props.campaignId} chars={chars} act={act}/>
+
     </section>
   );
 }

@@ -14,19 +14,3 @@ export function Seal() {
 export function Imprint() {
   return <div className="imprint"><Seal/><div>Mesa LOTM<small>Arquivo de Tingen</small></div></div>;
 }
-
-export function Index({master, mural}:{master:boolean; mural:boolean}) {
-  const links = [['case-file','Dossiê'],['roster','Fichas'],['record','Fatos']];
-  if(mural) links.push(['factions','Facções']);
-  if(master) links.push(['master','Painel do mestre'],['archive','Acervo']);
-  return <nav className="index" aria-label="Seções da mesa">
-    {links.map(([key,title])=><button key={key} type="button" onClick={()=>{
-      const target=document.querySelector<HTMLElement>('.room-content .'+key);
-      if(!target) return;
-      target.tabIndex=-1;
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:'start'});
-    }}>{title}</button>)}
-    <button aria-label="Voltar ao início" onClick={()=>{document.querySelector<HTMLElement>('.bar a')?.focus();window.scrollTo(0,0)}}>↑</button>
-  </nav>;
-}

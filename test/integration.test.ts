@@ -119,6 +119,21 @@ afterAll(async () => {
 });
 
 describe('Worker + Durable Object (workerd)', () => {
+  it.each(['manual','prompt'])('protege %s inclusive entre campanhas', async (kind) => {
+    const other = await sb.createUser(kind+'@example.invalid');
+    const [row] = await sb.asUser<{id:string}>(other,
+      "insert into campaigns(name,owner_id) values ('Outra',$1) returning id",[other]);
+    const url = (id:string)=>base+'/api/campaigns/'+id+'/'+kind;
+    const read = async (user:string,c=seed.campaignId)=>fetch(url(c),
+      {headers:{authorization:'Bearer '+await token(user)}});
+    expect((await fetch(url(seed.campaignId))).status).toBe(401);
+    expect((await read(seed.playerIds[0]!)).status).toBe(403);
+    expect((await read(seed.masterId,row!.id)).status).toBe(403);
+    const res=await read(seed.masterId);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect((await res.json()).text).toContain('Conduzir a primeira investigação');
+  });
+
   it('restringe facções ao mestre daquela campanha', async () => {
     const other = await sb.createUser('other-master@example.invalid');
     const [campaign] = await sb.asUser<{id:string}>(other,
