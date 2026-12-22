@@ -79,12 +79,19 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
     <section className="case-file">
       <h2>Dossiê · sessão {session}</h2>
       {s.pressure && (
-        <p role="status">
-          {s.pressure.label} · {s.pressure.step}/4 <progress aria-label="Pressão" max={4} value={s.pressure.step} />
+        <p className="instrument" role="status">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#13212a" stroke="currentColor"/>
+            <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="1 5.02"/>
+            <path d="M32 39 29 32 32 11 35 32Z" fill="#ff8472" transform={'rotate('+ (s.pressure.step*60-120) +' 32 32)'}/>
+            <circle cx="32" cy="32" r="3" fill="currentColor"/>
+          </svg>
+          <span><small>{s.pressure.step===4?'Pressão máxima':'Pressão da cena'}</small>
+          {s.pressure.label} · {s.pressure.step}/4</span> <progress aria-label="Pressão" max={4} value={s.pressure.step} />
         </p>
       )}
       <div className="grid2">
-        <div className="card">
+        <div className="card paper">
           <h3>Pistas reveladas</h3>
           {!s.clues?.length && <span className="muted">O mestre compartilha as pistas descobertas aqui.</span>}
           {s.clues?.map((c) => (
@@ -97,6 +104,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
         </div>
         <div className="card">
           <h3>Hipóteses do grupo</h3>
+          {!s.theories?.length && <small className="muted">Qual detalhe ainda não se encaixa?</small>}
           {s.theories?.map((t) => <p key={t.id}>{t.body}</p>)}
           <Entry label="Propor hipótese" submit={(r) => act({ kind: 'case.theory', body: r('body') })}>
             <Field long name="body" label="O que pode explicar as pistas?" />

@@ -1,3 +1,4 @@
+import { Imprint } from '../Identity';
 import { useState, type FormEvent } from 'react';
 import { getSupabase } from '../api';
 
@@ -42,9 +43,9 @@ export function AuthPage() {
   }
 
   return (
-    <main className="center">
+    <main className="center foyer"><div className="entrance"><Imprint/>
       <form className="card auth" onSubmit={submit}>
-        <h1>Mesa LOTM</h1>
+        <h1>{mode==='up'?'Criar conta':'Entrar na mesa'}</h1>
         <p className="muted">Entre ou crie uma conta para abrir uma campanha ou usar o convite do mestre.</p>
         {mode === 'up' && (
           <input
@@ -96,6 +97,6 @@ export function AuthPage() {
           </p>
         )}
       </form>
-    </main>
+    </div></main>
   );
 }

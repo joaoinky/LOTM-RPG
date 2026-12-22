@@ -2,6 +2,12 @@
 
 **Leitura reservada ao mestre.** Há spoilers leves do sistema de poções e a solução do caso original abaixo. Você consegue conduzir a sessão com esta página, lápis e papel. Se usar a Mesa, deixe a tela do mestre fora da projeção e abra uma conta de jogador para exibir informações públicas.
 
+## Orientação na sala
+
+A barra de seções leva o foco ao **Dossiê**, às **Fichas** e aos **Fatos** sem fechar os formulários. Pelo teclado, use Tab e Enter. A seta para cima retorna ao cabeçalho. A seta junto ao nome volta às campanhas. No celular a ficha vem depois do registro do grupo, então use **Fichas** para ir direto ao inventário. **Facções** aparece para jogadores após a primeira publicação. **Painel do mestre** e **Acervo** são atalhos exclusivos do mestre.
+
+Papel claro identifica uma pista revelada ou um despacho público. Confira também o título. Mantenha os cartões de pistas privadas e notas secretas fora da projeção. O instrumento de pressão repete o valor textual de zero a quatro, sem mudar a regra.
+
 ## Antes da mesa
 
 1. Combinem o limite de leitura ou episódios. Na dúvida, use só os nomes iniciais, sem identidades, destinos, entidades ou revelações futuras. Pergunte sobre temas proibidos, o que deve ficar fora de cena e um sinal para pausar ou voltar sem justificar. Para reduzir o horror, troque o desaparecimento por uma mensagem presa no tempo.

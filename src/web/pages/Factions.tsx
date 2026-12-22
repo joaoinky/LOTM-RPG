@@ -141,6 +141,7 @@ export function Factions(props:Props) {
   if(!master&&!state.dispatches?.length) return null;
   return <section className="factions">
     <h2>Facções e contatos</h2>
+    {master && !state.dispatches?.length && <p className="muted">O mural está vazio. Ative uma facção em segredo e publique um comunicado quando quiser.</p>}
     {master && <PrivatePanel {...props}/>}
     {state.dispatches?.map(d=><article className="card dispatch" key={d.id}>
       <strong>{d.category} · {d.alias}</strong>

@@ -1,3 +1,4 @@
+import { Imprint, Index } from '../Identity';
 import { Factions } from './Factions';
 import { Catalog } from './Catalog';
 import rules from '../../shared/rules.json';
@@ -102,7 +103,8 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
   const unsaved = client.seq - client.lastPersistedSeq;
 
   return (
-    <main className="page">
+    <main className="page room">
+      <div className="sky"><Imprint/>
       <header className="bar">
         <a aria-label="Voltar às campanhas" href="#/" className="ghost">
           ←
@@ -111,9 +113,9 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
         <span role="status" className={`pill ${client.status}`}>
           {STATUS_LABEL[client.status]}
         </span>
-      </header>
+      </header></div>
       <div className="meta muted">
-        {!client.role ? 'Conectando' : isMaster ? 'Mestre' : 'Jogador'} · evento #{client.seq} ·{' '}
+        <strong className="role">{!client.role ? 'Conectando' : isMaster ? 'Mestre' : 'Jogador'}</strong> · evento #{client.seq} ·{' '}
         {client.status !== 'live'
           ? 'aguardando conexão'
           : client.pending.size
@@ -167,8 +169,9 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
         </p>
       )}
 
+      <Index master={isMaster} mural={isMaster || !!s.dispatches?.length} />
       <fieldset className="room-content" disabled={client.status !== 'live'}>
-        <section>
+        <section className="present">
           <h2>Presentes</h2>
           <ul className="chips">
             {client.presence.map((p) => (
@@ -179,7 +182,22 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           </ul>
         </section>
 
-        <section>
+        <div className="investigation">
+          <CaseFile state={s} master={isMaster} act={act} />
+        <section className="record">
+          <h2>Fatos observados · registro do grupo</h2>
+          {!s.log.length && <p className="muted">Registre algo que todos viram ou ouviram. Sugira explicações no dossiê.</p>}
+          <ul className="log">
+            {s.log.map((l) => (
+              <li key={l.id}>
+                <b>{nameOf(l.authorId)}:</b> {l.body}
+              </li>
+            ))}
+          </ul>
+          <TextForm placeholder="Nova pista ou anotação pública" onSubmit={(body) => act({ kind: 'log.add', body })} />
+        </section>
+        </div>
+        <section className="roster">
           <h2>Personagens</h2>
           {client.status === 'live' && isMaster && !chars.length && (
             <p className="guide">
@@ -211,7 +229,6 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
         </section>
 
         <Factions key={campaignId} state={s} master={isMaster} act={act} />
-        <CaseFile state={s} master={isMaster} act={act} />
         {isMaster && (
           <MasterPanel
             client={client}
@@ -224,17 +241,6 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           />
         )}
 
-        <section>
-          <h2>Fatos observados · registro do grupo</h2>
-          <ul className="log">
-            {s.log.map((l) => (
-              <li key={l.id}>
-                <b>{nameOf(l.authorId)}:</b> {l.body}
-              </li>
-            ))}
-          </ul>
-          <TextForm placeholder="Nova pista ou anotação pública" onSubmit={(body) => act({ kind: 'log.add', body })} />
-        </section>
       </fieldset>
     </main>
   );
@@ -570,9 +576,9 @@ function MasterPanel(props: {
         </button>
       </form>
 
-      <Catalog key={props.campaignId} campaignId={props.campaignId} chars={chars} act={act}/>
       <div className="card secret">
         <h3>Notas secretas (só você recebe)</h3>
+        {!client.state.masterNotes.length && <p className="muted">Anote motivos ocultos e preparativos da próxima cena.</p>}
         <ul>
           {client.state.masterNotes.map((n) => (
             <li key={n.id}>{n.body}</li>
@@ -586,6 +592,7 @@ function MasterPanel(props: {
 
       <div className="card">
         <h3>Participantes</h3>
+        {!players.length && <p className="muted">Os jogadores aparecem aqui ao entrar com o convite.</p>}
         <ul>
           {players.map((p) => (
             <li key={p.user_id} className="row">
@@ -608,6 +615,7 @@ function MasterPanel(props: {
           ))}
         </ul>
       </div>
+      <Catalog key={props.campaignId} campaignId={props.campaignId} chars={chars} act={act}/>
     </section>
   );
 }

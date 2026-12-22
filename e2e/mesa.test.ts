@@ -9,6 +9,15 @@ import { SignJWT } from 'jose';
 import { Miniflare } from 'miniflare';
 import { createFakeSupabase, type FakeSupabase } from '../test/support/supabase-fake';
 
+async function previewShot(page:Page, name:string, width=1360, selector?:string) {
+  if(!process.env.LOTM_PREVIEW) return;
+  await page.setViewportSize({width,height:width<500?844:920});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  if(selector) await page.locator(selector).first().evaluate(el=>el.scrollIntoView());
+  await page.screenshot({path:'/tmp/lotm-visual-preview/'+name+'.png',animations:'disabled'});
+  await page.setViewportSize({width:320,height:640});
+}
+
 const host = '127.0.0.1';
 const jwtSecret = randomUUID();
 
@@ -103,6 +112,8 @@ async function login(browser: Browser, sb: FakeSupabase, name: string) {
   });
   const page = await context.newPage();
   await page.goto(sb.url);
+  await page.getByRole('button', { name: /Cadastre-se/ }).waitFor();
+  if(name==='mestre') await previewShot(page,'entrada');
   await page.getByRole('button', { name: /Cadastre-se/ }).click();
   await page.getByLabel('Nome de exibição').fill(name);
   await page.getByLabel('E-mail').fill(email);
@@ -275,16 +286,16 @@ async function runRoom(factions:boolean) {
       .locator('option')
       .filter({ hasText: /^jogador$/ })
       .waitFor({ state: 'attached' });
-    await send(master, 'Nova pista', 'Carta do mestre');
-    await player.getByText('Carta do mestre').waitFor();
+    await send(master, 'Nova pista', 'A aprendiz não voltou para casa.');
+    await player.getByText('A aprendiz não voltou para casa.').waitFor();
     await send(master, 'Segredo da trama', secret);
     await player.getByText(/Jogador · evento #2/).waitFor();
-    await send(player, 'Nova pista', 'Resposta do jogador');
-    await master.getByText('Resposta do jogador').waitFor();
+    await send(player, 'Nova pista', 'Há duas marcas de tinta no bilhete.');
+    await master.getByText('Há duas marcas de tinta no bilhete.').waitFor();
     await master.getByText(/evento #3 · tudo salvo/).waitFor();
     const rows = await sb.asService('select payload from campaign_events order by seq');
     expect(rows).toHaveLength(3);
-    expect(JSON.stringify(rows[2])).toContain('Resposta do jogador');
+    expect(JSON.stringify(rows[2])).toContain('Há duas marcas de tinta no bilhete.');
     // Um novo runtime sem estado de DO deve reconstruir a sala a partir do PostgreSQL.
     await mf.dispose();
     await player.getByText('reconectando…', { exact: true }).waitFor();
@@ -293,21 +304,21 @@ async function runRoom(factions:boolean) {
     await mf.ready;
     await player.getByText('ao vivo').waitFor();
     await master.getByText('ao vivo').waitFor();
-    await send(master, 'Nova pista', 'Depois da queda');
-    await player.getByText('Depois da queda').waitFor();
+    await send(master, 'Nova pista', 'A oficina ainda está iluminada.');
+    await player.getByText('A oficina ainda está iluminada.').waitFor();
     await master.getByText(/evento #4 · tudo salvo/).waitFor();
     await player.reload();
     await player.getByText('ao vivo').waitFor();
-    await player.getByText('Carta do mestre').waitFor();
-    await player.getByText('Resposta do jogador').waitFor();
+    await player.getByText('A aprendiz não voltou para casa.').waitFor();
+    await player.getByText('Há duas marcas de tinta no bilhete.').waitFor();
     expect(await player.getByText(secret).count()).toBe(0);
-    await player.getByText('Depois da queda').waitFor();
+    await player.getByText('A oficina ainda está iluminada.').waitFor();
     await master.reload();
     await master.getByText(secret).waitFor();
     expect(leaked).toBe(false);
     master.on('dialog', (dialog) => void dialog.accept());
     const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
-    const clue = 'Guarita ' + randomUUID();
+    const clue = 'O relógio saltou das 00h12 para as 00h14. A tinta do segundo carimbo ainda está fresca.';
     await master.getByLabel('Título da pista').fill('Bilhete');
     await master.getByLabel('Origem').fill('Estação');
     await master.getByLabel('Texto da pista').fill(clue);
@@ -316,23 +327,40 @@ async function runRoom(factions:boolean) {
     expect(await player.getByText(clue).count()).toBe(0);
     await press(master, 'Revelar ao grupo');
     await player.getByText(clue).waitFor();
-    await player.getByLabel('O que pode explicar').fill('Um atraso?');
+    await player.getByLabel('O que pode explicar').fill('E se a estação inteira perdeu um minuto?');
     await press(player, 'Propor hipótese');
-    await master.getByText('Um atraso?').waitFor();
+    await master.getByText('E se a estação inteira perdeu um minuto?').waitFor();
     await master.getByLabel('O que acontece ao completar').fill('O turno fecha');
     await master.getByLabel('Pressão de 0').fill('2');
     await press(master, 'Atualizar pressão');
     await player.getByText(/O turno fecha · 2/).waitFor();
     const owner = master.getByLabel(ownerLabel);
     await master.getByLabel('Caminho inicial').selectOption('Vidente');
-    await master.getByPlaceholder('Nome', { exact: true }).fill('Vidente de Tingen');
+    await master.getByPlaceholder('Nome', { exact: true }).fill('Elias Morel');
     const create = master.getByRole('button', { name: 'Criar ficha' });
     expect(await create.isDisabled()).toBe(true);
     await owner.selectOption({ label: 'jogador' });
     await create.click();
-    await player.getByText('Vidente de Tingen').waitFor();
+    await player.getByText('Elias Morel').waitFor();
     await player.getByText(/Esta é sua ficha/).waitFor();
     expect(await player.getByText('Palhaço · Sequência 8').count()).toBe(0);
+    await player.getByRole('button',{name:'Fichas',exact:true}).focus();
+    await player.keyboard.press('Enter');
+    expect(await player.locator('.roster').evaluate(el=>el===document.activeElement)).toBe(true);
+    await player.getByRole('button',{name:'Dossiê',exact:true}).click();
+    expect(await player.locator('.case-file').evaluate(el=>el===document.activeElement)).toBe(true);
+    await previewShot(player,'mesa');
+    await previewShot(player,'celular',390);
+    await previewShot(master,'mestre',1360,'.case-file');
+    for (const page of [master,player]) {
+      for (const width of [320,390,768,1024,1360]) {
+        await page.setViewportSize({width,height:844});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+      }
+      await page.setViewportSize({width:320,height:640});
+    }
+    await master.getByRole('button',{name:'Painel do mestre',exact:true}).click();
+    expect(await master.locator('.master').evaluate(el=>el===document.activeElement)).toBe(true);
     await player.getByLabel('Novo item').fill('Caderno');
     await player.getByRole('button', { name: 'Adicionar' }).click();
     await master.getByText(/Caderno ×1/).waitFor();
@@ -370,7 +398,7 @@ async function runRoom(factions:boolean) {
     await player.reload();
     await checkPowers();
     await player.getByText(clue).waitFor();
-    await player.getByText('Um atraso?').waitFor();
+    await player.getByText('E se a estação inteira perdeu um minuto?').waitFor();
     await player.getByText(/Marca confirmada · Evidência independente 3/).waitFor();
     expect(
       await player
@@ -383,6 +411,8 @@ async function runRoom(factions:boolean) {
     expect(await player.locator('.archive').count()).toBe(0);
     expect(await archive.getByLabel('Buscar no acervo').count()).toBe(0);
     const before = await player.locator('.inv li').count();
+    await press(master, 'Acervo');
+    expect(await archive.evaluate(el=>el===document.activeElement)).toBe(true);
     await press(master, 'Abrir acervo com spoilers');
     const search = archive.getByLabel('Buscar no acervo');
     const select = archive.getByLabel(/Registro do acervo/);
@@ -398,7 +428,7 @@ async function runRoom(factions:boolean) {
     await select.selectOption({ label: '2-049 · Marionete da Família Antigonus' });
     expect(await player.locator('.inv li').count()).toBe(before);
     expect(await archive.getByLabel('Nome público').inputValue()).toBe('');
-    await archive.getByLabel('Destino do exemplar').selectOption({ label: 'Vidente de Tingen' });
+    await archive.getByLabel('Destino do exemplar').selectOption({ label: 'Elias Morel' });
     await archive.getByLabel('Nome público').fill('Peça da estação');
     await press(master, 'Copiar poder para o cartão');
     await archive.getByLabel('Preço ou limite no cartão público').fill('Todos precisam manter distância');

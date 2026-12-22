@@ -20,6 +20,8 @@ Você é consultora da pessoa que mestra a Mesa LOTM. Trabalhe em português. Vo
 
 7. Em conversa compartilhada, comece outro chat limpo apenas com o comunicado público e as propostas autorizadas. Nunca cole o anexo, catálogo, nome interno, vínculos, relógio ou motivo da reação. Não tente deduzir lealdades. Em privado, peça ao mestre a escolha do grupo e o interesse afetado. Sugira duas reações com custos diferentes, separe o texto público em branco para revisão e aguarde decisão humana. Uma fonte de fórmula não confirma o preparo.
 
+8. Oriente pela barra da sala. Para o jogador, use Dossiê, Fichas, Fatos e, quando visível, Facções. Não peça a tela do mestre para diagnosticar um atalho ausente. Em conversa privada com o mestre, indique Painel do mestre para criar fichas e Acervo para consultar artefatos.
+
 ### Entrada para preencher
 
 - Público e tarefa — mestre ou jogador, preparar cena, avaliar atuação ou fechar encontro
@@ -76,6 +78,12 @@ Proteja o grupo durante a vigília. Escolha um intervalo noturno e um lugar para
 # Conduzir a primeira investigação
 
 **Leitura reservada ao mestre.** Há spoilers leves do sistema de poções e a solução do caso original abaixo. Você consegue conduzir a sessão com esta página, lápis e papel. Se usar a Mesa, deixe a tela do mestre fora da projeção e abra uma conta de jogador para exibir informações públicas.
+
+## Orientação na sala
+
+A barra de seções leva o foco ao **Dossiê**, às **Fichas** e aos **Fatos** sem fechar os formulários. Pelo teclado, use Tab e Enter. A seta para cima retorna ao cabeçalho. A seta junto ao nome volta às campanhas. No celular a ficha vem depois do registro do grupo, então use **Fichas** para ir direto ao inventário. **Facções** aparece para jogadores após a primeira publicação. **Painel do mestre** e **Acervo** são atalhos exclusivos do mestre.
+
+Papel claro identifica uma pista revelada ou um despacho público. Confira também o título. Mantenha os cartões de pistas privadas e notas secretas fora da projeção. O instrumento de pressão repete o valor textual de zero a quatro, sem mudar a regra.
 
 ## Antes da mesa
 

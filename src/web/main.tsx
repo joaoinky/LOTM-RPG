@@ -6,6 +6,7 @@ import { AuthPage } from './pages/Auth';
 import { CampaignsPage } from './pages/Campaigns';
 import { RoomPage } from './pages/Room';
 import './styles.css';
+import './identity.css';
 
 function useRoute() {
   const [hash, setHash] = useState(location.hash);

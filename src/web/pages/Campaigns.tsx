@@ -1,3 +1,4 @@
+import { Imprint } from '../Identity';
 import { useEffect, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from '../api';
@@ -70,13 +71,13 @@ export function CampaignsPage({ session }: { session: Session }) {
   }
 
   return (
-    <main className="page">
+    <main className="page library"><div className="sky"><Imprint/>
       <header className="bar">
         <h1>Campanhas</h1>
         <button className="ghost" onClick={async () => (await getSupabase()).auth.signOut()}>
           Sair
         </button>
-      </header>
+      </header></div>
       {msg && (
         <p role="alert" className="error">
           {msg} <button onClick={load}>Tentar novamente</button>
