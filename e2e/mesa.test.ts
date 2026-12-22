@@ -327,6 +327,50 @@ it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas p
         .count(),
     ).toBe(0);
     expect(leaked).toBe(false);
+    const archive = master.locator('.archive');
+    expect(await player.locator('.archive').count()).toBe(0);
+    expect(await archive.getByLabel('Buscar no acervo').count()).toBe(0);
+    const before = await player.locator('.inv li').count();
+    await press(master, 'Abrir acervo com spoilers');
+    const search = archive.getByLabel('Buscar no acervo');
+    const select = archive.getByLabel(/Registro do acervo/);
+    await search.fill('3-0271');
+    await select.selectOption({ index: 1 });
+    await archive.getByText(/Também grafado 3-0271/).waitFor();
+    await search.fill('2-125');
+    await select.selectOption({ index: 1 });
+    expect(await archive.getByText('Atribuir exemplar').count()).toBe(0);
+    await search.fill('Antigonus Family Puppet');
+    await archive.getByLabel('Grau do acervo').selectOption('2');
+    await archive.getByLabel('Fonte do registro').selectOption('index');
+    await select.selectOption({ label: '2-049 · Marionete da Família Antigonus' });
+    expect(await player.locator('.inv li').count()).toBe(before);
+    expect(await archive.getByLabel('Nome público').inputValue()).toBe('');
+    await archive.getByLabel('Destino do exemplar').selectOption({ label: 'Vidente de Tingen' });
+    await archive.getByLabel('Nome público').fill('Peça da estação');
+    await press(master, 'Copiar poder para o cartão');
+    await archive.getByLabel('Preço ou limite no cartão público').fill('Todos precisam manter distância');
+    await archive.getByLabel('Contenção no cartão público').fill('Escolta combinada');
+    await press(master, 'Atribuir exemplar');
+    await archive.getByText(/Exemplar atribuído/).waitFor();
+    await player
+      .locator('.inv')
+      .getByText(/Escolta combinada/)
+      .waitFor();
+    await master.getByText(/evento #22 · tudo salvo/).waitFor();
+    await player.reload();
+    await player.getByText('ao vivo').waitFor();
+    const inventory = await player.locator('.inv').innerText();
+    expect(inventory).toContain('Peça da estação');
+    expect(inventory).toContain('Retarda pensamento');
+    expect(inventory).toContain('Todos precisam manter distância');
+    expect(inventory).toContain('Escolta combinada');
+    expect(inventory).not.toContain('Marionete da Família Antigonus');
+    const persisted = JSON.stringify(await sb.asService('select payload from campaign_events where seq=22'));
+    expect(persisted).toContain('Escolta combinada');
+    for (const hidden of ['lotm-antigonus', 'Antigonus Family Puppet', 'Os próprios guardas', 'wiki.gg', 'duplas'])
+      expect(persisted).not.toContain(hidden);
+    await press(master, 'Fechar acervo');
     await master.getByLabel('Novo item').fill('Lanterna da lacuna');
     await master.getByLabel('Raridade').selectOption('artifact');
     await master.getByLabel('Efeito do artefato').fill('Mostra pegadas');

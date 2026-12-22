@@ -9,6 +9,14 @@
 3. Crie uma campanha, copie o código e espere os jogadores entrarem. Em **Novo personagem**, escolha o Caminho, o nome e quem controla a ficha. PNJ é para personagens conduzidos pelo mestre. O Caminho fica fixo. Prepare pistas em **Pistas privadas do mestre**. Guarde a solução separada nas notas privadas. Nunca coloque o segredo na origem de um cartão que pretende revelar.
 4. Escolha um risco público com quatro passos. Explique o que o faz subir e o que acontece ao completar. O relógio só muda quando o mestre o ajusta. A cada cena, dê oportunidade a quem falou menos.
 
+## Consultar uma peça sem revelar a solução
+
+Em **Painel do mestre**, escolha **Abrir acervo com spoilers** apenas em uma tela privada. Busque nome, variante ou código e filtre por grau e fonte. A consulta não altera o inventário. Grau mede perigo. A classificação do índice pode ser provisória. Uma menção no romance não valida cada poder atribuído. Em caso de dúvida, mantenha o efeito desconhecido.
+
+Para atribuir, escolha uma ficha, escreva o nome público e copie ou adapte separadamente poder, preço e contenção. Leia os três campos antes de confirmar. Campos vazios recebem avisos neutros. Todos os participantes verão o cartão e seu histórico. Quando a identidade for uma surpresa, use um nome de cena. Exemplo de adaptação — “Peça da estação”, “retarda o movimento”, “a escolta também corre risco”, “mantenham contato com um observador”. O resto fica nas notas privadas. Uma peça de grau 0 pode motivar o resgate de um custodiante sem passar às mãos dos jogadores. Anuncie riscos antes da decisão.
+
+Ao consultar uma IA em privado, forneça apenas a ficha necessária, sem nomes pessoais ou dados da campanha. Para uma resposta destinada ao grupo, compartilhe só o cartão público. Nunca envie o arquivo do catálogo.
+
 ## Uma rodada sem roteiro fechado
 
 Descreva um detalhe sensorial e uma mudança. Pergunte **“O que você quer descobrir e como?”**. Se a abordagem encontra a informação essencial, entregue-a. Use a incerteza para discutir tempo, exposição ou detalhes extras. Anuncie o preço antes da decisão. Aceite recuo. Não exija uma rolagem ou poder para liberar o único caminho.
@@ -35,6 +43,8 @@ Na primeira cena após a passagem, pergunte o que o personagem faria com a capac
 
 <!-- cards:start -->
 Regras 1.1+b11c02bbf678
+
+Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
 
 #### Vidente → Palhaço (Clown)
 

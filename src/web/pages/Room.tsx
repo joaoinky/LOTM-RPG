@@ -1,3 +1,4 @@
+import { Catalog } from './Catalog';
 import rules from '../../shared/rules.json';
 import { CaseFile, Journal } from './Case';
 import { useEffect, useMemo, useState, useSyncExternalStore, type FormEvent } from 'react';
@@ -567,6 +568,7 @@ function MasterPanel(props: {
         </button>
       </form>
 
+      <Catalog key={props.campaignId} campaignId={props.campaignId} chars={chars} act={act}/>
       <div className="card secret">
         <h3>Notas secretas (só você recebe)</h3>
         <ul>

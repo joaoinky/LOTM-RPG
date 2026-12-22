@@ -1,0 +1,2394 @@
+[
+  {
+    "id": "lotm-salinger-s-blood-banner",
+    "code": "0-01",
+    "grade": 0,
+    "name": "Estandarte de Sangue de Salinger",
+    "aliases": [
+      "Salinger's Blood Banner",
+      "Deity's Fallen Banner"
+    ],
+    "chapters": [
+      1375
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-01",
+    "primary": null,
+    "status": "index",
+    "note": "No Livro 1, o registro é uma menção. Nome usado como remissão posterior, sem importar poderes da continuação.",
+    "description": "Registro sob a Torre Branca. O nome é uma remissão do índice posterior.",
+    "effect": null,
+    "cost": null,
+    "containment": null,
+    "table": "Conduza uma disputa de custódia sem ativar a peça.",
+    "indexName": "Salinger's Blood Banner"
+  },
+  {
+    "id": "lotm-trunsoest-brass-book",
+    "code": "0-02",
+    "grade": 0,
+    "name": "Livro de Latão de Trunsoest",
+    "aliases": [
+      "Trunsoest Brass Book"
+    ],
+    "chapters": [
+      1280,
+      1282,
+      1283,
+      1286
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-02",
+    "primary": {
+      "chapter": 1283,
+      "url": "https://www.webnovel.com/id/book/11022733006234505/45098618054562736"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Volume feito de lâminas metálicas.",
+    "effect": "Impõe leis locais e pune transgressões.",
+    "cost": "As normas se acumulam até tornarem perigosa até a inação.",
+    "containment": null,
+    "table": "Mostre uma lei por vez e ofereça uma brecha antes da próxima.",
+    "indexName": "Trunsoest Brass Book"
+  },
+  {
+    "id": "lotm-magic-wishing-lamp",
+    "code": "0-05",
+    "grade": 0,
+    "name": "Lâmpada dos Desejos",
+    "aliases": [
+      "Magic Wishing Lamp",
+      "Genie",
+      "Gênio"
+    ],
+    "chapters": [
+      1145,
+      1241,
+      1349
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-05",
+    "primary": {
+      "chapter": 1241,
+      "url": "https://www.webnovel.com/book/11022733006234505/44820269562382637"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Lâmpada dourada de cuja luz surge uma figura.",
+    "effect": "Uma vontade própria interpreta e realiza pedidos.",
+    "cost": "O resultado pode seguir a letra do pedido contra a intenção de quem o fez.",
+    "containment": null,
+    "table": "Negocie um desejo e anuncie uma ambiguidade antes do acordo.",
+    "indexName": "Magic Wishing Lamp"
+  },
+  {
+    "id": "lotm-quill-of-alzuhod",
+    "code": "0-08",
+    "grade": 0,
+    "name": "Pena de Alzuhod",
+    "aliases": [
+      "Quill of Alzuhod",
+      "Caneta de Alzuhod"
+    ],
+    "chapters": [
+      19,
+      238,
+      604,
+      906
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-08",
+    "primary": {
+      "chapter": 19,
+      "url": "https://www.webnovel.com/fr/book/11022733006234505/31208778930126601"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Pena de escrita aparentemente banal.",
+    "effect": "Encadeia coincidências possíveis em torno da história escrita.",
+    "cost": "Conhecê-la também expõe o observador. Forçar o improvável provoca reação contra quem escreve.",
+    "containment": "Recinto subterrâneo coberto de escrita sem sentido e controle de quem sabe da peça.",
+    "table": "Dê ao grupo duas coincidências suspeitas e uma chance de contrariar a narrativa.",
+    "indexName": "Quill of Alzuhod"
+  },
+  {
+    "id": "lotm-the-last-banquet",
+    "code": "0-13",
+    "grade": 0,
+    "name": "Último Banquete",
+    "aliases": [
+      "The Last Banquet"
+    ],
+    "chapters": [
+      1178
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-13",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": null,
+    "effect": "Associado ao domínio dos milagres. A operação específica não foi estabelecida.",
+    "cost": null,
+    "containment": null,
+    "table": "Investigue o nome em dois arquivos sem conceder um milagre automático.",
+    "indexName": "The Last Banquet"
+  },
+  {
+    "id": "lotm-angel-of-concealment",
+    "code": "0-17",
+    "grade": 0,
+    "name": "Anjo da Ocultação",
+    "aliases": [
+      "Angel of Concealment"
+    ],
+    "chapters": [
+      474,
+      479
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-17",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Manifestação humanoide de capuz escuro.",
+    "effect": "Pode retirar pessoas do espaço perceptível e isolá-las na cidade enevoada.",
+    "cost": "A área de influência varia e não obedece de forma segura.",
+    "containment": "A custódia descrita combina 1-29 e 1-80.",
+    "table": "Conduza um resgate a partir de rastros interrompidos.",
+    "indexName": "Angel of Concealment"
+  },
+  {
+    "id": "lotm-theater-with-curtains-that-never-draw",
+    "code": "0-32",
+    "grade": 0,
+    "name": "Teatro da Cortina que Nunca se Fecha",
+    "aliases": [
+      "Theater With Curtains That Never Draw"
+    ],
+    "chapters": [
+      1178,
+      1189
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-32",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": null,
+    "effect": "Ligado ao domínio dos milagres. Efeito específico por confirmar.",
+    "cost": null,
+    "containment": null,
+    "table": "Faça da disputa pelos registros do teatro o objetivo da missão.",
+    "indexName": "Theater With Curtains That Never Draw"
+  },
+  {
+    "id": "lotm-thorned-crown",
+    "code": "0-36",
+    "grade": 0,
+    "name": "Coroa de Espinhos",
+    "aliases": [
+      "Thorned Crown"
+    ],
+    "chapters": [
+      880,
+      881,
+      1146
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-36",
+    "primary": null,
+    "status": "index",
+    "note": "O código identifica a peça. O nome é remissão do índice.",
+    "description": "Coroa com espinhos.",
+    "effect": "Manifesta poderes solares de alta Sequência. O alcance específico fica em aberto.",
+    "cost": "A ativação exige sangue na ficção.",
+    "containment": null,
+    "table": "Use como foco de uma negociação entre custódios.",
+    "indexName": "Thorned Crown"
+  },
+  {
+    "id": "lotm-box-of-the-great-old-ones",
+    "code": "0-61",
+    "grade": 0,
+    "name": "Caixa dos Grandes Antigos",
+    "aliases": [
+      "Box of the Great Old Ones",
+      "Caixa dos Grandes Anciões"
+    ],
+    "chapters": [
+      1195,
+      1200,
+      1204,
+      1207
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Box_of_the_Great_Old_Ones",
+    "primary": {
+      "chapter": 1204,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/putting-life-and-death-aside_44619372181909684"
+    },
+    "status": "mention",
+    "note": "Código proposto na narrativa, sem comprovação de registro uniforme.",
+    "description": "Porta-joias com três compartimentos.",
+    "effect": "O primeiro miniaturiza e troca espaços. O segundo transporta para locais registrados. O último guarda uma ameaça.",
+    "cost": "O portador pode desaparecer, morrer ou ser substituído.",
+    "containment": "Isolamento em espaço oculto e distorcido no mundo espiritual, com renovação regular de água.",
+    "table": "Recupere uma sala miniaturizada sem abrir o nível seguinte.",
+    "indexName": "Box of the Great Old Ones"
+  },
+  {
+    "id": "lotm-staff-of-the-stars",
+    "code": "0-62",
+    "grade": 0,
+    "name": "Cajado das Estrelas",
+    "aliases": [
+      "Staff of the Stars",
+      "Bastão das Estrelas"
+    ],
+    "chapters": [
+      1209,
+      1222
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/0-62",
+    "primary": {
+      "chapter": 1222,
+      "url": "https://www.webnovel.com/book/11022733006234505/44619375671570644"
+    },
+    "status": "mention",
+    "note": "Numeração provisória, não confundir com registro de Igreja.",
+    "description": "Bengala escura com pedras incrustadas.",
+    "effect": "Recria destinos visualizados com precisão e manifestações de poderes imaginados.",
+    "cost": "Sem portador e sem selo, provoca anomalias imprevisíveis.",
+    "containment": null,
+    "table": "Peça uma referência visual verificável do destino antes da travessia.",
+    "indexName": "Staff of the Stars"
+  },
+  {
+    "id": "lotm-1-29",
+    "code": "1-29",
+    "grade": 1,
+    "name": "1-29",
+    "aliases": [],
+    "chapters": [
+      474,
+      846
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/1-29",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": null,
+    "effect": "Apaga lembranças escolhidas e participa da contenção de 0-17.",
+    "cost": "A perda de memória pode atingir também o operador.",
+    "containment": null,
+    "table": "Combine quais lacunas de memória os participantes aceitam.",
+    "indexName": "1-29"
+  },
+  {
+    "id": "lotm-berserker-s-armor",
+    "code": "1-42",
+    "grade": 1,
+    "name": "Armadura do Berserker",
+    "aliases": [
+      "Berserker's Armor",
+      "Bloodthirster's Armor"
+    ],
+    "chapters": [
+      419,
+      421,
+      426
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Berserker%27s_Armor",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Armadura integral prateada com manchas antigas.",
+    "effect": "Eleva força e resistência física.",
+    "cost": "O uso prolongado é perigoso. Consequência exata sem confirmação.",
+    "containment": null,
+    "table": "Defina uma janela curta de resgate e uma rota de retirada.",
+    "indexName": "Berserker's Armor"
+  },
+  {
+    "id": "lotm-1-63",
+    "code": "1-63",
+    "grade": 1,
+    "name": "1-63",
+    "aliases": [],
+    "chapters": [
+      285,
+      286,
+      327
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/1-63",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Espelho antigo com película de prata.",
+    "effect": "Forma um domínio refletido que afeta Beyonders e pode se recompor ao sofrer dano.",
+    "cost": null,
+    "containment": null,
+    "table": "Deixe um investigador comum comparar o reflexo com a sala real.",
+    "indexName": "1-63"
+  },
+  {
+    "id": "lotm-1-80",
+    "code": "1-80",
+    "grade": 1,
+    "name": "1-80",
+    "aliases": [],
+    "chapters": [
+      474,
+      846
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/1-80",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": null,
+    "effect": "Participa com 1-29 da contenção de 0-17. Função isolada incerta.",
+    "cost": "Pode deslocar corpo ou mente para uma fronteira entre sonho e realidade.",
+    "containment": null,
+    "table": "Estabeleça um sinal de retorno antes do contato.",
+    "indexName": "1-80"
+  },
+  {
+    "id": "lotm-inexhaustible-poison",
+    "code": "2-030",
+    "grade": 2,
+    "name": "Veneno Inesgotável",
+    "aliases": [
+      "Inexhaustible Poison"
+    ],
+    "chapters": [
+      206
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-030",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Taça de prata com líquido transparente.",
+    "effect": "Induz a vontade de beber um conteúdo fatal.",
+    "cost": "A atração atinge também a equipe encarregada da guarda.",
+    "containment": null,
+    "table": "Priorize evacuar curiosos e descobrir a origem da taça.",
+    "indexName": "Inexhaustible Poison"
+  },
+  {
+    "id": "lotm-dream-of-eternity",
+    "code": "2-037",
+    "grade": 2,
+    "name": "Sonho da Eternidade",
+    "aliases": [
+      "Dream of Eternity",
+      "2-37"
+    ],
+    "chapters": [
+      526
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-37",
+    "primary": {
+      "chapter": 526,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/dream-of-eternity_39079293061480528"
+    },
+    "status": "mention",
+    "note": "O texto do capítulo 526 usa a forma 2-37.",
+    "description": "Coração escuro.",
+    "effect": "Reúne seres vivos em um sonho compartilhado, com seleção limitada dos participantes.",
+    "cost": "Atingir a extensão máxima cobra um preço mental severo.",
+    "containment": "Mantido em água fervente no relato.",
+    "table": "Combine com os jogadores uma lembrança que possa surgir no sonho.",
+    "indexName": "Dream of Eternity"
+  },
+  {
+    "id": "lotm-antigonus-family-puppet",
+    "code": "2-049",
+    "grade": 2,
+    "name": "Marionete da Família Antigonus",
+    "aliases": [
+      "Antigonus Family Puppet",
+      "Boneco de Antigonus",
+      "Fantoche da Família Antigonus"
+    ],
+    "chapters": [
+      70,
+      71,
+      72,
+      75
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-049",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Boneco articulado com rosto pintado, coberto por pano manchado.",
+    "effect": "Retarda pensamento e movimento até assumir o controle da vítima.",
+    "cost": "Os próprios guardas são alvos. Um aliado pode interromper a lentidão inicial pelo toque.",
+    "containment": null,
+    "table": "Faça a escolta em duplas e peça sinais periódicos de atenção.",
+    "indexName": "Antigonus Family Puppet"
+  },
+  {
+    "id": "lotm-door-of-death",
+    "code": "2-078",
+    "grade": 2,
+    "name": "Porta da Morte",
+    "aliases": [
+      "Door of Death"
+    ],
+    "chapters": [
+      206
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Door_of_Death",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Porta que se confunde com a arquitetura local.",
+    "effect": "Mata quem atravessa o limiar.",
+    "cost": "Tenta escapar e assumir a aparência de outras portas.",
+    "containment": null,
+    "table": "Entregue uma planta antiga e permita investigar sem atravessar.",
+    "indexName": "Door of Death"
+  },
+  {
+    "id": "lotm-anel-de-diamantes",
+    "code": "2-081",
+    "grade": 2,
+    "name": "2-081",
+    "aliases": [
+      "Anel de diamantes"
+    ],
+    "chapters": [
+      257,
+      273,
+      415
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-081",
+    "primary": {
+      "chapter": 257,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/%222-081%22_36292123695305658"
+    },
+    "status": "mention",
+    "note": "O índice alternativo atribui este código a Arrodes. O índice específico descreve um anel.",
+    "description": "Anel com pequenos diamantes.",
+    "effect": "Reconhece poderes observados e tenta reproduzi-los.",
+    "cost": "O esforço mental cresce com o uso. Capacidades superiores são difíceis de imitar.",
+    "containment": null,
+    "table": "Peça ao grupo escolher entre identificar um efeito ou tentar copiá-lo.",
+    "indexName": "2-081"
+  },
+  {
+    "id": "lotm-blood-vessel-thief",
+    "code": "2-105",
+    "grade": 2,
+    "name": "Ladrão de Vasos Sanguíneos",
+    "aliases": [
+      "Blood Vessel Thief"
+    ],
+    "chapters": [
+      206,
+      208
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-105",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Fragmento rígido semelhante a um vaso sanguíneo.",
+    "effect": "Subtrai temporariamente um poder para uso do portador.",
+    "cost": "O contato rouba tempo de vida, mesmo com proteção comum.",
+    "containment": null,
+    "table": "Apresente o preço antes de decidir se vale neutralizar um adversário.",
+    "indexName": "Blood Vessel Thief"
+  },
+  {
+    "id": "lotm-arrodes",
+    "code": "2-111",
+    "grade": 1,
+    "name": "Arrodes",
+    "aliases": [
+      "Magic Mirror",
+      "Espelho Mágico"
+    ],
+    "chapters": [
+      351,
+      608
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Arrodes",
+    "primary": null,
+    "status": "index",
+    "note": "Código anterior de grau 2. O índice aponta tratamento posterior de grau 1. Não confundir com o anel 2-081 do cap. 257.",
+    "description": "Espelho de prata ornamentado com inteligência própria.",
+    "effect": "Responde a perguntas sobre fatos ocultos e exige reciprocidade.",
+    "cost": "Recusar sua pergunta pode provocar punição.",
+    "containment": null,
+    "table": "Use perguntas apenas sobre personagens e ofereça uma saída a quem preferir não responder.",
+    "formerGrade": 2,
+    "indexName": "Arrodes"
+  },
+  {
+    "id": "lotm-2-125",
+    "code": "2-125",
+    "grade": 2,
+    "name": "2-125",
+    "aliases": [],
+    "chapters": [
+      19
+    ],
+    "index": null,
+    "primary": {
+      "chapter": 19,
+      "url": "https://www.webnovel.com/fr/book/11022733006234505/31208778930126601"
+    },
+    "status": "example",
+    "note": "Apenas exemplo do capítulo 19, sem exemplar confirmado.",
+    "description": "Exemplo didático de numeração. Não há confirmação de exemplar individual no trecho.",
+    "effect": null,
+    "cost": null,
+    "containment": null,
+    "table": "Trate como referência de arquivo, sem poder presumido."
+  },
+  {
+    "id": "lotm-2-166",
+    "code": "2-166",
+    "grade": 2,
+    "name": "2-166",
+    "aliases": [
+      "Caixa dourada"
+    ],
+    "chapters": [
+      526
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/2-166",
+    "primary": {
+      "chapter": 526,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/dream-of-eternity_39079293061480528"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Caixa de ouro marcada com símbolos.",
+    "effect": "Conserva a temperatura do que guarda.",
+    "cost": "O conteúdo pode adquirir consciência. A proximidade prolongada afeta a devoção do usuário.",
+    "containment": null,
+    "table": "Investigue por que uma encomenda passou a responder.",
+    "indexName": "2-166"
+  },
+  {
+    "id": "lotm-spirit-medium-s-mirror",
+    "code": "3-0217",
+    "grade": 3,
+    "name": "Espelho do Médium",
+    "aliases": [
+      "Spirit Medium's Mirror",
+      "3-0271"
+    ],
+    "chapters": [
+      196,
+      198,
+      201,
+      210
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/3-0271",
+    "primary": {
+      "chapter": 201,
+      "url": "https://www.webnovel.com/ru/book/11022733006234505/33321624455403522"
+    },
+    "status": "mention",
+    "note": "Também grafado 3-0271 no capítulo 201. O índice remete os dois códigos ao mesmo espelho.",
+    "description": "Espelho com verso revestido de mercúrio.",
+    "effect": "Expõe quem contempla o reflexo a perigos.",
+    "cost": "O operador não é poupado.",
+    "containment": "Guarda em escuridão total.",
+    "table": "Conduza uma retirada usando relatos indiretos.",
+    "indexName": "Spirit Medium's Mirror"
+  },
+  {
+    "id": "lotm-peaceful-hair-strands",
+    "code": "3-0611",
+    "grade": 3,
+    "name": "Fios da Quietude",
+    "aliases": [
+      "Peaceful Hair Strands"
+    ],
+    "chapters": [
+      163,
+      164
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/3-0611",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Adorno de fios de cabelo negro.",
+    "effect": "O toque suprime desejo e emoção, deixando a vítima imóvel.",
+    "cost": "Contato prolongado pode tornar o efeito irreversível.",
+    "containment": "Impedir contato direto com seres vivos.",
+    "table": "Peça que a equipe identifique quem deixou de reagir.",
+    "indexName": "Peaceful Hair Strands"
+  },
+  {
+    "id": "lotm-misfortune-cloth-puppet",
+    "code": "3-0625",
+    "grade": 3,
+    "name": "Boneca do Infortúnio",
+    "aliases": [
+      "Misfortune Cloth Puppet"
+    ],
+    "chapters": [
+      108
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Misfortune_Cloth_Puppet",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Boneca de pano com vestido de gala.",
+    "effect": "Espalha azar após exposição suficiente.",
+    "cost": "O portador participa da mesma sequência de infortúnios.",
+    "containment": null,
+    "table": "Apresente pequenos incidentes que apontem para uma origem comum.",
+    "indexName": "Misfortune Cloth Puppet"
+  },
+  {
+    "id": "lotm-mutated-sun-sacred-emblem",
+    "code": "3-0782",
+    "grade": 3,
+    "name": "Emblema Solar Mutante",
+    "aliases": [
+      "Mutated Sun Sacred Emblem",
+      "Emblema Sagrado do Sol Mutado"
+    ],
+    "chapters": [
+      133,
+      140,
+      141,
+      994
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/3-0782",
+    "primary": {
+      "chapter": 141,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/nightmare_33158533272889514"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Insígnia dourada com gravuras solares.",
+    "effect": "Purifica continuamente espíritos e cadáveres próximos.",
+    "cost": "Exposição longa também altera a mente de pessoas comuns.",
+    "containment": null,
+    "table": "Planeje a passagem da peça por uma rua antes de a multidão chegar.",
+    "indexName": "Mutated Sun Sacred Emblem"
+  },
+  {
+    "id": "lotm-eye-of-crystal",
+    "code": "3-1328",
+    "grade": 3,
+    "name": "Olho de Cristal",
+    "aliases": [
+      "Eye of Crystal"
+    ],
+    "chapters": [
+      319
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Eye_of_Crystal",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Monóculo.",
+    "effect": "Permite observar corpos espirituais, sombras e fantasmas.",
+    "cost": "Pode atrair essas entidades e lesar a visão com uso prolongado.",
+    "containment": null,
+    "table": "Pergunte o que o observador aceita atrair para obter uma pista.",
+    "indexName": "Eye of Crystal"
+  },
+  {
+    "id": "lotm-die-of-probability",
+    "code": null,
+    "grade": 0,
+    "name": "Dado da Probabilidade",
+    "aliases": [
+      "Die of Probability"
+    ],
+    "chapters": [
+      601,
+      602,
+      607,
+      609
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Die_of_Probability",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Dado de pontos vermelhos.",
+    "effect": "Altera a sorte de acordo com a face exibida.",
+    "cost": "A face pode mudar mesmo sem lançamento.",
+    "containment": "Isolar as conexões com os mundos físico, espiritual e astral.",
+    "table": "Faça um acaso favorável ter outra possibilidade anunciada.",
+    "indexName": "Die of Probability"
+  },
+  {
+    "id": "lotm-proof-of-glory",
+    "code": null,
+    "grade": 0,
+    "name": "Prova da Glória",
+    "aliases": [
+      "Proof of Glory",
+      "Glory Crown"
+    ],
+    "chapters": [
+      400,
+      898,
+      1350
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Proof_of_Glory",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Coroa que lembra a luz da aurora.",
+    "effect": "Ergue uma barreira luminosa que separa interior e exterior.",
+    "cost": null,
+    "containment": null,
+    "table": "Decidam quem proteger antes de fechar a barreira.",
+    "indexName": "Proof of Glory"
+  },
+  {
+    "id": "lotm-sage-frontlet",
+    "code": null,
+    "grade": 0,
+    "name": "Diadema do Sábio",
+    "aliases": [
+      "Sage Frontlet"
+    ],
+    "chapters": [
+      1303,
+      1304,
+      1309
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Sage_Frontlet",
+    "primary": {
+      "chapter": 1309,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/additional-lessons_45365321028130389"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Adorno frontal com um olho vertical.",
+    "effect": "Converte o portador em fluxo incorpóreo de informação.",
+    "cost": "A peça pode acabar incorporada ao corpo.",
+    "containment": null,
+    "table": "Escolha qual mensagem atravessará uma passagem estreita.",
+    "indexName": "Sage Frontlet"
+  },
+  {
+    "id": "lotm-gift-of-the-land",
+    "code": null,
+    "grade": 0,
+    "name": "Dádiva da Terra",
+    "aliases": [
+      "Gift of the Land"
+    ],
+    "chapters": [
+      355,
+      1266
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Gift_of_the_Land",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Tronco colossal e ressequido.",
+    "effect": "Faz crescer alimento mesmo em solo adverso.",
+    "cost": "O contato direto pode curar ou matar de modo imprevisível.",
+    "containment": null,
+    "table": "Transforme a guarda da colheita numa decisão política.",
+    "indexName": "Gift of the Land"
+  },
+  {
+    "id": "lotm-scroll-of-god",
+    "code": null,
+    "grade": 0,
+    "name": "Pergaminho Divino",
+    "aliases": [
+      "Scroll of God"
+    ],
+    "chapters": [
+      1209
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Scroll_of_God",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Pintura a óleo em moldura metálica com cena variável.",
+    "effect": "A imagem pode transformar o ambiente ao redor.",
+    "cost": "Cenas cósmicas são perigosas e figuras podem ganhar vida sem vigilância.",
+    "containment": null,
+    "table": "Organize turnos de observação e compare as mudanças.",
+    "indexName": "Scroll of God"
+  },
+  {
+    "id": "lotm-first-law",
+    "code": null,
+    "grade": 0,
+    "name": "Primeira Lei",
+    "aliases": [
+      "First Law"
+    ],
+    "chapters": [
+      622
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/First_Law",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Designação de trabalho para uma peça sob custódia real.",
+    "effect": "Participa da produção de amuletos da Nona Lei.",
+    "cost": null,
+    "containment": null,
+    "table": "Investigue a procedência de um amuleto sem liberar a peça.",
+    "indexName": "First Law"
+  },
+  {
+    "id": "lotm-book-of-calamity",
+    "code": null,
+    "grade": 0,
+    "name": "Livro da Calamidade",
+    "aliases": [
+      "Book of Calamity"
+    ],
+    "chapters": [
+      532,
+      543,
+      568,
+      1185,
+      1393
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Book_of_Calamity",
+    "primary": {
+      "chapter": 568,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/subsidiary-%22gods%22_39462125508294461"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Livro de capa castanha amarelada ligado à Rainha da Calamidade.",
+    "effect": "Guarda parte de uma característica extraordinária.",
+    "cost": null,
+    "containment": null,
+    "table": "Use uma página faltante como pista de procedência.",
+    "indexName": "Book of Calamity"
+  },
+  {
+    "id": "lotm-pale-death",
+    "code": null,
+    "grade": 0,
+    "name": "Morte Pálida",
+    "aliases": [
+      "Pale Death"
+    ],
+    "chapters": [
+      1304,
+      1306,
+      1308
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Pale_Death",
+    "primary": {
+      "chapter": 1306,
+      "url": "https://www.webnovel.com/book/11022733006234505/45365320491259473"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Máscara que adquire traços de um rosto.",
+    "effect": "Aproxima o usuário do estado de morte e suprime pensamento.",
+    "cost": "O portador pode tornar-se servo da máscara.",
+    "containment": null,
+    "table": "Ofereça uma retirada antes de a transformação avançar.",
+    "indexName": "Pale Death"
+  },
+  {
+    "id": "lotm-groselle-s-travels",
+    "code": null,
+    "grade": 0,
+    "name": "As Viagens de Groselle",
+    "aliases": [
+      "Groselle's Travels"
+    ],
+    "chapters": [
+      576,
+      577,
+      590,
+      697,
+      702
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Groselle%27s_Travels",
+    "primary": {
+      "chapter": 577,
+      "url": "https://www.webnovel.com/book/11022733006234505/39506968204864528"
+    },
+    "status": "mention",
+    "note": "O grau é a classificação do índice. Não comprova numeração oficial.",
+    "description": "Livro encadernado em couro castanho.",
+    "effect": "Contém um mundo narrativo que pode absorver leitores.",
+    "cost": "A permanência pode se prolongar até a história ser resolvida.",
+    "containment": null,
+    "table": "Combine com a mesa o objetivo da história antes da entrada.",
+    "indexName": "Groselle's Travels"
+  },
+  {
+    "id": "lotm-antigonus-family-s-notebook",
+    "code": null,
+    "grade": 1,
+    "name": "Caderno da Família Antigonus",
+    "aliases": [
+      "Antigonus Family's Notebook"
+    ],
+    "chapters": [
+      8,
+      9,
+      76,
+      104
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Antigonus_Family%27s_Notebook",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Caderno negro de capa dura.",
+    "effect": "Transmite o legado oculto da família.",
+    "cost": "Pode influenciar quem tem contato com suas páginas.",
+    "containment": null,
+    "table": "Compare anotações de leitores diferentes.",
+    "indexName": "Antigonus Family's Notebook"
+  },
+  {
+    "id": "lotm-saint-selena-s-ashes",
+    "code": null,
+    "grade": 1,
+    "name": "Cinzas de Santa Selena",
+    "aliases": [
+      "Saint Selena's Ashes"
+    ],
+    "chapters": [
+      109,
+      208,
+      209,
+      304
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Saint_Selena%27s_Ashes",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Urna de partículas brilhantes.",
+    "effect": "Escurece a área e imobiliza com fios negros.",
+    "cost": null,
+    "containment": null,
+    "table": "Escolha quem retirar da área antes de conter uma fuga.",
+    "indexName": "Saint Selena's Ashes"
+  },
+  {
+    "id": "lotm-sword-of-silverdawn",
+    "code": null,
+    "grade": 1,
+    "name": "Espada da Aurora Prateada",
+    "aliases": [
+      "Sword of Silverdawn"
+    ],
+    "chapters": [
+      1077
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Sword_of_Silverdawn",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Espada com cabeça entalhada no punho.",
+    "effect": "Oculta intenções e manifesta efeitos conforme o material fornecido.",
+    "cost": "Tem vontade própria e pode falhar.",
+    "containment": null,
+    "table": "Peça uma alternativa caso a espada se recuse a cooperar.",
+    "indexName": "Sword of Silverdawn"
+  },
+  {
+    "id": "lotm-twilight-mask",
+    "code": null,
+    "grade": 1,
+    "name": "Máscara do Crepúsculo",
+    "aliases": [
+      "Twilight Mask"
+    ],
+    "chapters": [
+      902,
+      1077,
+      1158,
+      1176
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Twilight_Mask",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Máscara em forma de crânio.",
+    "effect": "Confere influência sobre a morte e um olhar letal.",
+    "cost": "Sem selo, pessoas próximas podem morrer de repente.",
+    "containment": null,
+    "table": "Enquadre a cena como retirada de civis.",
+    "indexName": "Twilight Mask"
+  },
+  {
+    "id": "lotm-unshadowed-crucifix",
+    "code": null,
+    "grade": 1,
+    "name": "Crucifixo sem Sombras",
+    "aliases": [
+      "Unshadowed Crucifix"
+    ],
+    "chapters": [
+      1021,
+      1031,
+      1033,
+      1072,
+      1116
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Unshadowed_Crucifix",
+    "primary": {
+      "chapter": 1116,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/familiar-gaze_43764546451588050"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Cruz de bronze espinhosa.",
+    "effect": "Purifica influências e pode separar características extraordinárias.",
+    "cost": "Pode degradar capacidades do portador e interferir em outros itens.",
+    "containment": null,
+    "table": "Identifique o que o grupo deseja preservar antes da purificação.",
+    "indexName": "Unshadowed Crucifix"
+  },
+  {
+    "id": "lotm-vision-of-white",
+    "code": null,
+    "grade": 1,
+    "name": "Visão do Branco",
+    "aliases": [
+      "Vision of White"
+    ],
+    "chapters": [
+      1233,
+      1237
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Vision_of_White",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Esfera de vidro semelhante a um olho.",
+    "effect": "Localiza contaminação e projeta luz purificadora.",
+    "cost": "O portador sente calor solar intenso.",
+    "containment": null,
+    "table": "Decida se basta localizar a fonte ou se vale intervir.",
+    "indexName": "Vision of White"
+  },
+  {
+    "id": "lotm-sea-god-scepter",
+    "code": null,
+    "grade": 1,
+    "name": "Cetro do Deus do Mar",
+    "aliases": [
+      "Sea God Scepter"
+    ],
+    "chapters": [
+      548,
+      550,
+      551,
+      554,
+      777
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Sea_God_Scepter",
+    "primary": {
+      "chapter": 554,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/acting-as-god_39329772064534648"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Cetro claro com gemas azuis.",
+    "effect": "Comanda ventos, raios, ondas e criaturas marinhas.",
+    "cost": "Provoca irritação e põe em perigo pessoas próximas.",
+    "containment": null,
+    "table": "Escolham entre proteger o porto e abrir passagem a um navio.",
+    "indexName": "Sea God Scepter"
+  },
+  {
+    "id": "lotm-concerto-of-light-and-shadow",
+    "code": null,
+    "grade": 1,
+    "name": "Concerto de Luz e Sombra",
+    "aliases": [
+      "Concerto of Light and Shadow"
+    ],
+    "chapters": [
+      1024,
+      1025,
+      1029
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Concerto_of_Light_and_Shadow",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Relógio de bolso com mostrador dividido.",
+    "effect": "Restringe ações, retira poderes e distribui efeitos adversos.",
+    "cost": "Em conflito, perturba também manifestações sobrenaturais da região.",
+    "containment": null,
+    "table": "Declare uma restrição e mostre como afeta os aliados.",
+    "indexName": "Concerto of Light and Shadow"
+  },
+  {
+    "id": "lotm-life-s-cane",
+    "code": null,
+    "grade": 1,
+    "name": "Bengala da Vida",
+    "aliases": [
+      "Life's Cane"
+    ],
+    "chapters": [
+      1077,
+      1079,
+      1097
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Life%27s_Cane",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Bengala de madeira discreta.",
+    "effect": "Influencia criaturas de pouca inteligência e pode conter seu frenesi.",
+    "cost": "A exposição aumenta o risco de mutação.",
+    "containment": null,
+    "table": "Ofereça acalmar uma criatura em vez de enfrentá-la.",
+    "indexName": "Life's Cane"
+  },
+  {
+    "id": "lotm-bottle-of-slavery",
+    "code": null,
+    "grade": 1,
+    "name": "Garrafa da Servidão",
+    "aliases": [
+      "Bottle of Slavery"
+    ],
+    "chapters": [
+      1055,
+      1056,
+      1074
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Bottle_of_Slavery",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Recipiente transparente ligado a promessas.",
+    "effect": "Atende pedidos sob influência hipnótica.",
+    "cost": "Induz a oferecer moedas e abre a mente à submissão.",
+    "containment": null,
+    "table": "Investigue por que os beneficiados repetem a mesma ordem.",
+    "indexName": "Bottle of Slavery"
+  },
+  {
+    "id": "lotm-devil-s-oil-painting",
+    "code": null,
+    "grade": 1,
+    "name": "Pintura do Diabo",
+    "aliases": [
+      "Devil's Oil Painting"
+    ],
+    "chapters": [
+      1293
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Devil%27s_Oil_Painting",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Tela usada como prisão.",
+    "effect": "Pode selar ou libertar criaturas de nível semidivino.",
+    "cost": "Contemplá-la causa vertigem e debilidade mental.",
+    "containment": null,
+    "table": "O grupo precisa identificar a moldura certa sem examinar a imagem.",
+    "indexName": "Devil's Oil Painting"
+  },
+  {
+    "id": "lotm-fallen-flute",
+    "code": null,
+    "grade": 1,
+    "name": "Flauta da Queda",
+    "aliases": [
+      "Fallen Flute"
+    ],
+    "chapters": [
+      1077,
+      1078,
+      1158,
+      1176
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Fallen_Flute",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Flauta prateada sem ornamentos.",
+    "effect": "Amplifica desejos e envolve os próximos numa ilusão.",
+    "cost": "Corrói a humanidade de quem convive com ela.",
+    "containment": null,
+    "table": "Peça um sinal combinado para reconhecer uma ilusão.",
+    "indexName": "Fallen Flute"
+  },
+  {
+    "id": "lotm-general-of-the-pupil-less-eye",
+    "code": null,
+    "grade": 1,
+    "name": "General do Olho sem Pupila",
+    "aliases": [
+      "General of the Pupil-less Eye"
+    ],
+    "chapters": [
+      1234,
+      1237,
+      1366
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/General_of_the_Pupil-less_Eye",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Pequena figura de um homem em traje escuro.",
+    "effect": "Possui um alvo e anima objetos ao redor.",
+    "cost": "Exige alimento do próprio portador e pode regenerar os olhos.",
+    "containment": null,
+    "table": "Deixe portas e móveis denunciarem a aproximação da peça.",
+    "indexName": "General of the Pupil-less Eye"
+  },
+  {
+    "id": "lotm-golden-sundial",
+    "code": null,
+    "grade": 1,
+    "name": "Relógio de Sol Dourado",
+    "aliases": [
+      "Golden Sundial"
+    ],
+    "chapters": [
+      908
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Golden_Sundial",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Relógio solar de nome descritivo.",
+    "effect": "Concentra luz e calor do sol num alvo.",
+    "cost": null,
+    "containment": null,
+    "table": "Apresente um local onde a luz também exporia uma testemunha.",
+    "indexName": "Golden Sundial"
+  },
+  {
+    "id": "lotm-rotting-meteor",
+    "code": null,
+    "grade": 1,
+    "name": "Meteoro da Putrefação",
+    "aliases": [
+      "Rotting Meteor"
+    ],
+    "chapters": [
+      1052,
+      1054
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Rotting_Meteor",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Peça associada a um disparo verde-escuro.",
+    "effect": "Atinge o alvo com envenenamento e deterioração.",
+    "cost": "Pode atrair atenção sobrenatural para o usuário.",
+    "containment": null,
+    "table": "Pergunte se vale denunciar a posição do grupo.",
+    "indexName": "Rotting Meteor"
+  },
+  {
+    "id": "lotm-harris-rapier",
+    "code": null,
+    "grade": 2,
+    "name": "Florete de Harris",
+    "aliases": [
+      "Harris Rapier"
+    ],
+    "chapters": [
+      658,
+      660,
+      918
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Harris_Rapier",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Lâmina fina de metal escuro.",
+    "effect": "Associada ao efeito chamado Destruição Absoluta. Limites incertos.",
+    "cost": null,
+    "containment": null,
+    "table": "Não trate o nome como permissão para destruir qualquer obstáculo.",
+    "indexName": "Harris Rapier"
+  },
+  {
+    "id": "lotm-all-black-eye",
+    "code": null,
+    "grade": 2,
+    "name": "Olho Inteiramente Negro",
+    "aliases": [
+      "All-Black Eye"
+    ],
+    "chapters": [
+      251,
+      252,
+      263,
+      664
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/All-Black_Eye",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Olho escuro sem pupila.",
+    "effect": "Revela fios espirituais e ajuda a encontrar presenças ocultas.",
+    "cost": "Expõe o portador a murmúrios e contaminação.",
+    "containment": null,
+    "table": "Faça o grupo distinguir o fio certo entre várias presenças.",
+    "indexName": "All-Black Eye"
+  },
+  {
+    "id": "lotm-elf-flying-carpet",
+    "code": null,
+    "grade": 2,
+    "name": "Tapete Voador Élfico",
+    "aliases": [
+      "Elf Flying Carpet"
+    ],
+    "chapters": [
+      525,
+      529,
+      563
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Elf_Flying_Carpet",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Tapete azul de tom metálico.",
+    "effect": "Permanece suspenso e permite voo.",
+    "cost": null,
+    "containment": null,
+    "table": "Planeje um percurso fora da vista de sentinelas.",
+    "indexName": "Elf Flying Carpet"
+  },
+  {
+    "id": "lotm-flower-of-blood",
+    "code": null,
+    "grade": 2,
+    "name": "Flor de Sangue",
+    "aliases": [
+      "Flower of Blood"
+    ],
+    "chapters": [
+      781,
+      911,
+      913
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Flower_of_Blood",
+    "primary": {
+      "chapter": 913,
+      "url": "https://www.webnovel.com/book/11022733006234505/42250632773558669"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Anel de ouro com rubi.",
+    "effect": "Permite manipulação de carne e regeneração.",
+    "cost": "Pode interromper a capacidade de raciocinar.",
+    "containment": null,
+    "table": "Peça a um aliado que acompanhe as decisões.",
+    "indexName": "Flower of Blood"
+  },
+  {
+    "id": "lotm-gargoyle-glasses",
+    "code": null,
+    "grade": 2,
+    "name": "Óculos de Gárgula",
+    "aliases": [
+      "Gargoyle Glasses"
+    ],
+    "chapters": [
+      922
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Gargoyle_Glasses",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Óculos claros acinzentados.",
+    "effect": "Causam entorpecimento.",
+    "cost": "Reduzem agilidade e o reflexo pode atingir o usuário.",
+    "containment": null,
+    "table": "Trace uma rota que evite vitrines.",
+    "indexName": "Gargoyle Glasses"
+  },
+  {
+    "id": "lotm-gold-mask",
+    "code": null,
+    "grade": 2,
+    "name": "Máscara de Ouro",
+    "aliases": [
+      "Gold Mask"
+    ],
+    "chapters": [
+      449
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Gold_Mask",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Máscara dourada de traços toscos.",
+    "effect": "Reforça o físico e dá acesso a maldições.",
+    "cost": "O uso compromete progressivamente a humanidade.",
+    "containment": null,
+    "table": "Acompanhe uma escolha sobre abandonar a peça.",
+    "indexName": "Gold Mask"
+  },
+  {
+    "id": "lotm-hand-of-horror",
+    "code": null,
+    "grade": 2,
+    "name": "Mão do Horror",
+    "aliases": [
+      "Hand of Horror"
+    ],
+    "chapters": [
+      829,
+      1002,
+      1003,
+      1084
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Hand_of_Horror",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Luva preta comprida.",
+    "effect": "Distorce ações e intenções, permitindo influenciar uma negociação.",
+    "cost": "Estimula desonestidade e corrupção do julgamento.",
+    "containment": null,
+    "table": "Identifique o que mudou entre a promessa e o ato.",
+    "indexName": "Hand of Horror"
+  },
+  {
+    "id": "lotm-leymano-s-travels",
+    "code": null,
+    "grade": 2,
+    "name": "Viagens de Leymano",
+    "aliases": [
+      "Leymano's Travels"
+    ],
+    "chapters": [
+      404,
+      740,
+      777,
+      791
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Leymano%27s_Travels",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Caderno de registro de poderes.",
+    "effect": "Armazena manifestações observadas para reproduzi-las uma vez.",
+    "cost": "Favorece desorientação e perda de rumo.",
+    "containment": null,
+    "table": "Anote em público que página foi usada.",
+    "indexName": "Leymano's Travels"
+  },
+  {
+    "id": "lotm-lie",
+    "code": null,
+    "grade": 2,
+    "name": "Mentira",
+    "aliases": [
+      "Lie"
+    ],
+    "chapters": [
+      514,
+      519
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Lie",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Máscara prateada de aspecto variável.",
+    "effect": "Altera a aparência e oferece recursos de ilusionismo e mobilidade.",
+    "cost": "Amplifica emoções pessoais.",
+    "containment": null,
+    "table": "Peça um detalhe emocional que o disfarce não esconda.",
+    "indexName": "Lie"
+  },
+  {
+    "id": "lotm-mental-terror-candle",
+    "code": null,
+    "grade": 2,
+    "name": "Vela do Terror Mental",
+    "aliases": [
+      "Mental Terror Candle"
+    ],
+    "chapters": [
+      307,
+      308,
+      316,
+      482
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Mental_Terror_Candle",
+    "primary": {
+      "chapter": 316,
+      "url": "https://www.webnovel.com/book/11022733006234505/36922666770291138"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Vela curta de pavio escuro.",
+    "effect": "Dá acesso às camadas profundas da mente e permite sugestões.",
+    "cost": "Permanecer tempo demais pode impedir o retorno ao próprio corpo.",
+    "containment": null,
+    "table": "Combine limites de intimidade e um sinal de saída.",
+    "indexName": "Mental Terror Candle"
+  },
+  {
+    "id": "lotm-mother-of-success",
+    "code": null,
+    "grade": 2,
+    "name": "Mãe do Sucesso",
+    "aliases": [
+      "Mother of Success"
+    ],
+    "chapters": [
+      1025,
+      1033
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Mother_of_Success",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Amuleto de quatro folhas.",
+    "effect": "Acumula sorte a partir de fracassos.",
+    "cost": "Amplifica falhas pessoais.",
+    "containment": null,
+    "table": "Convide a mesa a escolher quando arriscar outra tentativa.",
+    "indexName": "Mother of Success"
+  },
+  {
+    "id": "lotm-needle-and-tube",
+    "code": null,
+    "grade": 2,
+    "name": "Agulha e Tubo",
+    "aliases": [
+      "Needle and Tube"
+    ],
+    "chapters": [
+      309
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Needle_and_Tube",
+    "primary": null,
+    "status": "index",
+    "note": "O índice geral usa grau 2. O texto da ficha individual trata o grau como incerto.",
+    "description": "Seringa ligada a um reservatório.",
+    "effect": "Na ficção, devolve vitalidade armazenada e reforça o corpo.",
+    "cost": "O armazenamento enfraquece o usuário e a repetição pode deixar sequelas.",
+    "containment": null,
+    "table": "Registre uma reserva e o custo narrativo sem detalhar procedimentos.",
+    "indexName": "Needle and Tube"
+  },
+  {
+    "id": "lotm-shapeshifting-hat",
+    "code": null,
+    "grade": 2,
+    "name": "Chapéu Mutável",
+    "aliases": [
+      "Shapeshifting Hat"
+    ],
+    "chapters": [
+      257,
+      344
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Shapeshifting_Hat",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Chapéu que muda de forma.",
+    "effect": "Facilita deslocamento submerso e efeitos de vento e água.",
+    "cost": "Aumenta o desejo de água e enfraquece em terra.",
+    "containment": null,
+    "table": "Marque uma oportunidade de voltar ao cais.",
+    "indexName": "Shapeshifting Hat"
+  },
+  {
+    "id": "lotm-shermane-box",
+    "code": null,
+    "grade": 2,
+    "name": "Caixa de Shermane",
+    "aliases": [
+      "Shermane Box"
+    ],
+    "chapters": [
+      1314
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Shermane_Box",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Caixa associada a fascínio sobrenatural.",
+    "effect": "Confere beleza e magnetismo.",
+    "cost": "Observadores podem perder o discernimento.",
+    "containment": null,
+    "table": "Explore a distorção de depoimentos sem violar limites acordados.",
+    "indexName": "Shermane Box"
+  },
+  {
+    "id": "lotm-sleep-bugle",
+    "code": null,
+    "grade": 2,
+    "name": "Corneta do Sono",
+    "aliases": [
+      "Sleep Bugle"
+    ],
+    "chapters": [
+      828
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Sleep_Bugle",
+    "primary": null,
+    "status": "index",
+    "note": "Grau sugerido pelo índice geral. Numeração não localizada.",
+    "description": "Instrumento de crânio.",
+    "effect": "Produz uma melodia tranquilizadora.",
+    "cost": null,
+    "containment": null,
+    "table": "Ofereça uma pausa numa multidão em pânico.",
+    "indexName": "Sleep Bugle"
+  },
+  {
+    "id": "lotm-sun-brooch",
+    "code": null,
+    "grade": 2,
+    "name": "Broche Solar",
+    "aliases": [
+      "Sun Brooch"
+    ],
+    "chapters": [
+      257,
+      344,
+      345,
+      874
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Sun_Brooch",
+    "primary": {
+      "chapter": 345,
+      "url": "https://www.webnovel.com/pt/book/11022733006234505/37223783437748861"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Broche de afinidade solar.",
+    "effect": "Permite manifestações de luz e purificação.",
+    "cost": "O usuário sente calor crescente.",
+    "containment": null,
+    "table": "Ilumine um vestígio enquanto outra pessoa registra o resultado.",
+    "indexName": "Sun Brooch"
+  },
+  {
+    "id": "lotm-thunder-god-s-roar",
+    "code": null,
+    "grade": 2,
+    "name": "Rugido do Deus do Trovão",
+    "aliases": [
+      "Thunder God's Roar"
+    ],
+    "chapters": [
+      768,
+      1116,
+      1248
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Thunder_God%27s_Roar",
+    "primary": {
+      "chapter": 1116,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/familiar-gaze_43764546451588050"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Martelo azul com descargas prateadas.",
+    "effect": "Gera trovão e desorientação.",
+    "cost": "Aumenta irritação e exposição a ataques na escuridão.",
+    "containment": null,
+    "table": "Escolha entre fazer barulho e manter a surpresa.",
+    "indexName": "Thunder God's Roar"
+  },
+  {
+    "id": "lotm-traveler-robe",
+    "code": null,
+    "grade": 2,
+    "name": "Túnica do Viajante",
+    "aliases": [
+      "Traveler Robe"
+    ],
+    "chapters": [
+      1337,
+      1338,
+      1359
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Traveler_Robe",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Manto preto marcado com uma porta.",
+    "effect": "Permite teletransporte.",
+    "cost": "Aperta o corpo a cada deslocamento.",
+    "containment": null,
+    "table": "Decida quem vai preparar a volta.",
+    "indexName": "Traveler Robe"
+  },
+  {
+    "id": "lotm-whip-of-mind",
+    "code": null,
+    "grade": 2,
+    "name": "Chicote da Mente",
+    "aliases": [
+      "Whip of Mind"
+    ],
+    "chapters": [
+      591
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Whip_of_Mind",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Anel escuro com saliência pontiaguda.",
+    "effect": "Desfere um choque mental e melhora a destreza com armas.",
+    "cost": "Provoca dores de cabeça.",
+    "containment": null,
+    "table": "Apresente uma oportunidade breve para interromper um ritual.",
+    "indexName": "Whip of Mind"
+  },
+  {
+    "id": "lotm-wintry-blade",
+    "code": null,
+    "grade": 2,
+    "name": "Lâmina Invernal",
+    "aliases": [
+      "Wintry Blade"
+    ],
+    "chapters": [
+      1021
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Wintry_Blade",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Lâmina triangular quase invisível.",
+    "effect": "Gela o corpo e o pensamento da vítima.",
+    "cost": "O portador perde calor e corre risco de se tornar morto-vivo.",
+    "containment": null,
+    "table": "Faça o frio denunciar a aproximação.",
+    "indexName": "Wintry Blade"
+  },
+  {
+    "id": "lotm-word-of-the-sea",
+    "code": null,
+    "grade": 2,
+    "name": "Palavra do Mar",
+    "aliases": [
+      "Word of the Sea",
+      "Palavra do Oceano"
+    ],
+    "chapters": [
+      822,
+      923,
+      925,
+      1320
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Word_of_the_Sea",
+    "primary": {
+      "chapter": 923,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/after-effects_42348959590568205"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Bengala escura com prata.",
+    "effect": "Controla fenômenos de água, vento e eletricidade.",
+    "cost": "Canta periodicamente sem obedecer à necessidade de silêncio.",
+    "containment": null,
+    "table": "Planeje a infiltração em torno do próximo canto.",
+    "indexName": "Word of the Sea"
+  },
+  {
+    "id": "lotm-creeping-hunger",
+    "code": null,
+    "grade": 2,
+    "name": "Fome Rastejante",
+    "aliases": [
+      "Creeping Hunger",
+      "Fome Crescente"
+    ],
+    "chapters": [
+      146,
+      187,
+      481,
+      781,
+      826
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Creeping_Hunger",
+    "primary": {
+      "chapter": 826,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/the-thought-of-being-forgotten_41501968954353876"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Luva com apetite próprio.",
+    "effect": "Usa poderes de almas armazenadas.",
+    "cost": "A fome ameaça o próprio portador. As condições mudam ao longo do romance.",
+    "containment": "Na fase posterior à fusão, cogumelos a intimidam. Não generalizar para a peça inicial.",
+    "table": "Escolham a fase da peça e combinem limites de horror.",
+    "indexName": "Creeping Hunger"
+  },
+  {
+    "id": "lotm-death-knell",
+    "code": null,
+    "grade": 2,
+    "name": "Dobre Fúnebre",
+    "aliases": [
+      "Death Knell",
+      "Sino da Morte"
+    ],
+    "chapters": [
+      707,
+      708,
+      757,
+      1010,
+      1171
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Death_Knell",
+    "primary": {
+      "chapter": 757,
+      "url": "https://www.webnovel.com/book/11022733006234505/40999258064746328"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Revólver extraordinário.",
+    "effect": "Explora fraquezas e concentra dano.",
+    "cost": "Impõe ao usuário uma fragilidade ou fobia temporária.",
+    "containment": null,
+    "table": "Combine uma vulnerabilidade ficcional aceitável com o jogador.",
+    "indexName": "Death Knell"
+  },
+  {
+    "id": "lotm-judge-button",
+    "code": null,
+    "grade": 2,
+    "name": "Botão do Juiz",
+    "aliases": [
+      "Judge Button"
+    ],
+    "chapters": [
+      674,
+      1079
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Judge_Button",
+    "primary": {
+      "chapter": 1079,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/the-hardworking-gardeners_43549484017314042"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Botão de aspecto comum.",
+    "effect": "Relaciona-se aos poderes de imposição do Juiz.",
+    "cost": "O usuário tende a provocar hostilidade.",
+    "containment": null,
+    "table": "Apresente uma ordem que também crie atrito social.",
+    "indexName": "Judge Button"
+  },
+  {
+    "id": "lotm-biological-poison-bottle",
+    "code": null,
+    "grade": 2,
+    "name": "Frasco de Veneno Biológico",
+    "aliases": [
+      "Biological Poison Bottle"
+    ],
+    "chapters": [
+      349,
+      368,
+      378,
+      735
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Biological_Poison_Bottle",
+    "primary": {
+      "chapter": 735,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/another-visit_40858539098427873"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Frasco castanho translúcido.",
+    "effect": "Libera efeitos tóxicos sobrenaturais.",
+    "cost": "O usuário também pode ser afetado.",
+    "containment": null,
+    "table": "Priorize localizar e retirar a peça sem descrever técnicas reais.",
+    "indexName": "Biological Poison Bottle"
+  },
+  {
+    "id": "lotm-blade-of-poison",
+    "code": null,
+    "grade": 2,
+    "name": "Lâmina de Veneno",
+    "aliases": [
+      "Blade of Poison"
+    ],
+    "chapters": [
+      923
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Blade_of_Poison",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Lâmina curta.",
+    "effect": "Pode causar um efeito venenoso imprevisível.",
+    "cost": "Provoca embriaguez e reduz a eficácia de remédios no portador.",
+    "containment": null,
+    "table": "Descreva sintomas como pista para reconhecer a peça.",
+    "indexName": "Blade of Poison"
+  },
+  {
+    "id": "lotm-cardi-s-ring",
+    "code": null,
+    "grade": 2,
+    "name": "Anel de Cardi",
+    "aliases": [
+      "Cardi's Ring"
+    ],
+    "chapters": [
+      768
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Cardi%27s_Ring",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Anel usado em confronto mental.",
+    "effect": "Abala o alvo e prejudica seu discernimento.",
+    "cost": "Pode fragmentar a percepção de identidade do usuário.",
+    "containment": null,
+    "table": "Combine um limite para cenas de influência mental.",
+    "indexName": "Cardi's Ring"
+  },
+  {
+    "id": "lotm-notary-certificate",
+    "code": null,
+    "grade": 2,
+    "name": "Certificado Notarial",
+    "aliases": [
+      "Notary Certificate"
+    ],
+    "chapters": [
+      251,
+      332,
+      767
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Notary_Certificate",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Folha alaranjada com símbolos solares.",
+    "effect": "Vincula sobrenaturalmente as partes de um juramento.",
+    "cost": "As obrigações também limitam quem propõe o pacto.",
+    "containment": null,
+    "table": "Peça que cada parte repita a cláusula com suas palavras.",
+    "indexName": "Notary Certificate"
+  },
+  {
+    "id": "lotm-scales-of-luck",
+    "code": null,
+    "grade": 2,
+    "name": "Balança da Sorte",
+    "aliases": [
+      "Scales of Luck"
+    ],
+    "chapters": [
+      725,
+      730,
+      735,
+      744
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Scales_of_Luck",
+    "primary": {
+      "chapter": 735,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/another-visit_40858539098427873"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Colar de prata com pingente.",
+    "effect": "Favorece coincidências benéficas.",
+    "cost": "O ganho traz um período posterior de azar.",
+    "containment": null,
+    "table": "Combine uma complicação futura antes do benefício.",
+    "indexName": "Scales of Luck"
+  },
+  {
+    "id": "lotm-scarlet-lunar-corona",
+    "code": null,
+    "grade": 2,
+    "name": "Coroa Lunar Escarlate",
+    "aliases": [
+      "Scarlet Lunar Corona"
+    ],
+    "chapters": [
+      331,
+      347,
+      350,
+      595
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Scarlet_Lunar_Corona",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Adorno vermelho-escuro luminoso.",
+    "effect": "Protege da influência da lua cheia.",
+    "cost": "Esfria gradualmente o sangue de quem o usa.",
+    "containment": null,
+    "table": "Negocie o momento de deixar o abrigo.",
+    "indexName": "Scarlet Lunar Corona"
+  },
+  {
+    "id": "lotm-tinder",
+    "code": null,
+    "grade": 2,
+    "name": "Isca de Fogo",
+    "aliases": [
+      "Tinder"
+    ],
+    "chapters": [
+      608,
+      609,
+      612,
+      664
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Tinder",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Luva capaz de variar a cor.",
+    "effect": "Reforça persuasão e permite furtar capacidades.",
+    "cost": "O portador pode perder os próprios pertences.",
+    "containment": null,
+    "table": "Confronte uma aquisição com uma perda percebida tarde demais.",
+    "indexName": "Tinder"
+  },
+  {
+    "id": "lotm-alcohol-nemesis",
+    "code": null,
+    "grade": 3,
+    "name": "Nêmesis do Álcool",
+    "aliases": [
+      "Alcohol Nemesis"
+    ],
+    "chapters": [
+      1001,
+      1010
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Alcohol_Nemesis",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Broche de diamante.",
+    "effect": "Mantém lucidez e resistência a interferências mentais.",
+    "cost": "A exposição prejudica órgãos e cognição.",
+    "containment": null,
+    "table": "Compare dois relatos da mesma noite.",
+    "indexName": "Alcohol Nemesis"
+  },
+  {
+    "id": "lotm-broken-finger",
+    "code": null,
+    "grade": 3,
+    "name": "Dedo Partido",
+    "aliases": [
+      "Broken Finger"
+    ],
+    "chapters": [
+      788,
+      823,
+      826,
+      1043
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Broken_Finger",
+    "primary": {
+      "chapter": 826,
+      "url": "https://www.webnovel.com/book/lord-of-mysteries_11022733006234505/the-thought-of-being-forgotten_41501968954353876"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Pinça com fragmentos de dedos.",
+    "effect": "Aumenta a habilidade de furtar objetos.",
+    "cost": "Desperta impulsos de furto.",
+    "containment": null,
+    "table": "Pergunte que objeto apareceu inesperadamente numa bolsa.",
+    "indexName": "Broken Finger"
+  },
+  {
+    "id": "lotm-master-key",
+    "code": null,
+    "grade": 3,
+    "name": "Chave Mestra",
+    "aliases": [
+      "Master Key"
+    ],
+    "chapters": [
+      309,
+      316,
+      322,
+      336
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Master_Key",
+    "primary": {
+      "chapter": 336,
+      "url": "https://www.webnovel.com/book/11022733006234505/37177789723506544"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Chave de aspecto simples.",
+    "effect": "Abre fechaduras comuns e facilita transpor barreiras.",
+    "cost": "O usuário se perde e pode chegar a lugares indesejados.",
+    "containment": null,
+    "table": "Mostre dois destinos plausíveis antes de atravessar.",
+    "indexName": "Master Key"
+  },
+  {
+    "id": "lotm-murloc-cufflink",
+    "code": null,
+    "grade": 3,
+    "name": "Abotoadura de Murloc",
+    "aliases": [
+      "Murloc Cufflink"
+    ],
+    "chapters": [
+      513,
+      632,
+      661,
+      914
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Murloc_Cufflink",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Abotoadura azul.",
+    "effect": "Facilita respirar e se mover sob a água.",
+    "cost": "Calor e secura provocam fadiga.",
+    "containment": null,
+    "table": "Escolha um trajeto aquático para evitar uma perseguição.",
+    "indexName": "Murloc Cufflink"
+  },
+  {
+    "id": "lotm-green-essence",
+    "code": null,
+    "grade": 3,
+    "name": "Essência Verde",
+    "aliases": [
+      "Green Essence"
+    ],
+    "chapters": [
+      910,
+      913,
+      987
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Green_Essence",
+    "primary": {
+      "chapter": 913,
+      "url": "https://www.webnovel.com/book/11022733006234505/42250632773558669"
+    },
+    "status": "mention",
+    "note": null,
+    "description": "Anel de ouro e esmeralda.",
+    "effect": "Trata ferimentos e doenças leves na ficção.",
+    "cost": "Atrai mosquitos.",
+    "containment": null,
+    "table": "Use o enxame como pista da passagem do anel.",
+    "indexName": "Green Essence"
+  },
+  {
+    "id": "lotm-band-of-light-ring",
+    "code": null,
+    "grade": null,
+    "name": "Anel da Faixa de Luz",
+    "aliases": [
+      "Band of Light Ring"
+    ],
+    "chapters": [
+      343
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Band_of_Light_Ring",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Anel de afinidade solar.",
+    "effect": "Gera luz ofuscante e manifestações solares.",
+    "cost": "Altera gradualmente a devoção religiosa.",
+    "containment": null,
+    "table": "Crie uma distração visível para todos.",
+    "indexName": "Band of Light Ring"
+  },
+  {
+    "id": "lotm-building-blocks",
+    "code": null,
+    "grade": null,
+    "name": "Blocos de Construção",
+    "aliases": [
+      "Building Blocks"
+    ],
+    "chapters": [
+      320,
+      321
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Building_Blocks",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Blocos coloridos.",
+    "effect": "Vinculam uma construção em miniatura a um prédio real.",
+    "cost": "Pode ser impossível sair sem ajuda de fora.",
+    "containment": null,
+    "table": "Deixe um aliado do lado externo com instruções.",
+    "indexName": "Building Blocks"
+  },
+  {
+    "id": "lotm-moonlight-sash",
+    "code": null,
+    "grade": null,
+    "name": "Faixa do Luar",
+    "aliases": [
+      "Moonlight Sash"
+    ],
+    "chapters": [
+      1001,
+      1010
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Moonlight_Sash",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Cinto de couro.",
+    "effect": "Atenua efeitos solares e elétricos.",
+    "cost": "A percepção aguçada expõe o portador ao que não deveria notar.",
+    "containment": null,
+    "table": "Escolha um sentido para orientar a investigação.",
+    "indexName": "Moonlight Sash"
+  },
+  {
+    "id": "lotm-oath-of-rose",
+    "code": null,
+    "grade": null,
+    "name": "Juramento da Rosa",
+    "aliases": [
+      "Oath of Rose"
+    ],
+    "chapters": [
+      1001,
+      1010,
+      1058
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Oath_of_Rose",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Dois anéis claros com safiras.",
+    "effect": "Compartilham sentidos e pensamentos entre os portadores.",
+    "cost": "Pensamentos podem atravessar a ligação involuntariamente.",
+    "containment": null,
+    "table": "Use apenas pensamentos ficcionais autorizados pelos participantes.",
+    "indexName": "Oath of Rose"
+  },
+  {
+    "id": "lotm-rever-s-shout-of-despair",
+    "code": null,
+    "grade": null,
+    "name": "Grito de Desespero de Rever",
+    "aliases": [
+      "Rever's Shout of Despair"
+    ],
+    "chapters": [
+      1025,
+      1029,
+      1033,
+      1171
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Rever%27s_Shout_of_Despair",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Arma cinza ligada a um grito sobrenatural.",
+    "effect": "Cada disparo traz um ataque mental.",
+    "cost": "O portador também escuta o grito de tempos em tempos.",
+    "containment": null,
+    "table": "Faça o eco indicar o paradeiro do antigo portador.",
+    "indexName": "Rever's Shout of Despair"
+  },
+  {
+    "id": "lotm-specter-portrait-frame",
+    "code": null,
+    "grade": null,
+    "name": "Moldura do Espectro",
+    "aliases": [
+      "Specter Portrait Frame"
+    ],
+    "chapters": [
+      447
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Specter_Portrait_Frame",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Moldura de madeira marcada.",
+    "effect": "Aprisiona o espírito de quem a contempla.",
+    "cost": "O operador também pode ficar preso.",
+    "containment": null,
+    "table": "Peça uma abordagem indireta para recuperar a peça.",
+    "indexName": "Specter Portrait Frame"
+  },
+  {
+    "id": "lotm-trumpet-telegraph",
+    "code": null,
+    "grade": null,
+    "name": "Telégrafo com Corneta",
+    "aliases": [
+      "Trumpet Telegraph"
+    ],
+    "chapters": [
+      415,
+      416
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Trumpet_Telegraph",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Pequeno aparelho dourado com corneta.",
+    "effect": "Projeta a voz numa área extensa.",
+    "cost": "Também devolve ao portador uma massa de sons do entorno.",
+    "containment": null,
+    "table": "Escolha entre alertar a população e manter a posição em segredo.",
+    "indexName": "Trumpet Telegraph"
+  },
+  {
+    "id": "lotm-remains-of-a-deformed-person",
+    "code": null,
+    "grade": 1,
+    "name": "Restos de uma Pessoa Deformada",
+    "aliases": [
+      "Remains of a Deformed Person"
+    ],
+    "chapters": [
+      1158
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Remains_of_a_Deformed_Person",
+    "primary": null,
+    "status": "index",
+    "note": null,
+    "description": "Restos sob custódia da Cidade de Prata. Nome descritivo.",
+    "effect": null,
+    "cost": null,
+    "containment": null,
+    "table": "Conduza uma identificação sem presumir que a peça possa ser ativada.",
+    "indexName": "Remains of a Deformed Person"
+  },
+  {
+    "id": "lotm-goddess-s-sword",
+    "code": null,
+    "grade": 1,
+    "name": "Espada da Deusa",
+    "aliases": [
+      "Goddess's Sword"
+    ],
+    "chapters": [
+      167,
+      285
+    ],
+    "index": "https://lordofmysteries.wiki.gg/wiki/Goddess%27s_Sword",
+    "primary": null,
+    "status": "index",
+    "note": "Relíquia sagrada. Grau e inclusão como selado segundo a classificação do índice.",
+    "description": "Espada de osso com inscrições e brilho branco.",
+    "effect": "Absorve luz e acalma pensamentos ao toque.",
+    "cost": "Pode capturar a atenção de quem a observa.",
+    "containment": null,
+    "table": "Investigue por que as testemunhas pararam de acompanhar a cena.",
+    "indexName": "Goddess's Sword"
+  }
+]

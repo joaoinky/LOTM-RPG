@@ -119,6 +119,18 @@ afterAll(async () => {
 });
 
 describe('Worker + Durable Object (workerd)', () => {
+  it('entrega o acervo somente ao mestre ativo da campanha, sem cache', async () => {
+    const url = base + '/api/campaigns/' + seed.campaignId + '/artifacts';
+    const read = async (id: string) => fetch(url, { headers: {authorization: 'Bearer ' + await token(id)} });
+    expect((await fetch(url)).status).toBe(401);
+    expect((await read(seed.playerIds[0]!)).status).toBe(403);
+    expect((await read(await sb.createUser('visitor@example.invalid'))).status).toBe(403);
+    const response = await read(seed.masterId);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(await response.json()).toContainEqual(expect.objectContaining({code:'2-049'}));
+  });
+
   it('fornece apenas a configuração pública ao navegador', async () => {
     const response = await fetch(base + '/api/config');
     expect(response.status).toBe(200);

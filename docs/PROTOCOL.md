@@ -44,3 +44,5 @@ Códigos de fechamento: `4003` acesso revogado (cliente não reconecta); `4001` 
 - Para histórico, snapshots e RLS valem as regras de visibilidade acima. Nenhum cliente antigo deve permanecer ativo durante a atualização conjunta do Worker e do frontend.
 
 Para novos artefatos, `item.add` exige `artifact` com `effect`, `cost` e `containment` públicos. O cartão acompanha o evento e o checkpoint. A ativação narrativa não consome a peça automaticamente.
+
+`GET /api/campaigns/:id/artifacts` exige autenticação e participação ativa como mestre. Resposta sem cache. A seleção só existe na interface do mestre. Atribuir usa o mesmo `item.add` manual com ID de exemplar novo, nome público e os três campos públicos. IDs do acervo, aliases, fontes, capítulos e sugestões não são enviados pela ação. Sem nova tabela ou alteração de eventos.

@@ -90,3 +90,10 @@ input, select { max-width: 100%; }
 .dispatch small, .journal h4 { color: #e2c078; }
 .dispatch h4, .journal h4, .journal p { margin: 5px 0; }
 .journal { border-top: 1px solid var(--line); padding-top: 12px; }
+
+.archive { grid-column: 1 / -1; }
+.archive label { display: grid; gap: 5px; min-width: 0; }
+.archive input, .archive select, .archive textarea { min-width: 0; width: 100%; }
+.archive article { border-top: 1px solid var(--line); }
+.archive .case-form { border-top: 1px dashed var(--accent); padding-top: 12px; }
+.archive .case-form button.ghost { margin: 4px 0; }

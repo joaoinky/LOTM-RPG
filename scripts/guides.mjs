@@ -4,6 +4,17 @@ const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf
 const rules = JSON.parse(read('src/shared/rules.json'));
 const cards = rules.paths.map((p) => '### ' + p.name + ' · Sequência 9\n\n' + [p.role, p.power, p.limit].join(' '));
 const revision = rules.version + '+' + createHash('sha256').update(JSON.stringify(rules)).digest('hex').slice(0, 12);
+const catalog = JSON.parse(read('src/worker/artifacts.json'));
+const inventory = catalog.filter((a) => a.status !== 'example');
+const archiveVersion = createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 12);
+const coverage =
+  'Acervo do Livro 1 · ' +
+  archiveVersion +
+  ' · ' +
+  inventory.length +
+  ' fichas, ' +
+  inventory.filter((a) => a.primary).length +
+  ' com menção direta localizada. Referências parciais, sem garantia de cobertura total.';
 const section = rules.paths
   .map(({ name, eight }) =>
     [
@@ -19,7 +30,7 @@ const block = /<!-- cards:start -->[\s\S]*?<!-- cards:end -->/;
 if (!block.test(currentManual)) throw new Error('Faltam os marcadores de fichas no manual.');
 const manual = currentManual.replace(
   block,
-  () => '<!-- cards:start -->\nRegras ' + revision + '\n\n' + section + '\n<!-- cards:end -->',
+  () => '<!-- cards:start -->\nRegras ' + revision + '\n\n' + coverage + '\n\n' + section + '\n<!-- cards:end -->',
 );
 const target = new URL('../docs/MESTRE-IA.md', import.meta.url);
 const output =
