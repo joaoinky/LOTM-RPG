@@ -7,6 +7,20 @@ export type Role = 'master' | 'player';
 export type Rarity = 'common' | 'rare' | 'artifact';
 export type Visibility = 'all' | 'master';
 
+import type { Action } from './protocol';
+
+export type Faction = Omit<Extract<Action,{kind:'faction.move'}>,'kind'|'id'> & { id:string };
+export interface Dispatch {
+  id:string;
+  alias:string;
+  contact:string;
+  message:string;
+  category:Extract<Action,{kind:'faction.publish'}>['category'];
+  cost?:string;
+  replies:string[];
+  outcome?:string;
+}
+
 export interface Clue {
   id: string;
   title: string;
@@ -72,6 +86,9 @@ export interface MasterNote {
 }
 
 export interface SessionState {
+  factions?: Faction[];
+  moves?: Faction[];
+  dispatches?: Dispatch[];
   drafts?: Clue[];
   clues?: Clue[];
   theories?: LogEntry[];
@@ -96,6 +113,10 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | { type: 'faction.moved'; payload: Faction }
+  | { type: 'faction.published'; payload: Dispatch }
+  | { type: 'faction.replied'; payload: { id:string; response:string } }
+  | { type: 'faction.settled'; payload: { id:string; outcome:string } }
   | { type: 'clue.drafted'; payload: Clue }
   | { type: 'clue.revealed'; payload: Clue }
   | { type: 'case.theorized'; payload: Omit<LogEntry, 'seq'> }
@@ -146,7 +167,7 @@ export type CampaignEvent = DomainEvent & {
 };
 
 export function visibilityOf(type: EventType): Visibility {
-  return type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
+  return type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
 }
 
 function bump(c: Character, seq: number): Character {
@@ -168,6 +189,19 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'faction.moved':
+      s.factions = [ev.payload,...(s.factions ?? []).filter(f=>f.id!==ev.payload.id)];
+      s.moves = [ev.payload,...(s.moves ?? [])].slice(0,60);
+      break;
+    case 'faction.published':
+      s.dispatches = [ev.payload,...(s.dispatches ?? [])];
+      break;
+    case 'faction.replied':
+      s.dispatches = s.dispatches?.map(d=>d.id===ev.payload.id ? {...d,replies:[...d.replies,ev.payload.response]} : d);
+      break;
+    case 'faction.settled':
+      s.dispatches = s.dispatches?.map(d=>d.id===ev.payload.id ? {...d,outcome:ev.payload.outcome} : d);
+      break;
     case 'clue.drafted':
       s.drafts = [...(s.drafts ?? []), ev.payload];
       break;
@@ -271,7 +305,7 @@ export function applyTick(state: SessionState, seq: number): SessionState {
 /** Visão filtrada do estado para um papel. Segredos nunca saem para jogadores. */
 export function viewFor(state: SessionState, role: Role): SessionState {
   if (role === 'master') return state;
-  const { drafts, ...visible } = state;
+  const { drafts, factions, moves, ...visible } = state;
   return { ...visible, masterNotes: [] };
 }
 

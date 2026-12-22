@@ -97,3 +97,9 @@ input, select { max-width: 100%; }
 .archive article { border-top: 1px solid var(--line); }
 .archive .case-form { border-top: 1px dashed var(--accent); padding-top: 12px; }
 .archive .case-form button.ghost { margin: 4px 0; }
+
+.factions { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
+.factions .card { margin: 12px 0; min-width: 0; }
+.factions .secret { border-left: 3px solid var(--accent); }
+.factions select { max-width: 100%; }
+.factions .dispatch p { white-space: pre-wrap; }

@@ -99,6 +99,41 @@ export function decide(ctx: DecideContext, action: Action): Decision {
 
     case 'character.set_sequence':
       return reject('forbidden', 'use o preparo da poção para avançar');
+    case 'faction.move': {
+      if (!isMaster) return reject('forbidden','apenas o mestre conduz facções');
+      const {kind, id, revision, ...fields} = action;
+      const current = state.factions?.find(f=>f.id===id);
+      if ((id && !current) || (current?.revision ?? 0)!==revision)
+        return reject('invalid_state','a facção mudou, revise a situação');
+      if (state.factions?.some(f=>f.id!==id && f.name.toLowerCase()===fields.name.toLowerCase()))
+        return reject('invalid_state','use um nome distinto para esta célula');
+      return {ok:true,critical:false,event:{type:'faction.moved',payload:{
+        ...fields,id:id ?? ctx.newId(),revision:revision+1,
+      }}};
+    }
+    case 'faction.publish': {
+      if (!isMaster) return reject('forbidden','apenas o mestre publica');
+      if (state.factions?.find(f=>f.id===action.id)?.revision!==action.revision)
+        return reject('invalid_state','revise a facção antes de publicar');
+      const {alias, contact, category, message, cost} = action;
+      if (category==='Oferta' && !cost) return reject('invalid_state','informe o preço do favor');
+      // ID público independente. Nunca propagar o objeto da facção.
+      return {ok:true,critical:false,event:{type:'faction.published',payload:{
+        id:ctx.newId(),alias,contact,category,message,replies:[],...(category==='Oferta'?{cost}:{}),
+      }}};
+    }
+    case 'faction.reply':
+    case 'faction.settle': {
+      const {id}=action;
+      const d=state.dispatches?.find(row=>row.id===id);
+      if (action.kind==='faction.settle' && !isMaster) return reject('forbidden','apenas o mestre encerra');
+      if (!d || d.category!=='Oferta' || d.outcome) return reject('invalid_state','oferta indisponível');
+      if (action.kind==='faction.settle')
+        return {ok:true,critical:false,event:{type:'faction.settled',payload:{id,outcome:action.outcome}}};
+      if (d.replies.length>=12 || d.replies.includes(action.response))
+        return reject('invalid_state','resposta repetida ou limite de propostas atingido');
+      return {ok:true,critical:false,event:{type:'faction.replied',payload:{id,response:action.response}}};
+    }
     case 'clue.draft': {
       if (!isMaster) return reject('forbidden', 'apenas o mestre prepara pistas');
       const { title, origin, body } = action;

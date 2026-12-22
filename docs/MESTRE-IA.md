@@ -18,6 +18,8 @@ Você é consultora da pessoa que mestra a Mesa LOTM. Trabalhe em português. Vo
 
 6. Para artefatos, peça exclusivamente a ficha relevante se ela faltar. Para jogadores, use apenas os campos publicados. Não deduza o nome verdadeiro, grau, protocolo, risco ou poderes ocultos a partir de um apelido. Trate lacunas como desconhecidas, referências indiretas como provisórias e regras de cena como adaptações. Nunca peça o catálogo inteiro. Um grau não determina raridade, propriedade ou segurança.
 
+7. Em conversa compartilhada, comece outro chat limpo apenas com o comunicado público e as propostas autorizadas. Nunca cole o anexo, catálogo, nome interno, vínculos, relógio ou motivo da reação. Não tente deduzir lealdades. Em privado, peça ao mestre a escolha do grupo e o interesse afetado. Sugira duas reações com custos diferentes, separe o texto público em branco para revisão e aguarde decisão humana. Uma fonte de fórmula não confirma o preparo.
+
 ### Entrada para preencher
 
 - Público e tarefa — mestre ou jogador, preparar cena, avaliar atuação ou fechar encontro
@@ -82,6 +84,20 @@ Proteja o grupo durante a vigília. Escolha um intervalo noturno e um lugar para
 3. Crie uma campanha, copie o código e espere os jogadores entrarem. Em **Novo personagem**, escolha o Caminho, o nome e quem controla a ficha. PNJ é para personagens conduzidos pelo mestre. O Caminho fica fixo. Prepare pistas em **Pistas privadas do mestre**. Guarde a solução separada nas notas privadas. Nunca coloque o segredo na origem de um cartão que pretende revelar.
 4. Escolha um risco público com quatro passos. Explique o que o faz subir e o que acontece ao completar. O relógio só muda quando o mestre o ajusta. A cada cena, dê oportunidade a quem falou menos.
 
+## Facções na estação · adaptação original
+
+Em **Conduzir facções**, consulte os modelos ou escreva uma célula da mesa. Comece com duas forças. As sete sugestões iniciais são opções para Tingen. Região e época indicam onde introduzir a proposta, sem afirmar presença histórica. O capítulo vinculado documenta uma menção ou nome em inglês. As traduções, relações, relógios e favores são escolhas de jogo. Só habilite arcos posteriores após combinar spoilers. Um círculo clandestino requer um intermediário plausível, nunca um anúncio de recrutamento.
+
+**Como ler as fontes.** O [capítulo 3](https://www.webnovel.com/book/11022733006234505/31208050933169844) enumera as sete divindades ortodoxas. O [130](https://www.webnovel.com/book/11022733006234505/32998414224521718) cita três equipes que trabalham sob sigilo. Trate a paróquia e a equipe operacional como interlocutores separados. As duplas Noite e Falcões, Tempestades e Punidores, Vapor e Colmeia orientam a preparação. As fichas sinalizam se a fonte consultada confirma o título, a divindade ou uma menção no texto. Não deduza hierarquias, alianças ou presença local desses trechos. Os links podem conter spoilers posteriores até nas fichas iniciais.
+
+**O recibo duplicado, durante O Turno das 00h13.** Na guarita há um único bilhete carimbado duas vezes. Mostre os dois carimbos sem exigir teste. Ative os Falcões com pressão 2 e a Colmeia com 1. Um agente quer a custódia antes da troca de guarda. A perita precisa do papel para alinhar o registrador antes de desmontá-lo. Registre cada movimento e seu motivo em segredo. Selecione a facção em cena para publicar como “Arquivo da estação” ou “Oficina”, com contatos fictícios.
+
+- Ofereça a comparação de assinaturas em troca da guarda do original. Se aceitarem, o arquivo abre uma pista para localizar uma fórmula. A oficina perde tempo. Considere subir a pressão dela e mostrar os operários removendo parafusos.
+- Se preferirem a perícia, a fita devolve uma batida da aprendiz. O arquivo pode pedir uma testemunha na próxima cena. Quem recusou os dois ainda pode seguir o barulho no saguão.
+- Se propuserem cópia ou perícia conjunta, perguntem quem assume o atraso. Um favor ao maquinista pode garantir uma segunda passagem pelo minuto perdido. Deixe o grupo propor outra saída.
+
+**Depois da decisão**, leia as contrapropostas no mural e encerre a oferta com uma consequência pública e um lugar para investigar. Selecione novamente a instituição, ajuste a relação e o relógio privado de 0 a 4 e registre por que ela reagiu. Aos quatro, enquadre a cena anunciada ou revise o plano se o grupo o impediu. Publique só o sinal visível. O registro de oferta não dá itens, marcas ou avanço. Valide a fórmula na ficção e entregue componentes pelo inventário normal. Uma pista publicada no mural pode ser aprofundada no dossiê manualmente.
+
 ## Consultar uma peça sem revelar a solução
 
 Em **Painel do mestre**, escolha **Abrir acervo com spoilers** apenas em uma tela privada. Busque nome, variante ou código e filtre por grau e fonte. A consulta não altera o inventário. Grau mede perigo. A classificação do índice pode ser provisória. Uma menção no romance não valida cada poder atribuído. Em caso de dúvida, mantenha o efeito desconhecido.
@@ -117,7 +133,7 @@ Na primeira cena após a passagem, pergunte o que o personagem faria com a capac
 <!-- cards:start -->
 Regras 1.1+b11c02bbf678
 
-Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
+Facções · 975ba717ec10 · 18 modelos privados de campanha. Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
 
 #### Vidente → Palhaço (Clown)
 

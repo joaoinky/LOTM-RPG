@@ -1,3 +1,4 @@
+import { Factions } from './Factions';
 import { Catalog } from './Catalog';
 import rules from '../../shared/rules.json';
 import { CaseFile, Journal } from './Case';
@@ -209,6 +210,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           </div>
         </section>
 
+        <Factions key={campaignId} state={s} master={isMaster} act={act} />
         <CaseFile state={s} master={isMaster} act={act} />
         {isMaster && (
           <MasterPanel

@@ -1,3 +1,4 @@
+import factions from './factions.json';
 import artifacts from './artifacts.json';
 // Worker HTTP: API + encaminhamento para o Durable Object da campanha.
 // Arquivos estáticos do frontend são servidos pelo binding ASSETS
@@ -61,10 +62,10 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (!UUID_RE.test(campaignId)) throw new HttpError(400, 'bad_request', 'id de campanha inválido');
     const sub = parts.slice(3).join('/');
 
-    if (sub === 'artifacts' && req.method === 'GET') {
+    if ((sub === 'artifacts' || sub === 'factions') && req.method === 'GET') {
       const { membership } = await requireMember(env, req, campaignId);
       if (membership.role !== 'master') throw new HttpError(403, 'forbidden', 'acervo reservado ao mestre');
-      return json(artifacts);
+      return json(sub === 'artifacts' ? artifacts : factions);
     }
 
     // POST /api/campaigns/:id/ticket  -> ticket de uso único para o WebSocket

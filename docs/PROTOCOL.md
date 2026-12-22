@@ -46,3 +46,7 @@ Códigos de fechamento: `4003` acesso revogado (cliente não reconecta); `4001` 
 Para novos artefatos, `item.add` exige `artifact` com `effect`, `cost` e `containment` públicos. O cartão acompanha o evento e o checkpoint. A ativação narrativa não consome a peça automaticamente.
 
 `GET /api/campaigns/:id/artifacts` exige autenticação e participação ativa como mestre. Resposta sem cache. A seleção só existe na interface do mestre. Atribuir usa o mesmo `item.add` manual com ID de exemplar novo, nome público e os três campos públicos. IDs do acervo, aliases, fontes, capítulos e sugestões não são enviados pela ação. Sem nova tabela ou alteração de eventos.
+
+## Facções
+
+GET /api/campaigns/:id/factions exige mestre ativo da campanha e responde sem cache. faction.move exige revisão 0 na criação ou a revisão vigente para editar. faction.moved tem visibilidade master. A projeção pública omite factions e moves (últimos 60 movimentos). faction.publish verifica a revisão e gera um comunicado público independente, sem referência ao ID privado. faction.reply registra até 12 propostas distintas por oferta. faction.settle é exclusivo do mestre e fecha a oferta. Publicações são históricas. Respostas e consequências não alteram fichas. As coleções são opcionais em checkpoints antigos. O catálogo é carregado em memória só na consulta do mestre.

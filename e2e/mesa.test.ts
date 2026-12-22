@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
@@ -128,7 +129,10 @@ async function send(page: Page, field: string, text: string) {
   await page.getByText(text).waitFor();
 }
 
-it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas privadas', async () => {
+it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas privadas',()=>runRoom(false));
+it('negocia com uma facção e recupera o mural sem revelar os bastidores',()=>runRoom(true));
+
+async function runRoom(factions:boolean) {
   const sb = await createFakeSupabase();
   const workerPort = 18788;
   sb.url = 'http://' + host + ':14173';
@@ -217,6 +221,54 @@ it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas p
     expect(player.url()).toBe(master.url());
     await player.getByText(/O mestre vai criar/).waitFor();
     await master.getByText(/Escolha o jogador no painel/).waitFor();
+    if (factions) {
+      for (const file of readdirSync('dist/web/assets')) {
+        if (file.endsWith('.js')) {
+          const bundle=readFileSync(resolve('dist/web/assets',file),'utf8');
+          expect(bundle.includes('Falcões Noturnos')||bundle.includes('Twilight Hermit Order')).toBe(false);
+        }
+      }
+      const click=(page:Page,name:string)=>page.getByRole('button',{name,exact:true}).click();
+      await click(master,'Conduzir facções');
+      await click(master,'Consultar facções do Livro 1');
+      const model=master.getByLabel('Modelo de facção');
+      await model.waitFor();
+      expect(await model.innerText()).not.toContain('Tarô');
+      await model.selectOption({label:'Falcões Noturnos'});
+      await master.getByLabel('Movimento privado').fill('Guardar o bilhete');
+      await master.getByLabel('Motivo da reação').fill(secret);
+      await click(master,'Ativar em segredo');
+      const select=master.getByLabel('Facção em cena');
+      await select.locator('option').filter({hasText:'Falcões'}).waitFor({state:'attached'});
+      await select.selectOption({index:1});
+      await master.getByLabel('Pressão da facção').selectOption('3');
+      await master.getByLabel('Movimento privado').fill('Pedir perícia');
+      await master.getByLabel('Motivo da reação').fill('A fita diverge');
+      await click(master,'Registrar reação');
+      await select.locator('option').filter({hasText:'3/4'}).waitFor({state:'attached'});
+      await select.selectOption({index:1});
+      await master.getByLabel('Organização conhecida').fill('Arquivo local');
+      await master.getByLabel('Contato público').fill('Escrivã');
+      await master.getByLabel('Tipo de comunicado').selectOption('Oferta');
+      await master.getByLabel('Texto para o grupo').fill('Perícia independente');
+      await master.getByLabel('Custo do favor').fill('Ceder o original');
+      await click(master,'Publicar no mural');
+      await player.getByText(/Ceder o original/).waitFor();
+      await player.getByLabel('Aceitar, recusar ou negociar?').fill('Entregar uma cópia');
+      await click(player,'Propor ao grupo');
+      await master.getByText(/Entregar uma cópia/).waitFor();
+      await master.getByLabel('Consequência pública').fill('Visitem a oficina');
+      await click(master,'Encerrar e publicar');
+      await player.getByText(/Visitem a oficina/).waitFor();
+      await player.reload();
+      await player.getByText(/Visitem a oficina/).waitFor();
+      expect(await player.content()).not.toContain('Falcões Noturnos');
+      expect(await player.content()).not.toContain(secret);
+      expect(await player.getByLabel('Aceitar, recusar ou negociar?').count()).toBe(0);
+      expect(leaked).toBe(false);
+      for(const page of [master,player]) expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+      return;
+    }
     const ownerLabel = 'Quem controla a ficha?';
     await master
       .getByLabel(ownerLabel)
@@ -397,4 +449,4 @@ it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas p
     await mf?.dispose();
     await sb.pg.close();
   }
-});
+}

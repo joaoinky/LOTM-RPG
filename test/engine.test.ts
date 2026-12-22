@@ -345,6 +345,45 @@ describe('sincronização em tempo real (Durable Object / SessionHub)', () => {
     expect(ctx.hub.debugState.items[itemId]).toBeUndefined();
   });
 
+  it('separa reação privada, negociação e desfecho após restaurar pelo banco',async()=>{
+    const {seed,sb}=ctx;
+    const m=await ctx.client(seed.masterId,'master');
+    const uid=seed.playerIds[0]!;
+    const p=await ctx.client(uid,'player');
+    const secret=crypto.randomUUID();
+    const move={kind:'faction.move',name:secret,objective:secret,ties:secret,pressure:secret,
+      reason:secret,move:secret,clock:1,revision:0,relation:'Aliada'} as const;
+    expect((await p.perform(move)).code).toBe('forbidden');
+    await m.perform(move);
+    const {id}=ctx.hub.debugState.factions![0]!;
+    const edit={...move,id,revision:1,clock:4};
+    await m.perform(edit);
+    expect((await m.perform(edit)).status).toBe('rejected');
+    const offer={kind:'faction.publish',id,revision:2,alias:'Oficina',contact:'A',category:'Oferta',message:'Perícia'} as const;
+    expect((await m.perform(offer)).status).toBe('rejected');
+    expect((await p.perform({...offer,cost:'Fita'})).code).toBe('forbidden');
+    await m.perform({...offer,cost:'Fita'});
+    const publicId=ctx.hub.debugState.dispatches![0]!.id;
+    expect(publicId).not.toBe(id);
+    const reply={kind:'faction.reply',id:publicId,response:'Só cópia'} as const;
+    await p.perform(reply);
+    const close={kind:'faction.settle',id:publicId,outcome:'Voltem amanhã'} as const;
+    expect((await p.perform(close)).code).toBe('forbidden');
+    await m.perform(close);
+    expect((await m.perform(close)).status).toBe('rejected');
+    expect((await p.perform({...reply,response:'Original'})).status).toBe('rejected');
+    await ctx.hub.alarm();
+    expect(JSON.stringify(await sb.asUser(uid,'select * from campaign_events'))).not.toContain(secret);
+    expect(JSON.stringify(ctx.sockets.get(p)!.received)).not.toContain(secret);
+    await ctx.restart({wipeStore:true});
+    await ctx.hub.init();
+    const fresh=await ctx.client(seed.playerIds[1]!,'player');
+    expect(JSON.stringify(fresh.state)).not.toContain(secret);
+    expect(fresh.state.dispatches![0]).toMatchObject({replies:['Só cópia'],outcome:close.outcome});
+    expect(ctx.hub.debugState.factions![0]!.clock).toBe(4);
+    expect(ctx.hub.debugState.moves).toHaveLength(2);
+  });
+
   it('mantém o rascunho privado na projeção, no histórico SQL e após restauração',async()=>{
     const {seed,sb}=ctx;
     const m=await ctx.client(seed.masterId,'master');

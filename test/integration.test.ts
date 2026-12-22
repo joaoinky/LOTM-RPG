@@ -119,6 +119,21 @@ afterAll(async () => {
 });
 
 describe('Worker + Durable Object (workerd)', () => {
+  it('restringe facções ao mestre daquela campanha', async () => {
+    const other = await sb.createUser('other-master@example.invalid');
+    const [campaign] = await sb.asUser<{id:string}>(other,
+      "insert into campaigns(name,owner_id) values ('Outra',$1) returning id",[other]);
+    const read = async (id:string,c=seed.campaignId)=>fetch(base+'/api/campaigns/'+c+'/factions',
+      {headers:{authorization:'Bearer '+await token(id)}});
+    expect((await fetch(base+'/api/campaigns/'+seed.campaignId+'/factions')).status).toBe(401);
+    expect((await read(seed.playerIds[0]!)).status).toBe(403);
+    expect((await read(seed.masterId,campaign!.id)).status).toBe(403);
+    expect((await read(other)).status).toBe(403);
+    const res=await read(seed.masterId);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.json()).toContainEqual(expect.objectContaining({alias:'Tarot Club'}));
+  });
+
   it('entrega o acervo somente ao mestre ativo da campanha, sem cache', async () => {
     const url = base + '/api/campaigns/' + seed.campaignId + '/artifacts';
     const read = async (id: string) => fetch(url, { headers: {authorization: 'Bearer ' + await token(id)} });

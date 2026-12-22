@@ -7,7 +7,10 @@ const revision = rules.version + '+' + createHash('sha256').update(JSON.stringif
 const catalog = JSON.parse(read('src/worker/artifacts.json'));
 const inventory = catalog.filter((a) => a.status !== 'example');
 const archiveVersion = createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 12);
+const factions=JSON.parse(read('src/worker/factions.json'));
+const factionVersion=createHash('sha256').update(JSON.stringify(factions)).digest('hex').slice(0,12);
 const coverage =
+  'Facções · '+factionVersion+' · '+factions.length+' modelos privados de campanha. '+
   'Acervo do Livro 1 · ' +
   archiveVersion +
   ' · ' +

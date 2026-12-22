@@ -7,6 +7,10 @@
 
 Crie a campanha, convide o grupo e escolha Vidente, Espectador, Insone ou investigador sem poção. Guarde as pistas no dossiê e revele apenas o que foi descoberto. Separe hipóteses do registro de fatos. O diário é público. O avanço 9 → 8 exige três marcas de sessões distintas, preparo do mestre e uma unidade de lote raro. A confirmação consome o lote e muda a Sequência na mesma operação. A ficha conserva a capacidade inicial e acrescenta Palhaço, Telepatista ou Poeta da Meia-Noite conforme o Caminho. O novo conteúdo é salvo em eventos e checkpoints pelo esquema existente. Atualize cliente e Worker juntos. Clientes anteriores não interpretam os novos eventos.
 
+### Facções e contatos
+
+Em uma sessão como mestre, abra **Conduzir facções**. Ative um modelo ou crie uma instituição, selecione-a em **Facção em cena** e publique apenas o texto aprovado. Consulte [o caso do recibo duplicado](docs/MESTRE.md#facções-na-estação--adaptação-original). Sem migração SQL adicional. Atualize Worker e interface juntos e recarregue clientes antigos. Rode `npm run guides` ao alterar `src/worker/factions.json`, depois `npm run check` e `npm run test:e2e`.
+
 ### Acervo do mestre
 
 No painel do mestre, abra o acervo com spoilers, procure um registro e monte o cartão público para uma ficha. A consulta usa o Worker local ou hospedado. O arquivo de referência fica fora do bundle da interface. Veja a [auditoria do Livro 1 e suas pendências](docs/ACERVO.md) antes de assumir que uma classificação foi confirmada. O guia inclui apenas a versão e a cobertura do acervo.
