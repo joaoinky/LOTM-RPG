@@ -1,3 +1,4 @@
+import rules from '../../shared/rules.json';
 // Validação de permissões e regras de jogo no servidor.
 // Recebe a intenção do cliente (Action) e devolve o evento de domínio a
 // ser gravado, ou uma rejeição. Função pura: fácil de testar.
@@ -38,6 +39,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   switch (action.kind) {
     case 'character.create': {
       if (!isMaster) return reject('forbidden', 'apenas o mestre cria personagens');
+      if (action.sequence !== 9) return reject('invalid_state', 'a ficha começa na Sequência 9');
       if (state.characters[action.characterId]) return reject('invalid_state', 'personagem já existe');
       if (action.ownerId !== null && ctx.ownerIsMember !== true) {
         return reject('invalid_state', 'o dono precisa participar da campanha');
@@ -74,6 +76,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
         return reject('stale_version', `versão atual é ${c.version}`);
       }
       const ch = action.changes;
+      if (ch.pathway !== undefined && ch.pathway !== c.pathway) return reject('forbidden', 'o Caminho é fixo');
       const masterOnly = ['name', 'pathway', 'attributes', 'maxHp', 'maxSanity'] as const;
       if (!isMaster && masterOnly.some((k) => ch[k] !== undefined)) {
         return reject('forbidden', 'jogadores só alteram PV, sanidade e notas públicas');
@@ -87,28 +90,126 @@ export function decide(ctx: DecideContext, action: Action): Decision {
       const changes = { ...ch };
       if (ch.maxHp !== undefined) changes.hp = hp;
       if (ch.maxSanity !== undefined) changes.sanity = sanity;
-      return { ok: true, critical: false, event: { type: 'character.updated', payload: { characterId: c.id, changes } } };
+      return {
+        ok: true,
+        critical: false,
+        event: { type: 'character.updated', payload: { characterId: c.id, changes } },
+      };
     }
 
-    case 'character.set_sequence': {
-      if (!isMaster) return reject('forbidden', 'apenas o mestre altera a Sequência');
-      const c = state.characters[action.characterId];
-      if (!c) return reject('not_found', 'personagem não encontrado');
-      if (action.expectedVersion !== undefined && action.expectedVersion !== c.version) {
-        return reject('stale_version', `versão atual é ${c.version}`);
+    case 'character.set_sequence':
+      return reject('forbidden', 'use o preparo da poção para avançar');
+    case 'clue.draft': {
+      if (!isMaster) return reject('forbidden', 'apenas o mestre prepara pistas');
+      const { title, origin, body } = action;
+      return {
+        ok: true,
+        critical: false,
+        event: { type: 'clue.drafted', payload: { id: ctx.newId(), title, origin, body } },
+      };
+    }
+    case 'clue.reveal': {
+      if (!isMaster) return reject('forbidden', 'apenas o mestre revela pistas');
+      const clue = state.drafts?.find((d) => d.id === action.id);
+      if (!clue) return reject('invalid_state', 'rascunho indisponível');
+      return { ok: true, critical: false, event: { type: 'clue.revealed', payload: clue } };
+    }
+    case 'case.theory':
+      return {
+        ok: true,
+        critical: false,
+        event: { type: 'case.theorized', payload: { id: ctx.newId(), body: action.body, authorId: principal.userId } },
+      };
+    case 'case.next':
+      if (!isMaster) return reject('forbidden', 'apenas o mestre abre uma sessão');
+      if (action.session !== (state.session ?? 1)) return reject('stale_version', 'sessão já alterada');
+      return { ok: true, critical: false, event: { type: 'case.started', payload: { session: action.session + 1 } } };
+    case 'case.pressure':
+      if (!isMaster) return reject('forbidden', 'apenas o mestre ajusta a pressão');
+      return {
+        ok: true,
+        critical: false,
+        event: { type: 'case.pressure_set', payload: { label: action.label, step: action.step } },
+      };
+    case 'acting.record':
+    case 'acting.confirm':
+    case 'potion.prepare':
+    case 'potion.advance': {
+      const denied = canControl(ctx, action.characterId);
+      if (denied) return denied;
+      if (!isMaster && action.kind !== 'acting.record') return reject('forbidden', 'apenas o mestre confirma');
+      const c = state.characters[action.characterId]!;
+      if (c.sequence !== 9 || !rules.paths.some((p) => p.name === c.pathway))
+        return reject('invalid_state', 'requer um dos três Caminhos iniciais na Sequência 9');
+      const characterId = c.id;
+      const entries = c.journal ?? [];
+      const marks = entries.filter((e) => e.reason);
+      if (action.kind === 'acting.record') {
+        const { session, scene, choice, principle } = action;
+        if (session !== (state.session ?? 1)) return reject('stale_version', 'a sessão mudou');
+        const normalize = (s: string) =>
+          s
+            .normalize('NFD')
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '');
+        if (!normalize(scene) || entries.some((e) => normalize(e.scene) === normalize(scene)))
+          return reject('invalid_state', 'descreva uma situação diferente');
+        return {
+          ok: true,
+          critical: false,
+          event: {
+            type: 'acting.recorded',
+            payload: { characterId, entry: { id: ctx.newId(), session, scene, choice, principle } },
+          },
+        };
       }
-      if (c.sequence === action.sequence) return reject('invalid_state', 'a Sequência já é essa');
+      if (action.kind === 'acting.confirm') {
+        const { entryId, reason } = action;
+        const entry = entries.find((e) => e.id === entryId);
+        if (!entry || marks.length >= rules.marks || marks.some((e) => e.session === entry.session))
+          return reject('invalid_state', 'marca indisponível ou sessão já confirmada');
+        return {
+          ok: true,
+          critical: false,
+          event: { type: 'acting.confirmed', payload: { characterId, entryId, reason } },
+        };
+      }
+      if (action.expectedVersion !== c.version) return reject('stale_version', 'a ficha mudou. Revise o preparo.');
+      const prep = action.kind === 'potion.prepare' ? action : c.preparation;
+      if (!prep) return reject('invalid_state', 'confirme a fórmula e os componentes');
+      const { itemId, itemSeq, formula, ritual, completed } = prep;
+      const it = state.items[itemId];
+      if (!it || it.characterId !== c.id || it.rarity !== 'rare' || it.updatedSeq !== itemSeq || it.quantity < 1)
+        return reject('stale_version', 'confira o lote raro no inventário');
+      if (action.kind === 'potion.prepare') {
+        return {
+          ok: true,
+          critical: false,
+          event: {
+            type: 'potion.prepared',
+            payload: {
+              characterId,
+              preparation: { itemId, itemSeq, itemName: it.name, formula, ritual, completed: !!ritual && completed },
+            },
+          },
+        };
+      }
+      if (marks.length < rules.marks || (ritual && !completed))
+        return reject('invalid_state', 'digestão ou rito pendente');
       return {
         ok: true,
         critical: true,
-        event: { type: 'character.sequence_changed', payload: { characterId: c.id, from: c.sequence, to: action.sequence } },
+        event: { type: 'potion.advanced', payload: { characterId, itemId, itemSeq } },
       };
     }
 
     case 'item.add': {
       const denied = canControl(ctx, action.characterId);
       if (denied) return denied;
-      if (!isMaster && action.rarity !== 'common') return reject('forbidden', 'apenas o mestre concede itens raros ou artefatos');
+      if (!isMaster && action.rarity !== 'common')
+        return reject('forbidden', 'apenas o mestre concede itens raros ou artefatos');
+      if ((action.rarity === 'artifact') !== !!action.artifact)
+        return reject('invalid_state', 'artefatos exigem efeito, custo e contenção');
       if (state.items[action.itemId]) return reject('invalid_state', 'item já existe');
       return {
         ok: true,
@@ -116,7 +217,14 @@ export function decide(ctx: DecideContext, action: Action): Decision {
         event: {
           type: 'item.added',
           payload: {
-            item: { id: action.itemId, characterId: action.characterId, name: action.name, quantity: action.quantity, rarity: action.rarity },
+            item: {
+              id: action.itemId,
+              characterId: action.characterId,
+              name: action.name,
+              quantity: action.quantity,
+              rarity: action.rarity,
+              ...(action.artifact ? { artifact: action.artifact } : {}),
+            },
           },
         },
       };
@@ -131,7 +239,10 @@ export function decide(ctx: DecideContext, action: Action): Decision {
       return {
         ok: true,
         critical: it.rarity !== 'common',
-        event: { type: 'item.consumed', payload: { itemId: it.id, characterId: it.characterId, quantity: action.quantity } },
+        event: {
+          type: 'item.consumed',
+          payload: { itemId: it.id, characterId: it.characterId, quantity: action.quantity },
+        },
       };
     }
 
@@ -164,16 +275,23 @@ export function decide(ctx: DecideContext, action: Action): Decision {
       return {
         ok: true,
         critical: false,
-        event: { type: 'log.added', payload: { entry: { id: ctx.newId(), authorId: principal.userId, body: action.body } } },
+        event: {
+          type: 'log.added',
+          payload: { entry: { id: ctx.newId(), authorId: principal.userId, body: action.body } },
+        },
       };
 
     case 'master.note': {
       if (!isMaster) return reject('forbidden', 'apenas o mestre');
-      if (action.characterId && !state.characters[action.characterId]) return reject('not_found', 'personagem não encontrado');
+      if (action.characterId && !state.characters[action.characterId])
+        return reject('not_found', 'personagem não encontrado');
       return {
         ok: true,
         critical: false,
-        event: { type: 'master.note_added', payload: { note: { id: ctx.newId(), characterId: action.characterId, body: action.body } } },
+        event: {
+          type: 'master.note_added',
+          payload: { note: { id: ctx.newId(), characterId: action.characterId, body: action.body } },
+        },
       };
     }
   }

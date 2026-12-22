@@ -1,3 +1,5 @@
+import rules from '../../shared/rules.json';
+import { CaseFile, Journal } from './Case';
 import { useEffect, useMemo, useState, useSyncExternalStore, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import type { AckMessage, ActionInput } from '../../shared/protocol';
@@ -193,6 +195,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
             {chars.map((c) => (
               <CharacterCard
                 key={c.id}
+                session={s.session ?? 1}
                 c={c}
                 items={itemsOf(c.id)}
                 others={chars.filter((o) => o.id !== c.id)}
@@ -205,6 +208,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
           </div>
         </section>
 
+        <CaseFile state={s} master={isMaster} act={act} />
         {isMaster && (
           <MasterPanel
             client={client}
@@ -218,7 +222,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
         )}
 
         <section>
-          <h2>Registro de investigação</h2>
+          <h2>Fatos observados · registro do grupo</h2>
           <ul className="log">
             {s.log.map((l) => (
               <li key={l.id}>
@@ -234,6 +238,7 @@ export function RoomPage({ campaignId, session }: { campaignId: string; session:
 }
 
 function CharacterCard(props: {
+  session: number;
   c: Character;
   items: Item[];
   others: Character[];
@@ -250,7 +255,7 @@ function CharacterCard(props: {
       <h3>
         {c.name}{' '}
         <small className="muted">
-          — {c.pathway || 'sem Trilha'} · Sequência {c.sequence}
+          — {c.pathway ? (c.sequence === 8 ? 'Caminho de ' : '') + c.pathway + ' · Sequência ' + c.sequence : 'Investigador sem poção'}
         </small>
       </h3>
       <p className="muted">Jogador: {props.ownerName}</p>
@@ -279,14 +284,27 @@ function CharacterCard(props: {
         {items.map((it) => (
           <li key={it.id} className={it.rarity}>
             {it.name} ×{it.quantity} {it.rarity !== 'common' && <em>({it.rarity === 'rare' ? 'raro' : 'artefato'})</em>}
+            {it.artifact && (
+              <article className="dispatch">
+                <strong>Efeito</strong> {it.artifact.effect}
+                <p>
+                  <strong>Preço</strong> {it.artifact.cost}
+                </p>
+                <strong>Contenção</strong> {it.artifact.containment}
+                <p>Combine a ativação com o mestre. Consumir remove uma unidade.</p>
+              </article>
+            )}
             {canEdit && (
               <>
                 <button
                   className="small"
-                  aria-label={`Usar ${it.name}`}
-                  onClick={() => act({ kind: 'item.consume', itemId: it.id, quantity: 1 })}
+                  aria-label={`${it.artifact ? 'Consumir' : 'Usar'} ${it.name}`}
+                  onClick={() => {
+                    if (!it.artifact || confirm('Remover uma unidade de ' + it.name + ' do inventário?'))
+                      void act({ kind: 'item.consume', itemId: it.id, quantity: 1 });
+                  }}
                 >
-                  usar
+                  {it.artifact ? 'Consumir unidade' : 'usar'}
                 </button>
                 {props.others.length > 0 && (
                   <select
@@ -312,6 +330,7 @@ function CharacterCard(props: {
         ))}
       </ul>
       {canEdit && <AddItem characterId={c.id} allowRare={isMaster} act={act} />}
+      <Journal c={c} items={items} master={isMaster} canEdit={canEdit} act={act} session={props.session} />
     </article>
   );
 }
@@ -376,15 +395,28 @@ function AddItem({
       className="row"
       onSubmit={async (e) => {
         e.preventDefault();
+        const fields = new FormData(e.currentTarget);
         const ack = await act({
           kind: 'item.add',
+          ...(rarity === 'artifact'
+            ? {
+                artifact: {
+                  effect: String(fields.get('effect')),
+                  cost: String(fields.get('cost')),
+                  containment: String(fields.get('containment')),
+                },
+              }
+            : {}),
           characterId,
           itemId: crypto.randomUUID(),
           name,
           quantity: 1,
           rarity,
         });
-        if (ack.status !== 'rejected') setName('');
+        if (ack.status !== 'rejected') {
+          setName('');
+          setRarity('common');
+        }
       }}
     >
       <input
@@ -401,6 +433,23 @@ function AddItem({
           <option value="rare">raro</option>
           <option value="artifact">artefato</option>
         </select>
+      )}
+      {rarity === 'artifact' && (
+        <div className="case-form">
+          <small>Cartão público. Registre segredos nas notas do mestre.</small>
+          <label>
+            Efeito do artefato
+            <input required maxLength={600} name="effect" />
+          </label>
+          <label>
+            Preço conhecido
+            <input required maxLength={600} name="cost" />
+          </label>
+          <label>
+            Como conter
+            <input required maxLength={600} name="containment" />
+          </label>
+        </div>
       )}
       <button className="small" disabled={!name.trim()}>
         Adicionar
@@ -489,13 +538,15 @@ function MasterPanel(props: {
           onChange={(e) => setName(e.target.value)}
           required
         />
-        <input
-          aria-label="Trilha opcional"
-          maxLength={60}
-          placeholder="Trilha (ex.: Vidente)"
-          value={pathway}
-          onChange={(e) => setPathway(e.target.value)}
-        />
+        <label>
+          Caminho inicial
+          <select value={pathway} onChange={(e) => setPathway(e.target.value)}>
+            <option value="">Investigador sem poção</option>
+            {rules.paths.map((p) => (
+              <option key={p.name}>{p.name}</option>
+            ))}
+          </select>
+        </label>
         <label>
           PV máx. <input type="number" min={1} max={999} value={hp} onChange={(e) => setHp(Number(e.target.value))} />
         </label>
@@ -515,33 +566,6 @@ function MasterPanel(props: {
           {creating ? 'Criando…' : 'Criar ficha'}
         </button>
       </form>
-
-      <div className="card">
-        <h3>Sequência (operação crítica)</h3>
-        {chars.map((c) => (
-          <div className="row" key={c.id}>
-            <span>{c.name}</span>
-            <select
-              aria-label={`Sequência de ${c.name}`}
-              value={c.sequence}
-              onChange={(e) =>
-                act({
-                  kind: 'character.set_sequence',
-                  characterId: c.id,
-                  sequence: Number(e.target.value),
-                  expectedVersion: c.version,
-                })
-              }
-            >
-              {[9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((n) => (
-                <option key={n} value={n}>
-                  Sequência {n}
-                </option>
-              ))}
-            </select>
-          </div>
-        ))}
-      </div>
 
       <div className="card secret">
         <h3>Notas secretas (só você recebe)</h3>

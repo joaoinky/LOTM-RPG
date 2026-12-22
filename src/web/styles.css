@@ -79,3 +79,14 @@ input, select { max-width: 100%; }
   .cards, .master, .grid2 { grid-template-columns: minmax(0, 1fr); }
   .stat { grid-template-columns: auto auto minmax(0, 1fr) auto auto; }
 }
+
+.case-form, .case-form label, .journal { display: grid; gap: 8px; min-width: 0; }
+.case-form { margin: 8px 0; }
+.case-form input:not([type=checkbox]), .case-form textarea, .case-form select { width: 100%; min-width: 0; }
+.case-form textarea { resize: vertical; border: 1px solid var(--line); background: #110e0c; color: var(--text); padding: 8px; font: inherit; border-radius: 8px; }
+.case-form label:has(input[type=checkbox]) { display: flex; align-items: center; }
+.case-form input[type=checkbox] { width: 22px; }
+.dispatch { border-block: 1px dashed #947747; background: #2a2418; padding: 12px; white-space: pre-wrap; }
+.dispatch small, .journal h4 { color: #e2c078; }
+.dispatch h4, .journal h4, .journal p { margin: 5px 0; }
+.journal { border-top: 1px solid var(--line); padding-top: 12px; }

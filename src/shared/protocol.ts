@@ -9,9 +9,14 @@ export const PROTOCOL_VERSION = 1 as const;
 export const MAX_MESSAGE_BYTES = 64 * 1024;
 
 const uuid = z.string().uuid();
+const short = z.string().trim().min(1).max(140);
+const detail = z.string().trim().min(1).max(600);
+const version = z.number().int().positive();
 const rarity = z.enum(['common', 'rare', 'artifact']);
 const attrValue = z.number().int().min(0).max(30);
-const attributes = z.record(z.string().min(1).max(24), attrValue).refine((r) => Object.keys(r).length <= 16, 'too_many_attributes');
+const attributes = z
+  .record(z.string().min(1).max(24), attrValue)
+  .refine((r) => Object.keys(r).length <= 16, 'too_many_attributes');
 
 export const ActionSchema = z.discriminatedUnion('kind', [
   z.object({
@@ -56,6 +61,7 @@ export const ActionSchema = z.discriminatedUnion('kind', [
     name: z.string().trim().min(1).max(80),
     quantity: z.number().int().min(1).max(999),
     rarity,
+    artifact: z.object({ effect: detail, cost: detail, containment: detail }).optional(),
   }),
   z.object({ kind: z.literal('item.consume'), itemId: uuid, quantity: z.number().int().min(1).max(999) }),
   z.object({
@@ -64,8 +70,37 @@ export const ActionSchema = z.discriminatedUnion('kind', [
     toCharacterId: uuid,
     quantity: z.number().int().min(1).max(999),
   }),
+  z.object({ kind: z.literal('clue.draft'), title: short, origin: short, body: detail }),
+  z.object({ kind: z.literal('clue.reveal'), id: uuid }),
+  z.object({ kind: z.literal('case.theory'), body: detail }),
+  z.object({ kind: z.literal('case.next'), session: version }),
+  z.object({ kind: z.literal('case.pressure'), label: short, step: z.number().int().min(0).max(4) }),
+  z.object({
+    kind: z.literal('acting.record'),
+    characterId: uuid,
+    session: version,
+    scene: short,
+    choice: detail,
+    principle: detail,
+  }),
+  z.object({ kind: z.literal('acting.confirm'), characterId: uuid, entryId: uuid, reason: detail }),
+  z.object({
+    kind: z.literal('potion.prepare'),
+    characterId: uuid,
+    expectedVersion: version,
+    formula: short,
+    itemId: uuid,
+    itemSeq: version,
+    ritual: short.nullable(),
+    completed: z.boolean(),
+  }),
+  z.object({ kind: z.literal('potion.advance'), characterId: uuid, expectedVersion: version }),
   z.object({ kind: z.literal('log.add'), body: z.string().trim().min(1).max(4000) }),
-  z.object({ kind: z.literal('master.note'), body: z.string().trim().min(1).max(8000), characterId: uuid.nullable().default(null) }),
+  z.object({
+    kind: z.literal('master.note'),
+    body: z.string().trim().min(1).max(8000),
+    characterId: uuid.nullable().default(null),
+  }),
 ]);
 export type Action = z.infer<typeof ActionSchema>;
 export type ActionInput = z.input<typeof ActionSchema>;
@@ -142,7 +177,7 @@ export type ServerMessage =
 /** Ações críticas exigem confirmação do Supabase antes de serem consideradas definitivas. */
 export function isCriticalAction(action: Action, rarityOfItem?: string): boolean {
   switch (action.kind) {
-    case 'character.set_sequence':
+    case 'potion.advance':
       return true;
     case 'item.consume':
     case 'item.transfer':

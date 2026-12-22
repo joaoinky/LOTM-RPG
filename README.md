@@ -1,5 +1,19 @@
 # Mesa LOTM — infraestrutura em tempo real
 
+## Primeira investigação
+
+- [Guia do mestre e piloto O Turno das 00h13](docs/MESTRE.md) — sessão zero, roteiro de 40 a 50 minutos, custos e desfechos.
+- [Pacote copiável para consultoria com IA](docs/MESTRE-IA.md) — uso privado do mestre, sem envio automático. Ambos os guias contêm a solução do caso.
+
+Crie a campanha, convide o grupo e escolha Vidente, Espectador, Insone ou investigador sem poção. Guarde as pistas no dossiê e revele apenas o que foi descoberto. Separe hipóteses do registro de fatos. O diário é público. O avanço 9 → 8 exige três marcas de sessões distintas, preparo do mestre e uma unidade de lote raro. A confirmação consome o lote e muda a Sequência na mesma operação. A ficha conserva a capacidade inicial e acrescenta Palhaço, Telepatista ou Poeta da Meia-Noite conforme o Caminho. O novo conteúdo é salvo em eventos e checkpoints pelo esquema existente. Atualize cliente e Worker juntos. Clientes anteriores não interpretam os novos eventos.
+
+### Como atualizar as regras
+
+1. Na mesma mudança, ajuste a versão e os dados de [rules.json](src/shared/rules.json), as validações, a interface e as regressões. As fichas e o servidor usam essa fonte para os Caminhos e o número de marcas.
+2. Revise os exemplos, fontes, política de spoilers e procedimentos em [MESTRE.md](docs/MESTRE.md) e [IA-FONTE.md](docs/IA-FONTE.md). Atualize o protocolo se houver eventos novos.
+3. Rode `npm run guides`, revise e inclua os dois guias juntos. Edite as fichas em `rules.json`. O gerador atualiza o bloco entre os marcadores `cards` do guia humano e acrescenta à versão um identificador derivado do conteúdo das regras. Rode `npm run check` e `npm run test:e2e`. A verificação compara o pacote inteiro com as fontes. A revisão humana continua necessária para detectar regras alteradas apenas no código.
+
+
 RPG de mesa presencial (Lord of the Mysteries): cada participante usa o próprio celular/computador.
 
 **Arquitetura**
@@ -146,4 +160,4 @@ Logs: Workers Logs (observability habilitado), em JSON (`outbox.persist_failed`,
 - Com o banco fora do ar por muito tempo, ações críticas ficam bloqueadas (por desenho) e a revalidação periódica de participação usa o último valor conhecido (a revogação imediata pelo endpoint continua funcionando).
 - Para jogadores, a existência (não o conteúdo) de eventos secretos é visível como `tick`.
 - Sem limitação de taxa por usuário ainda; mensagens >64 KB são recusadas.
-- O frontend é mínimo (fichas, inventário, Sequência, notas secretas, pistas); as demais funcionalidades do RPG ficam para depois.
+- Esta versão termina na passagem para 8. Instabilidade, contenção e o roteiro do piloto são conduzidos pelo mestre com o guia. Não há segredos individuais nem automação de IA.

@@ -7,7 +7,31 @@ export type Role = 'master' | 'player';
 export type Rarity = 'common' | 'rare' | 'artifact';
 export type Visibility = 'all' | 'master';
 
+export interface Clue {
+  id: string;
+  title: string;
+  origin: string;
+  body: string;
+}
+export interface ActingEntry {
+  id: string;
+  session: number;
+  scene: string;
+  choice: string;
+  principle: string;
+  reason?: string;
+}
+export interface Preparation {
+  formula: string;
+  itemId: string;
+  itemSeq: number;
+  itemName: string;
+  ritual: string | null;
+  completed: boolean;
+}
 export interface Character {
+  journal?: ActingEntry[];
+  preparation?: Preparation;
   id: string;
   ownerId: string | null;
   name: string;
@@ -24,6 +48,7 @@ export interface Character {
 }
 
 export interface Item {
+  artifact?: { effect: string; cost: string; containment: string };
   id: string;
   characterId: string;
   name: string;
@@ -47,6 +72,11 @@ export interface MasterNote {
 }
 
 export interface SessionState {
+  drafts?: Clue[];
+  clues?: Clue[];
+  theories?: LogEntry[];
+  session?: number;
+  pressure?: { label: string; step: number };
   campaignId: string;
   seq: number;
   characters: Record<string, Character>;
@@ -66,12 +96,23 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | { type: 'clue.drafted'; payload: Clue }
+  | { type: 'clue.revealed'; payload: Clue }
+  | { type: 'case.theorized'; payload: Omit<LogEntry, 'seq'> }
+  | { type: 'case.started'; payload: { session: number } }
+  | { type: 'case.pressure_set'; payload: { label: string; step: number } }
+  | { type: 'acting.recorded'; payload: { characterId: string; entry: ActingEntry } }
+  | { type: 'acting.confirmed'; payload: { characterId: string; entryId: string; reason: string } }
+  | { type: 'potion.prepared'; payload: { characterId: string; preparation: Preparation } }
+  | { type: 'potion.advanced'; payload: { characterId: string; itemId: string; itemSeq: number } }
   | { type: 'character.created'; payload: { character: Omit<Character, 'version' | 'updatedSeq'> } }
   | {
       type: 'character.updated';
       payload: {
         characterId: string;
-        changes: Partial<Pick<Character, 'hp' | 'sanity' | 'publicNotes' | 'name' | 'pathway' | 'attributes' | 'maxHp' | 'maxSanity'>>;
+        changes: Partial<
+          Pick<Character, 'hp' | 'sanity' | 'publicNotes' | 'name' | 'pathway' | 'attributes' | 'maxHp' | 'maxSanity'>
+        >;
       };
     }
   | { type: 'character.sequence_changed'; payload: { characterId: string; from: number; to: number } }
@@ -79,7 +120,13 @@ export type DomainEvent =
   | { type: 'item.consumed'; payload: { itemId: string; characterId: string; quantity: number } }
   | {
       type: 'item.transferred';
-      payload: { itemId: string; fromCharacterId: string; toCharacterId: string; quantity: number; newItemId: string | null };
+      payload: {
+        itemId: string;
+        fromCharacterId: string;
+        toCharacterId: string;
+        quantity: number;
+        newItemId: string | null;
+      };
     }
   | { type: 'log.added'; payload: { entry: Omit<LogEntry, 'seq'> } }
   | { type: 'master.note_added'; payload: { note: Omit<MasterNote, 'seq'> } };
@@ -99,7 +146,7 @@ export type CampaignEvent = DomainEvent & {
 };
 
 export function visibilityOf(type: EventType): Visibility {
-  return type === 'master.note_added' ? 'master' : 'all';
+  return type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
 }
 
 function bump(c: Character, seq: number): Character {
@@ -121,6 +168,46 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'clue.drafted':
+      s.drafts = [...(s.drafts ?? []), ev.payload];
+      break;
+    case 'clue.revealed':
+      if (s.drafts) s.drafts = s.drafts.filter((d) => d.id !== ev.payload.id);
+      s.clues = [...(s.clues ?? []), ev.payload];
+      break;
+    case 'case.theorized':
+      s.theories = [...(s.theories ?? []), { ...ev.payload, seq: ev.seq }];
+      break;
+    case 'case.started':
+      s.session = ev.payload.session;
+      break;
+    case 'case.pressure_set':
+      s.pressure = ev.payload;
+      break;
+    case 'acting.recorded':
+    case 'acting.confirmed':
+    case 'potion.prepared':
+    case 'potion.advanced': {
+      const c = s.characters[ev.payload.characterId];
+      if (!c) throw new Error('unknown_character');
+      const next = bump(c, ev.seq);
+      if (ev.type === 'acting.recorded') next.journal = [...(c.journal ?? []), ev.payload.entry];
+      if (ev.type === 'acting.confirmed') {
+        const { entryId, reason } = ev.payload;
+        next.journal = c.journal?.map((e) => (e.id === entryId ? { ...e, reason } : e));
+      }
+      if (ev.type === 'potion.prepared') next.preparation = ev.payload.preparation;
+      if (ev.type === 'potion.advanced') {
+        const it = s.items[ev.payload.itemId];
+        if (!it || it.characterId !== c.id || it.updatedSeq !== ev.payload.itemSeq || c.sequence !== 9)
+          throw new Error('invalid_advance');
+        if (it.quantity === 1) delete s.items[it.id];
+        else s.items[it.id] = { ...it, quantity: it.quantity - 1, updatedSeq: ev.seq };
+        next.sequence = 8;
+      }
+      s.characters[c.id] = next;
+      break;
+    }
     case 'character.created': {
       const c = ev.payload.character;
       s.characters[c.id] = { ...c, attributes: { ...c.attributes }, version: 1, updatedSeq: ev.seq };
@@ -184,7 +271,8 @@ export function applyTick(state: SessionState, seq: number): SessionState {
 /** Visão filtrada do estado para um papel. Segredos nunca saem para jogadores. */
 export function viewFor(state: SessionState, role: Role): SessionState {
   if (role === 'master') return state;
-  return { ...state, masterNotes: [] };
+  const { drafts, ...visible } = state;
+  return { ...visible, masterNotes: [] };
 }
 
 export function replay(base: SessionState, events: CampaignEvent[]): SessionState {

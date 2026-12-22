@@ -297,14 +297,79 @@ describe('sincronização em tempo real (Durable Object / SessionHub)', () => {
 
     // resposta perdida após commit: fica 'pending' e vira 'committed' depois (sem duplicar)
     const s2 = crypto.randomUUID();
-    const c2 = await createChar(m, null, 'NPC');
+    const itemId = crypto.randomUUID();
+    await m.perform({kind:'item.add',characterId:charId,itemId,name:'Kit',rarity:'rare',quantity:2});
+    const version = () => ctx.hub.debugState.characters[charId]!.version;
+    const advance = () => ({kind:'potion.advance' as const,characterId:charId,expectedVersion:version()});
+    const prep = (completed:boolean) => ({kind:'potion.prepare' as const,characterId:charId,formula:'Arquivo',itemId,itemSeq:ctx.hub.debugState.items[itemId]!.updatedSeq,expectedVersion:version(),ritual:'Vigília da mesa',completed});
+    expect((await p0.perform(prep(true))).code).toBe('forbidden');
+    expect((await m.perform({kind:'character.set_sequence',characterId:charId,sequence:8})).status).toBe('rejected');
+    expect((await m.perform(prep(false))).status).toBe('applied');
+    expect((await m.perform(advance())).status).toBe('rejected');
+    for (const session of [1,2,3]) {
+      if (session>1) await m.perform({kind:'case.next',session:session-1});
+      const record = {kind:'acting.record' as const,characterId:charId,session,scene:'Cena '+session,choice:'Conferi a fonte '+session,principle:'Um sinal exige contexto'};
+      if (session===2) expect((await p0.perform({...record,scene:' CENA 1!'})).status).toBe('rejected');
+      expect((await p0.perform(record)).status).toBe('applied');
+      const entry = ctx.hub.debugState.characters[charId]!.journal!.at(-1)!;
+      const confirm = {kind:'acting.confirm' as const,characterId:charId,entryId:entry.id,reason:'Mudou a investigação'};
+      expect((await p0.perform(confirm)).code).toBe('forbidden');
+      expect((await m.perform(confirm)).status).toBe('applied');
+      expect((await m.perform(confirm)).status).toBe('rejected');
+    }
+    expect((await m.perform(advance())).status).toBe('rejected');
+    const stale = advance();
+    await m.perform(prep(true));
+    expect((await m.perform(stale)).code).toBe('stale_version');
+    await m.perform({kind:'item.consume',itemId,quantity:1});
+    expect((await m.perform(advance())).code).toBe('stale_version');
+    await m.perform(prep(true));
+    const final = advance();
+    expect((await p0.perform(final)).code).toBe('forbidden');
     await ctx.hub.alarm();
     sb.dropResponses = 1;
-    const pend = await m.perform({ kind: 'character.set_sequence', characterId: c2, sequence: 8 }, s2);
+    const pend = await m.perform(final, s2);
     expect(pend.status).toBe('pending');
     await ctx.hub.alarm();
     await until(() => m.pending.get(s2) === undefined, 2000, 'committed ack');
     expect(ctx.sockets.get(m)!.received.some((x) => x.type === 'ack' && x.actionId === s2 && x.status === 'committed')).toBe(true);
+    expect((await m.perform(final,s2)).status).toBe('committed');
+    expect((await m.perform(final)).status).toBe('rejected');
+    expect(await sb.asService('select id from items where id=$1',[itemId])).toHaveLength(0);
+    expect(await sb.asService('select sequence from characters where id=$1',[charId])).toEqual([{sequence:8}]);
+    expect(await sb.asService("select seq from campaign_events where type='potion.advanced'")).toHaveLength(1);
+    await ctx.restart({wipeStore:true});
+    await ctx.hub.init();
+    expect(ctx.hub.debugState.characters[charId]?.journal).toHaveLength(3);
+    expect(ctx.hub.debugState.characters[charId]?.sequence).toBe(8);
+    expect(ctx.hub.debugState.items[itemId]).toBeUndefined();
+  });
+
+  it('mantém o rascunho privado na projeção, no histórico SQL e após restauração',async()=>{
+    const {seed,sb}=ctx;
+    const m=await ctx.client(seed.masterId,'master');
+    const uid=seed.playerIds[0]!;
+    const p=await ctx.client(uid,'player');
+    const draft={kind:'clue.draft' as const,title:'Bilhete',origin:'Guarita',body:crypto.randomUUID()};
+    expect((await p.perform(draft)).code).toBe('forbidden');
+    await m.perform(draft);
+    const id=ctx.hub.debugState.drafts![0]!.id;
+    expect((await p.perform({kind:'clue.reveal',id})).code).toBe('forbidden');
+    await p.perform({kind:'case.theory',body:'Foi um erro'});
+    await ctx.hub.alarm();
+    expect(JSON.stringify(await sb.asUser(uid,'select * from campaign_events'))).not.toContain(draft.body);
+    expect(JSON.stringify(ctx.sockets.get(p)!.received)).not.toContain(draft.body);
+    await ctx.restart({wipeStore:true});
+    await ctx.hub.init();
+    const fresh=await ctx.client(seed.playerIds[1]!,'player');
+    expect(JSON.stringify(fresh.state)).not.toContain(draft.body);
+    expect(ctx.hub.debugState.drafts![0]!.body).toBe(draft.body);
+    await until(()=>m.status==='live');
+    await m.perform({kind:'clue.reveal',id});
+    await until(()=>fresh.state.clues?.length===1);
+    expect(fresh.state.clues![0]!.body).toBe(draft.body);
+    expect(fresh.state.theories![0]!.body).toBe('Foi um erro');
+    expect((await m.perform({kind:'clue.reveal',id})).status).toBe('rejected');
   });
 
   it('9) checkpoint + eventos posteriores reproduzem o estado correto', async () => {

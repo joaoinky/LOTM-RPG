@@ -1,0 +1,53 @@
+{
+  "version": "1.1",
+  "marks": 3,
+  "paths": [
+    {
+      "name": "Vidente",
+      "role": "Interprete sinais com prudência.",
+      "power": "Escolha um vestígio e formule uma pergunta precisa. Peça ao mestre uma imagem ou direção para investigar.",
+      "limit": "Um símbolo não prova culpa. Procure confirmação independente.",
+      "eight": {
+        "name": "Palhaço",
+        "original": "Clown",
+        "theme": "Coordenação, equilíbrio e controle do próprio corpo.",
+        "power": "Descreva como você recupera o equilíbrio ou controla um gesto. Ao atravessar uma passarela instável, escolha proteger o objeto que carrega ou manter as mãos livres para ajudar alguém.",
+        "limit": "O mestre descreve o risco restante. Seu equilíbrio não impede que a estrutura ceda."
+      }
+    },
+    {
+      "name": "Espectador",
+      "role": "Observe antes de intervir.",
+      "power": "Compare a reação de alguém a dois assuntos. Peça ao mestre uma mudança de comportamento perceptível.",
+      "limit": "Você não lê pensamentos. Nervosismo não prova mentira.",
+      "eight": {
+        "name": "Telepatista",
+        "original": "Telepathist",
+        "theme": "Percepção mais fina de sinais mentais e emocionais.",
+        "power": "Escolha uma pessoa e um assunto. Peça ao mestre uma impressão superficial da aura, como uma súbita tensão quando a conversa chega ao bilhete.",
+        "limit": "A impressão não revela memórias, frases exatas, culpa ou a causa da emoção. Confirme por outra via."
+      }
+    },
+    {
+      "name": "Insone",
+      "role": "Proteja o grupo durante a vigília.",
+      "power": "Escolha um intervalo noturno e um lugar para vigiar. Peça ao mestre um padrão que apareça durante o turno.",
+      "limit": "A vigília não revela a causa nem permite observar dois lugares ao mesmo tempo.",
+      "eight": {
+        "name": "Poeta da Meia-Noite",
+        "original": "Midnight Poet",
+        "theme": "Versos sobrenaturais podem provocar serenidade ou sonolência.",
+        "power": "Escolha acalmar ou induzir sonolência em quem ouve. Recite um verso próprio ou descreva a intenção. Combine com o mestre que breve oportunidade se abre para o grupo.",
+        "limit": "Quem ouve pode resistir. A calma não obriga ninguém a confessar ou obedecer."
+      }
+    }
+  ],
+  "table": [
+    "Fatos observados, hipóteses e pistas reveladas são distintos. Só o mestre guarda e revela rascunhos. A revelação é pública e permanente.",
+    "O diário é público. Registre situação, escolha e princípio aprendido. Só o mestre confirma com motivo, no máximo uma marca por ficha e sessão. Uma situação repetida não vale. A mesa avalia equivalência narrativa. Sem XP por combate.",
+    "Somente 9 → 8. O mestre verifica a fórmula na história e indica um lote raro reunindo os componentes. Rito apenas quando exigido pela mesa, com registro de conclusão. O avanço consome uma unidade do lote e encerra este arco. Não há troca livre de Caminho.",
+    "Na Sequência 8, mantenha a capacidade inicial e acrescente a nova no mesmo Caminho. As ações sugeridas são adaptações narradas. A progressão termina aqui.",
+    "Cartão público de artefato exige efeito, preço e contenção. A ativação é narrada. Consumo remove uma unidade. Guarde segredos nas notas privadas.",
+    "O relógio público de quatro passos anuncia pressão. Combine a consequência antes de preenchê-lo. Instabilidade e contenção podem ser conduzidas em papel. Sanidade não mede automaticamente corrupção."
+  ]
+}

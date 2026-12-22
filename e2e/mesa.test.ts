@@ -113,7 +113,12 @@ async function login(browser: Browser, sb: FakeSupabase, name: string) {
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   }
   await page.getByPlaceholder('Código de convite').waitFor();
-  return { page, restoreCampaign: () => { failCampaignDetails = false; } };
+  return {
+    page,
+    restoreCampaign: () => {
+      failCampaignDetails = false;
+    },
+  };
 }
 
 async function send(page: Page, field: string, text: string) {
@@ -248,7 +253,26 @@ it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas p
     await master.reload();
     await master.getByText(secret).waitFor();
     expect(leaked).toBe(false);
+    master.on('dialog', (dialog) => void dialog.accept());
+    const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+    const clue = 'Guarita ' + randomUUID();
+    await master.getByLabel('Título da pista').fill('Bilhete');
+    await master.getByLabel('Origem').fill('Estação');
+    await master.getByLabel('Texto da pista').fill(clue);
+    await press(master, 'Guardar pista privada');
+    await player.getByText(/evento #5/).waitFor();
+    expect(await player.getByText(clue).count()).toBe(0);
+    await press(master, 'Revelar ao grupo');
+    await player.getByText(clue).waitFor();
+    await player.getByLabel('O que pode explicar').fill('Um atraso?');
+    await press(player, 'Propor hipótese');
+    await master.getByText('Um atraso?').waitFor();
+    await master.getByLabel('O que acontece ao completar').fill('O turno fecha');
+    await master.getByLabel('Pressão de 0').fill('2');
+    await press(master, 'Atualizar pressão');
+    await player.getByText(/O turno fecha · 2/).waitFor();
     const owner = master.getByLabel(ownerLabel);
+    await master.getByLabel('Caminho inicial').selectOption('Vidente');
     await master.getByPlaceholder('Nome', { exact: true }).fill('Vidente de Tingen');
     const create = master.getByRole('button', { name: 'Criar ficha' });
     expect(await create.isDisabled()).toBe(true);
@@ -256,10 +280,63 @@ it('duas sessões compartilham a mesa e recuperam o histórico sem expor notas p
     await create.click();
     await player.getByText('Vidente de Tingen').waitFor();
     await player.getByText(/Esta é sua ficha/).waitFor();
+    expect(await player.getByText('Palhaço · Sequência 8').count()).toBe(0);
     await player.getByLabel('Novo item').fill('Caderno');
     await player.getByRole('button', { name: 'Adicionar' }).click();
     await master.getByText(/Caderno ×1/).waitFor();
     await player.getByText(/Caderno ×1/).waitFor();
+    for (const session of [1, 2, 3]) {
+      if (session > 1) await press(master, 'Iniciar sessão ' + session);
+      await player.getByText('Dossiê · sessão ' + session).waitFor();
+      await player.getByLabel('Situação inédita').fill(['Guarita', 'Oficina', 'Saguão'][session - 1]!);
+      await player
+        .getByLabel('O que fiz e o que mudou')
+        .fill(['Comparei o bilhete', 'Ouvi a fita', 'Testei o relógio'][session - 1]!);
+      await player.getByLabel('Que princípio').fill('Confirmar a leitura por outra via');
+      await press(player, 'Registrar atuação');
+      await master.getByLabel('Como essa escolha').fill('Evidência independente ' + session);
+      await press(master, 'Confirmar marca');
+      await player.getByText('Digestão da 9 · ' + session + '/3').waitFor();
+    }
+    await master.getByLabel('Novo item').fill('Lote da oficina');
+    await master.getByLabel('Raridade').selectOption('rare');
+    await press(master, 'Adicionar');
+    await master.getByLabel('Fonte da fórmula').fill('Arquivo conferido');
+    await master.getByLabel('Lote de componentes').selectOption({ label: 'Lote da oficina ×1' });
+    await press(master, 'Verificar preparo');
+    await press(master, 'Consumir lote e avançar para 8');
+    const checkPowers = async () => {
+      await player.getByText('ao vivo').waitFor();
+      const card = player.locator('.char');
+      await card.getByRole('heading', { name: 'Palhaço · Sequência 8' }).waitFor({ state: 'visible' });
+      await card.getByText(/Descreva como você recupera o equilíbrio/).waitFor({ state: 'visible' });
+      await card.getByText(/Escolha um vestígio/).waitFor({ state: 'visible' });
+      expect(await card.getByText(/Telepatista|Poeta da Meia-Noite/).count()).toBe(0);
+    };
+    await checkPowers();
+    await master.getByText(/evento #21 · tudo salvo/).waitFor();
+    await player.reload();
+    await checkPowers();
+    await player.getByText(clue).waitFor();
+    await player.getByText('Um atraso?').waitFor();
+    await player.getByText(/Marca confirmada · Evidência independente 3/).waitFor();
+    expect(
+      await player
+        .locator('.inv')
+        .getByText(/Lote da oficina/)
+        .count(),
+    ).toBe(0);
+    expect(leaked).toBe(false);
+    await master.getByLabel('Novo item').fill('Lanterna da lacuna');
+    await master.getByLabel('Raridade').selectOption('artifact');
+    await master.getByLabel('Efeito do artefato').fill('Mostra pegadas');
+    await master.getByLabel('Preço conhecido').fill('Esquecer um minuto');
+    await master.getByLabel('Como conter').fill('Guardar na caixa opaca');
+    await press(master, 'Adicionar');
+    await player.getByText(/Guardar na caixa opaca/).waitFor();
+    await player.reload();
+    await player.getByText(/Esquecer um minuto/).waitFor();
+    expect(await player.getByLabel('Preço conhecido').count()).toBe(0);
     for (const page of [master, player]) {
       const layout = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,

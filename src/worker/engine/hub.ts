@@ -612,6 +612,13 @@ export class SessionHub {
         case 'character.created':
           chars.add(ev.payload.character.id);
           break;
+        case 'potion.advanced':
+          items.add(ev.payload.itemId);
+          chars.add(ev.payload.characterId);
+          break;
+        case 'acting.recorded':
+        case 'acting.confirmed':
+        case 'potion.prepared':
         case 'character.updated':
         case 'character.sequence_changed':
           chars.add(ev.payload.characterId);

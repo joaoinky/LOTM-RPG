@@ -16,7 +16,7 @@ Fonte da verdade: `src/shared/protocol.ts` (tipos + validação zod) e `src/shar
 | `ping` | `t?` |
 | `reauth` | `token` (novo JWT após expiração) |
 
-Ações: `character.create` (mestre), `character.update` (dono: PV/sanidade/notas; mestre: tudo; `expectedVersion?`), `character.set_sequence` (mestre, crítica), `item.add` (dono: comum; mestre: qualquer), `item.consume` / `item.transfer` (dono ou mestre; crítica se raro/artefato), `log.add` (qualquer participante), `master.note` (mestre, secreta).
+Ações: `character.create` (mestre), `character.update` (dono: PV/sanidade/notas; mestre: campos editáveis, exceto Caminho; `expectedVersion?`), `character.set_sequence` (legado, recusada; eventos antigos continuam legíveis), `item.add` (dono: comum; mestre: qualquer), `item.consume` / `item.transfer` (dono ou mestre; crítica se raro/artefato), `log.add` (qualquer participante), `master.note` (mestre, secreta).
 
 ## Servidor → cliente
 | type | significado |
@@ -34,3 +34,13 @@ Envelope: `{v:1, seq, eventId, actionId, campaignId, actorId, type, visibility, 
 Códigos de rejeição: `invalid_message, unsupported_version, wrong_campaign, forbidden, not_found, invalid_state, stale_version, action_id_conflict, auth_expired, access_revoked, persistence_unavailable, internal`.
 
 Códigos de fechamento: `4003` acesso revogado (cliente não reconecta); `4001` heartbeat (cliente reconecta).
+
+## Investigação e atuação
+
+- `clue.draft` gera `clue.drafted` com visibilidade master. Somente o mestre usa `clue.reveal`. O evento público `clue.revealed` inclui a pista completa e retira o rascunho. `case.theory` é pública e separada de `log.add`.
+- O mestre usa `case.pressure` para o relógio e `case.next` com a sessão corrente para abrir a próxima. O padrão de snapshots antigos é sessão 1.
+- `acting.record` exige controle da ficha e sessão corrente. `acting.confirm` exige mestre, entrada e motivo. A marca conta para a sessão de origem.
+- `potion.prepare` exige mestre, versão da ficha e updatedSeq do lote raro. `potion.advance` revalida tudo sob o bloqueio do coordenador. O evento crítico único `potion.advanced` atualiza a ficha e consome uma unidade. Ambas as projeções seguem na mesma chamada transacional de persistência. Os campos extras do diário e preparo são reconstruídos por eventos e checkpoints, não pela tabela characters isolada.
+- Para histórico, snapshots e RLS valem as regras de visibilidade acima. Nenhum cliente antigo deve permanecer ativo durante a atualização conjunta do Worker e do frontend.
+
+Para novos artefatos, `item.add` exige `artifact` com `effect`, `cost` e `containment` públicos. O cartão acompanha o evento e o checkpoint. A ativação narrativa não consome a peça automaticamente.
