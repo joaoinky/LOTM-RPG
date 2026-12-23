@@ -154,3 +154,12 @@ h1:focus,.quick:focus {outline:none}
 .planning :is(input,textarea,select) {max-width:100%;width:100%;min-width:0}
 .scene-print {display:block;width:100%;max-width:540px;margin:1rem auto}
 .planning .actions {display:flex;flex-wrap:wrap;gap:.65rem}
+.distribution {display:grid;gap:.8rem;max-width:100%;margin-block:1rem}
+.distribution label {display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.distribution label select {width:5rem;min-height:44px}
+.distribution small {display:block;line-height:1.5}
+.attrs {display:flex;flex-wrap:wrap;gap:.4rem}
+.master .card>label,.planning label {grid-template-columns:minmax(0,1fr)}
+.master .card>label>select,.card select {min-width:0;max-width:100%;width:100%}
+.master .distribution label,.distribution label {display:flex}
+.card .distribution label select {width:5rem}

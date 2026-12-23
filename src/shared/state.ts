@@ -56,6 +56,7 @@ export interface Character {
   name: string;
   pathway: string;
   sequence: number; // 9 (mais baixa) .. 0 (mais alta)
+  assigned?:boolean;
   attributes: Record<string, number>;
   hp: number;
   maxHp: number;
@@ -123,6 +124,7 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | {type:'attributes.set';payload:{characterId:string;attributes:Record<string,number>;career:Career}}
   | {type:'session.recapped';payload:Recap}
   | {type:'career.updated';payload:{characterId:string;career:Career}}
   | {type:'favor.updated';payload:{id:string;promise:NonNullable<Dispatch['promise']>}}
@@ -207,6 +209,11 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'attributes.set': {
+      const {characterId,attributes,career}=ev.payload;
+      s.characters[characterId]={...bump(s.characters[characterId]!,ev.seq),attributes,career,assigned:true};
+      break;
+    }
     case 'session.recapped':
       s.recaps=[ev.payload,...(s.recaps??[]).filter(r=>r.session!==ev.payload.session)];
       break;

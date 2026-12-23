@@ -1,6 +1,15 @@
 {
-  "version": "1.2",
-  "human": {"gradesPerTrack": 2, "tracks": ["Perícia", "Influência", "Equipamento"]},
+  "version": "1.3",
+  "human": {"gradesPerTrack": 3, "grades": ["Aprendiz", "Competente", "Especialista", "Mestre"],
+    "base": 1, "budget": 6, "initialMax": 3, "gainsPerAttribute": 3,
+    "attributes": {
+      "Corpo":"Sustentar um peso ou proteger uma passagem.",
+      "Agilidade":"Agir antes de uma porta fechar ou cruzar sem ruído.",
+      "Percepção":"Notar uma mudança de padrão ou de ritmo.",
+      "Intelecto":"Confrontar horários e reconstruir uma sequência.",
+      "Presença":"Conseguir atenção ou negociar uma trégua.",
+      "Vontade":"Manter o foco sob pressão ou resistir à intimidação."
+    }, "tracks": ["Perícia", "Influência", "Equipamento"]},
   "marks": 3,
   "paths": [
     {

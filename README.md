@@ -11,7 +11,7 @@ Crie a campanha, convide o grupo e escolha Vidente, Espectador, Insone ou invest
 
 A campanha em branco abre na Cena. O Turno das 00h13 abre no Painel do mestre com roteiro privado. Em Oficina do mestre revise a prévia antes de publicar, experimente o Ensaio, adapte um módulo de Biblioteca ou Improviso, feche com um resumo e retome pela Cena. O Copiloto monta uma prévia editável com campos escolhidos pelo mestre. Só a pessoa decide se vai compartilhar a cópia. Ao mudar `src/worker/toolkit.json`, rode `npm run guides`.
 
-Em Fichas → Formação o mestre combina o ofício inicial com cada pessoa. Treino opcional, demonstração e avaliação permitem avançar em Perícia, Influência e Equipamento com ou sem poção. Facções podem cobrar compromissos nas sessões seguintes.
+Em Fichas → Formação o mestre combina o ofício inicial com cada pessoa. O jogador distribui seis pontos na ficha ou o mestre define os valores na criação. Treino, demonstração e avaliação permitem avançar em Perícia, Influência e Equipamento com ou sem poção. Facções podem cobrar compromissos nas sessões seguintes.
 
 No Painel do mestre baixe o backup depois da confirmação do banco. Contém segredos e identificadores. Guarde em segurança. Para restaurar crie outra campanha em branco, abra o painel antes da primeira ação, selecione um arquivo confiável de até 110 KiB e confira a prévia. Não se transfere participação. Confira o conteúdo antes de distribuir o novo convite e reatribuir fichas. Mantenha o original. É uma cópia do estado atual com os históricos retidos, sem os eventos antigos completos.
 

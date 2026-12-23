@@ -66,7 +66,7 @@ Ao revelar, leia título, origem e texto. A publicação é permanente. Use o re
 Na primeira cena após a passagem, pergunte o que o personagem faria com a capacidade anterior e o que agora pode tentar. Mostre a nova opção na ficha pública. Uma leitura pode apontar para uma passarela e o controle corporal ajudar na travessia. As duas ações pertencem à mesma pessoa.
 
 <!-- cards:start -->
-Regras 1.2+87b1aa0c2eb5
+Regras 1.3+0c732df5a2ae
 
 Oficina · e3d43b8a0dd5 · 6 cenas e 4 contextos originais. Facções · 975ba717ec10 · 18 modelos privados de campanha. Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
 
@@ -142,11 +142,11 @@ Em Campanhas, escolha uma mesa em branco ou O Turno das 00h13. No Painel do mest
 
 Em Fichas → Formação combine ofício, talento, vínculo público e recurso cotidiano com cada pessoa, com ou sem poção. A escriturária identifica uma baixa anômala pela rotina. Outra pessoa pode comparar cópias ou consultar um colega. Na Cena, abra Como agir para lembrar as opções. Uma condição pública descreve efeito e saída. Registre uma por vez e confirme a recuperação.
 
-Regra da Mesa. A pessoa propõe uma conquista por feito, treino ou decisão com evidência e custo. O mestre reconhece ou pede revisão com motivo. Até uma aprovação por sessão, dois graus cumulativos por área, sem repetir feito. Perícia reconstrói uma etapa e depois ensina a repetir o exame. Influência apresenta uma fonte e depois abre uma audiência com dívida. Equipamento permite usar a ferramenta e depois equipar um aliado ou montar uma estação. São permissões narrativas humanas. Não alteram o inventário, a digestão ou os requisitos da poção.
+Regra da Mesa. A pessoa propõe uma conquista por treino demonstrado em feito ou decisão com evidência e custo. O mestre reconhece ou pede revisão com motivo. Até uma aprovação por sessão, três avanços cumulativos por área, sem repetir feito. Perícia reconstrói uma etapa e depois ensina a repetir o exame. Influência apresenta uma fonte e depois abre uma audiência com dívida. Equipamento permite usar a ferramenta e depois equipar um aliado ou montar uma estação. São permissões narrativas humanas. Não alteram o inventário, a digestão ou os requisitos da poção.
 
 Após uma proposta pública em Facções, encerre de imediato ou firme compromisso com termos, sessão de cobrança e consequência anunciada. Retome na Cena e registre o resultado no mural. Negociar ou descumprir pode abrir outra cena. Não aplique punição automática.
 
-Em Formação, planeje um treino opcional com competência-alvo e oportunidade real de prática. Registre quem orientou e o que foi exercitado. Demonstre em situação diferente, apresente evidência e custo. O mestre pode pedir revisão ou reconhecer o benefício específico. Não há pontos por tempo gasto.
+Em Formação, planeje um treino com competência-alvo e oportunidade real de prática. Registre quem orientou e o que foi exercitado. Demonstre em situação diferente, apresente evidência e custo. O mestre pode pedir revisão ou reconhecer o benefício específico. Não há pontos por tempo gasto.
 
 ## Oficina do mestre
 
@@ -157,3 +157,9 @@ Em Ensaio escolha uma fonte do rascunho e experimente decisões de narração. O
 No Encerramento, reveja os fatos, compromissos e fichas. Confira com o grupo o que decidiu, o que ficou pendente, o progresso e a primeira pergunta da volta. Publique só o texto público. Revisões não apagam o histórico. Em Cena abra Retomar. No próximo encontro inicie outra sessão pelo Ritmo da mesa.
 
 No Copiloto escolha o destinatário e momento. Marque somente o contexto autorizado e revise a prévia. Trocar de destinatário descarta o texto. A cópia é manual e pode ser usada em modelo local offline. O pacote completo continua exclusivo do mestre. Nada é transmitido automaticamente a uma IA.
+
+## Atributos e graus · adaptação da Mesa
+
+Corpo, Agilidade, Percepção, Intelecto, Presença e Vontade começam em 1. Distribua mais 6 pontos, até 3 no início. Exemplo de escriturária na ordem acima — 1, 1, 3, 3, 2, 2. Combine na criação ou deixe a pessoa distribuir em Fichas. Valores anteriores ficam no histórico. A Cena sugere abordagens pelos destaques. Atributos orientam escolhas narrativas, sem rolagem obrigatória ou acesso exclusivo a pistas.
+
+Cada área de formação começa em Aprendiz. Com treino relevante e uma demonstração nova, o mestre pode reconhecer Competente, depois Especialista e por fim Mestre. Exemplo de Perícia — estudar escalas com uma supervisora, reconstruir uma ausência em outro turno e justificar a conclusão. Depois ensinar o exame a alguém. No último grau cruzar duas fontes e pedir uma contradição verificável. Em Influência a maestria mobiliza a rede para proteger alguém com uma obrigação. Em Equipamento permite adaptação emergencial com reparo posterior. Combine um limite para cada conquista. A cada três conquistas aprovadas o mestre pode justificar um único +1 permanente em um atributo, inclusive acima de 3. Este ritmo é experimental. Nenhum desses avanços substitui uma poção.

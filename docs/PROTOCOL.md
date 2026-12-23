@@ -62,3 +62,7 @@ O fragmento `#/c/{id}/{seção}/guia` pertence ao cliente. Mudar de seção não
 - `pilot.load` instala uma única vez na campanha sem eventos. `plan.save` usa próxima revisão e gera `plan.saved` privado, como a carga inicial. `clue.edit` gera `clue.edited` privado. A publicação crítica `scene.publish` verifica revisão e emite só a cena pública. `session.recap` exige mestre, sessão corrente e revisão seguinte. `session.recapped` mantém a última versão pública por encontro no estado.
 - As operações `career.start`, `career.study`, `career.propose`, `career.review` e `career.condition` exigem versão atual e geram `career.updated` público. O controlador pode planejar e propor. Formação inicial, aprovação crítica e condição exigem mestre. `favor.accept` e `favor.resolve` são ações críticas do mestre que geram `favor.updated` público na oferta.
 - GET /api/campaigns/:id/toolkit exige mestre ativo e responde sem cache. Ensaio e prévia do copiloto não emitem eventos. O kit usa master.note apenas quando a pessoa guarda conteúdo em notas privadas.
+
+## Distribuição de atributos
+
+`character.create` aceita distribuição completa ou objeto vazio para decisão posterior. O servidor rejeita alteração genérica de atributos. `attributes.assign` é uma ação crítica única do controlador ou mestre com versão atual. Em fichas legadas, números anteriores seguem em career.legacy. `attributes.grow` exige mestre, justificativa e marco disponível. Ambas geram `attributes.set` público. A réplica e o checkpoint conservam a aprovação e o histórico. Não é necessária migração SQL.

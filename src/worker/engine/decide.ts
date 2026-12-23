@@ -1,3 +1,4 @@
+import {human,validInitial,statNames} from '../../shared/human';
 import {pilot} from './pilot';
 import {restore} from '../../shared/backup';
 import rules from '../../shared/rules.json';
@@ -39,6 +40,30 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   const isMaster = principal.role === 'master';
 
   switch (action.kind) {
+    case 'attributes.assign':
+    case 'attributes.grow': {
+      const {characterId,expectedVersion}=action;
+      const denied=canControl(ctx,characterId);
+      if(denied)return denied;
+      const c=state.characters[characterId]!;
+      if(c.version!==expectedVersion)return reject('stale_version','confira a ficha atualizada');
+      const career={...c.career};
+      let attributes={...c.attributes};
+      if(action.kind==='attributes.assign'){
+        if(c.assigned||!validInitial(action.attributes))return reject('invalid_state','distribuição inválida ou já confirmada');
+        if(Object.keys(c.attributes).length)career.legacy=c.attributes;
+        attributes=action.attributes;
+      }else{
+        if(!isMaster)return reject('forbidden','somente o mestre aprova a evolução');
+        const {attribute,reason}=action;
+        const growth=career.growth??[];
+        if(!c.assigned||!statNames.includes(attribute)||(career.gains?.length??0)<(growth.length+1)*human.gainsPerAttribute)
+          return reject('invalid_state','faltam conquistas ou distribuição inicial');
+        attributes[attribute]=attributes[attribute]!+1;
+        career.growth=[...growth,{attribute,reason,session:state.session??1}];
+      }
+      return {ok:true,critical:true,event:{type:'attributes.set',payload:{characterId,attributes,career}}};
+    }
     case 'session.recap': {
       if(!isMaster)return reject('forbidden','somente o mestre publica o resumo');
       const r=action.recap;
@@ -72,10 +97,10 @@ export function decide(ctx: DecideContext, action: Action): Decision {
       }else if(action.kind==='career.propose'){
         const {track,proof,gain,cost}=action;
         const norm=(s:string)=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
-        if(!career.profile||career.pending||!norm(proof)||gains.some(g=>g.session===session||norm(g.proof)===norm(proof)||norm(g.gain)===norm(gain))||
+        if(!career.profile||!career.study||career.pending||!norm(proof)||gains.some(g=>g.session===session||norm(g.proof)===norm(proof)||norm(g.gain)===norm(gain))||
           gains.filter(g=>g.track===track).length>=rules.human.gradesPerTrack)
-          return reject('invalid_state','use outro feito e uma conquista nova, até um avanço por sessão e dois por área');
-        if(career.study && norm(proof)===norm(career.study.practice))return reject('invalid_state','demonstre em uma situação nova');
+          return reject('invalid_state','use outro feito e uma conquista nova, treine para avançar até uma vez por sessão e três por área');
+        if(norm(proof)===norm(career.study.practice)||!norm(career.study.goal)||!norm(career.study.practice))return reject('invalid_state','demonstre em uma situação nova');
         career.pending={track,proof,gain,cost,session,study:career.study};
         delete career.feedback;
       }else{
@@ -136,6 +161,8 @@ export function decide(ctx: DecideContext, action: Action): Decision {
     }
     case 'character.create': {
       if (!isMaster) return reject('forbidden', 'apenas o mestre cria personagens');
+      if(Object.keys(action.attributes).length&&!validInitial(action.attributes))
+        return reject('invalid_state','confira o orçamento inicial de atributos');
       if (action.sequence !== 9) return reject('invalid_state', 'a ficha começa na Sequência 9');
       if (state.characters[action.characterId]) return reject('invalid_state', 'personagem já existe');
       if (action.ownerId !== null && ctx.ownerIsMember !== true) {
@@ -154,6 +181,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
               pathway: action.pathway,
               sequence: action.sequence,
               attributes: action.attributes,
+              assigned:Object.keys(action.attributes).length>0,
               hp: action.maxHp,
               maxHp: action.maxHp,
               sanity: action.maxSanity,
@@ -173,6 +201,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
         return reject('stale_version', `versão atual é ${c.version}`);
       }
       const ch = action.changes;
+      if(ch.attributes!==undefined)return reject('forbidden','use a distribuição ou evolução de atributos');
       if (ch.pathway !== undefined && ch.pathway !== c.pathway) return reject('forbidden', 'o Caminho é fixo');
       const masterOnly = ['name', 'pathway', 'attributes', 'maxHp', 'maxSanity'] as const;
       if (!isMaster && masterOnly.some((k) => ch[k] !== undefined)) {

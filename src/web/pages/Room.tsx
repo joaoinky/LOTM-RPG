@@ -1,3 +1,5 @@
+import {Allocation,Development} from './Attributes';
+import {initial,validInitial} from '../../shared/human';
 import {RecapCard} from './Workshop';
 import { CareerPanel,Options } from './Career';
 import { PreparationDesk,PublicScene } from './PreparationDesk';
@@ -338,6 +340,7 @@ function CharacterCard(props: {
         canEdit={canEdit}
         onChange={(sanity) => upd({ sanity })}
       />
+      <Development c={c} control={canEdit} master={isMaster} act={act}/>
       {Object.keys(c.attributes).length > 0 && (
         <p className="attrs">
           {Object.entries(c.attributes).map(([k, v]) => (
@@ -572,6 +575,8 @@ function MasterPanel(props: {
   const [pathway, setPathway] = useState('');
   const [creating, setCreating] = useState(false);
   const [owner, setOwner] = useState('');
+  const [distribution,mode]=useState('later');
+  const [values,change]=useState(initial);
   const [hp, setHp] = useState(10);
   const [desk,setDesk]=useState('Criar ficha');
   const players = members.filter((m) => m.role === 'player' && !m.revoked_at);
@@ -595,6 +600,7 @@ function MasterPanel(props: {
               ownerId: owner === 'npc' ? null : owner,
               name: name.trim(),
               pathway,
+              attributes:distribution==='later'?{}:distribution==='balanced'?initial(2):values,
               maxHp: hp,
               maxSanity: 10,
             });
@@ -602,6 +608,7 @@ function MasterPanel(props: {
               setName('');
               setOwner('');
               setPathway('');
+              mode('later');change(initial());
             }
           } finally {
             setCreating(false);
@@ -629,6 +636,12 @@ function MasterPanel(props: {
         <label>
           PV máx. <input type="number" min={1} max={999} value={hp} onChange={(e) => setHp(Number(e.target.value))} />
         </label>
+        <label>Atributos iniciais<select value={distribution} onChange={e=>mode(e.target.value)}>
+          <option value="later">Distribuir depois na ficha</option>
+          <option value="balanced">Equilibrado · todos em 2</option>
+          <option value="custom">Distribuir agora</option>
+        </select></label>
+        {distribution==='custom' && <Allocation values={values} change={change}/>}
         <label htmlFor="character-owner">Quem controla a ficha?</label>
         <select id="character-owner" required value={owner} onChange={(e) => setOwner(e.target.value)}>
           <option value="" disabled>
@@ -641,7 +654,7 @@ function MasterPanel(props: {
             </option>
           ))}
         </select>
-        <button disabled={creating || !name.trim() || !(owner === 'npc' || players.some((p) => p.user_id === owner))}>
+        <button disabled={creating || (distribution==='custom'&&!validInitial(values)) || !name.trim() || !(owner === 'npc' || players.some((p) => p.user_id === owner))}>
           {creating ? 'Criando…' : 'Criar ficha'}
         </button>
       </form>

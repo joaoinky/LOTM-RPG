@@ -1,12 +1,13 @@
+import {Approaches} from './Attributes';
 import type {Character} from '../../shared/state';
 import type {AckMessage,ActionInput} from '../../shared/protocol';
 import rules from '../../shared/rules.json';
 import {Entry,Field} from './Case';
 
 const benefits={
-  'Perícia':['Reconstrua uma etapa do processo e peça um detalhe verificável.','Mostre a um aliado como repetir o exame sem nova exposição.'],
-  'Influência':['Consiga uma apresentação a uma fonte da sua rede.','Organize uma audiência restrita para o grupo. Declare a dívida.'],
-  'Equipamento':['Obtenha uso temporário da ferramenta conquistada.','Equipe também um aliado ou monte uma estação de trabalho.']
+  'Perícia':['Reconstrua uma etapa do processo e peça um detalhe verificável.','Mostre a um aliado como repetir o exame sem nova exposição.','Reúna duas fontes e peça ao mestre uma contradição que possa verificar em campo.'],
+  'Influência':['Consiga uma apresentação a uma fonte da sua rede.','Organize uma audiência restrita para o grupo. Declare a dívida.','Convoque sua rede para proteger uma testemunha. Combine a obrigação assumida.'],
+  'Equipamento':['Obtenha uso temporário da ferramenta conquistada.','Equipe também um aliado ou monte uma estação de trabalho.','Adapte a ferramenta a uma emergência e escolha o reparo que ficará pendente.']
 };
 type Track=keyof typeof benefits;
 const tracks=rules.human.tracks as Track[];
@@ -20,8 +21,8 @@ function Abilities({c}:{c:Character}){
     <p>Peça orientação a {p.bond} ou use {p.resource} no trabalho comum.</p>
     {tracks.map(t=>{
       const earned=gains.filter(g=>g.track===t);
-      return earned.length>0 && <article className="dispatch" key={t}>
-        <strong>{t} · grau {earned.length}</strong>
+      return <article className="dispatch" key={t}>
+        <strong>{t} · {rules.human.grades[earned.length]}</strong>
         {earned.map((g,i)=><p key={g.session}>{g.gain} · {benefits[t][i]} Limite — {g.cost}</p>)}
       </article>;
     })}
@@ -34,6 +35,7 @@ export function Options({c,root}:{c?:Character;root:string}){
   return <details>
     <summary>Como agir com {c.name}</summary>
     {c.career?.condition && <p>{c.career.condition.effect} · Saída — {c.career.condition.exit}</p>}
+    <Approaches c={c}/>
     <Abilities c={c}/>
     {path && [path,...(c.sequence===8?[path.eight]:[])].map(p=><p key={p.name}><strong>{p.name}</strong> · {p.power} {p.limit}</p>)}
     <a href={root+'/fichas'}>Abrir ficha</a>
@@ -61,6 +63,7 @@ export function CareerPanel({c,master,control,act,session}:{c:Character;master:b
     </details>}
     {pending?<article className="dispatch">
       <h4>Proposta · {pending.track} · {pending.gain}</h4>
+      <p>{rules.human.grades[gains.filter(g=>g.track===pending.track).length+1]} · {benefits[pending.track][gains.filter(g=>g.track===pending.track).length]}</p>
        {pending.study && <p>Treino · {pending.study.goal} — {pending.study.practice}</p>}
       <p>{pending.proof}</p><p>Custo · {pending.cost}</p>
       {master?<Entry label="Registrar decisão" submit={r=>act({kind:'career.review',...target,approve:r('decision')==='yes',reason:r('reason')})}>
@@ -73,18 +76,18 @@ export function CareerPanel({c,master,control,act,session}:{c:Character;master:b
     </article>:control && p && <>
       {career?.feedback && <p>Revisar · {career.feedback}</p>}
       {available.length>0 && <details key={JSON.stringify(career?.study)??'treino'}>
-        <summary>{career?.study?'Treino em curso · '+career.study.goal:'Planejar treino opcional'}</summary>
+        <summary>{career?.study?'Treino em curso · '+career.study.goal:'Planejar treino'}</summary>
         <Entry label="Guardar treino" reset={false} submit={r=>act({kind:'career.study',...target,study:{goal:r('goal'),practice:r('practice')}})}>
           <Field name="goal" label="Competência a desenvolver" value={career?.study?.goal}/>
           <Field long name="practice" label="Oportunidade real, prática e orientação" value={career?.study?.practice}/>
         </Entry>
-        {career?.study && <button onClick={()=>void act({kind:'career.study',...target,study:null})}>Deixar treino e propor feito direto</button>}
+        {career?.study && <button onClick={()=>void act({kind:'career.study',...target,study:null})}>Cancelar treino</button>}
       </details>}
       {career?.study && <p>Mostre {career.study.goal} em situação nova. Relate a evidência na proposta abaixo.</p>}
       {!available.length?<p>Formação completa. Continue usando suas conquistas em cena.</p>:gains.some(g=>g.session===session)?
-        <p>Conquista reconhecida nesta sessão.</p>:
+        <p>Conquista reconhecida nesta sessão.</p>:!career?.study?<p>Escolha uma competência e registre uma oportunidade de treino para progredir.</p>:
         <details><summary>Propor avanço por feito ou treino</summary>
-          {available.map(t=><p key={t}><strong>{t}</strong> · {benefits[t][gains.filter(g=>g.track===t).length]}</p>)}
+          {available.map(t=><p key={t}><strong>{t} → {rules.human.grades[gains.filter(g=>g.track===t).length+1]}</strong> · {benefits[t][gains.filter(g=>g.track===t).length]}</p>)}
           <Entry label="Propor conquista" submit={r=>act({kind:'career.propose',...target,track:r('track') as Track,
             proof:r('proof'),gain:r('gain'),cost:r('cost')})}>
             <label>Área de desenvolvimento<select name="track">{available.map(t=><option key={t}>{t}</option>)}</select></label>

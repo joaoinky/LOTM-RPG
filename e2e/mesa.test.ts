@@ -270,6 +270,8 @@ async function runRoom(factions:boolean) {
     expect(copied).not.toContain(code);
     expect(copied).toContain('roteiro privado');
     expect(copied).toContain('Formação humana');
+    expect(copied).toContain('Atributos e graus');
+    expect(copied).toContain('Copiloto da oficina');
     await master.locator('.quick .return').click();
     await master.locator('.quick .primary').click();
     await player.getByText(/O mestre vai criar/).waitFor();
@@ -423,6 +425,9 @@ async function runRoom(factions:boolean) {
     await section(master,'Painel do mestre');
     await press(master,'Personagem');
     await master.getByLabel('Caminho inicial').selectOption('Vidente');
+    await master.getByLabel('Atributos iniciais').selectOption('custom');
+    await press(master,'Equilibrar em 2');
+    expect(await master.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
     await master.getByPlaceholder('Nome', { exact: true }).fill('Elias Morel');
     const create = master.getByRole('button', { name: 'Criar ficha' });
     expect(await create.isDisabled()).toBe(true);
@@ -430,6 +435,7 @@ async function runRoom(factions:boolean) {
     await create.click();
     await section(player,'Fichas');
     await player.getByText('Elias Morel').waitFor();
+    await player.locator('.attrs').getByText('Corpo 2').waitFor();
     await player.getByText(/Esta é sua ficha/).waitFor();
     expect(await player.getByText('Palhaço · Sequência 8').count()).toBe(0);
     await help(player,'Fichas');
@@ -709,12 +715,22 @@ async function runRoom(factions:boolean) {
       expect(await page.getByRole('button',{name:'Atuação e avanço'}).count()).toBe(0);
       await press(page,'Formação');
     }
+    player.on('dialog',d=>void d.accept());
+    await player.getByText(/Distribuir atributos · 6/).click();
+    const confirmAttrs=player.getByRole('button',{name:'Confirmar atributos'});
+    expect(await confirmAttrs.isDisabled()).toBe(true);
+    const allocation=player.locator('.distribution');
+    for(const [key,score] of [['Percepção','3'],['Intelecto','3'],['Presença','2'],['Vontade','2']])
+      await allocation.getByLabel(key).selectOption(score);
+    expect(await player.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+    await confirmAttrs.click();
+    await master.locator('.attrs').getByText('Intelecto 3').waitFor();
     await master.getByLabel('Ofício').fill('Escriturária');
     await master.getByLabel('Talento ou especialidade').fill('Escalas');
     await master.getByLabel('Vínculo público').fill('Chefe da guarita');
     await master.getByLabel('Recurso cotidiano').fill('Livro de ponto');
     await press(master,'Registrar formação');
-    await player.getByText('Planejar treino opcional').click();
+    await player.getByText('Planejar treino').click();
     await player.getByLabel('Competência a desenvolver').fill('Ler escalas');
     await player.getByLabel('Oportunidade real').fill('Praticar com a chefe');
     await press(player,'Guardar treino');
@@ -728,7 +744,7 @@ async function runRoom(factions:boolean) {
     expect(await player.getByLabel('Decisão da formação').count()).toBe(0);
     await master.getByLabel('Motivo da decisão').fill('Verificou duas vias');
     await press(master,'Registrar decisão');
-    await player.getByText('Perícia · grau 1').waitFor();
+    await player.getByText('Perícia · Competente').waitFor();
     await master.getByText('Condição narrativa').click();
     await master.getByLabel('Condição pública').fill('Exausta');
     await master.getByLabel('Efeito na cena').fill('Requer auxílio');
@@ -738,7 +754,8 @@ async function runRoom(factions:boolean) {
     await player.reload();
     await section(player,'Cena');
     await player.getByText('Como agir com Eva').click();
-    await player.locator('.scene').getByText('Perícia · grau 1').waitFor();
+    await player.locator('.scene').getByText('Perícia · Competente').waitFor();
+    await player.locator('.scene').getByText(/Intelecto 3/).waitFor();
     expect(await player.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
     expect(leaked).toBe(false);
   } finally {
