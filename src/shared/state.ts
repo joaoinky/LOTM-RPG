@@ -91,7 +91,9 @@ export interface MasterNote {
 }
 
 export type Plan=Extract<Action,{kind:'plan.save'}>['plan'];
+export type Recap=Extract<Action,{kind:'session.recap'}>['recap'];
 export interface SessionState {
+  recaps?:Recap[];
   plan?:Plan;
   scene?:Plan['scene'];
   factions?: Faction[];
@@ -121,6 +123,7 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | {type:'session.recapped';payload:Recap}
   | {type:'career.updated';payload:{characterId:string;career:Career}}
   | {type:'favor.updated';payload:{id:string;promise:NonNullable<Dispatch['promise']>}}
   | {type:'plan.saved';payload:{plan:Plan;drafts?:Clue[]}}
@@ -204,6 +207,9 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'session.recapped':
+      s.recaps=[ev.payload,...(s.recaps??[]).filter(r=>r.session!==ev.payload.session)];
+      break;
     case 'career.updated': {
       const {characterId,career}=ev.payload;
       s.characters[characterId]={...bump(s.characters[characterId]!,ev.seq),career};

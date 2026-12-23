@@ -46,7 +46,7 @@ const steps:Record<Topic,Step[]> = {
     ['troca','Faça uma proposta','Exemplo: “Entregamos a cópia e guardamos o original”. O mestre registra o desfecho.'],
   ],
   painel:[
-    ['mesa','Prepare a cena','Guarde o roteiro, confira a prévia e publique só a abertura. O Guia oferece o prompt opcional.'],
+    ['mesa','Oficina do mestre','No seletor, monte o roteiro ou ensaie sozinho. Improviso e Biblioteca guardam notas privadas. Encerre com um resumo ou revise o texto do Copiloto.'],
     ['fichas','Crie a ficha','Dê um nome, escolha o Caminho e atribua ao jogador que entrou ou a um PNJ.'],
     ['nota','Proteja os bastidores','Guarde a solução em Notas secretas. Para publicar uma pista, vá ao Dossiê.'],
     ['convite','Receba o grupo','Confira Participantes. Se alguém faltar, volte à Cena e copie o convite.'],

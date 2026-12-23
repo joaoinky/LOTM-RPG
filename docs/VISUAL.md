@@ -16,3 +16,5 @@ Inspirações de leitura, sem reprodução de imagens ou texto:
 ## Conferência
 
 Rode `mkdir -p /tmp/lotm-capitulos` e `LOTM_PREVIEW=1 npm run test:e2e` no Linux para capturar a campanha fictícia. As capturas são opcionais e ficam fora do Git. Não use dados reais. Para testar, entre por teclado, navegue, preencha uma pista privada e volte da ajuda sem perder o texto. Verifique a separação entre papéis antes de projetar qualquer tela.
+
+As seis vinhetas de ScenePrint.tsx são desenhos originais em SVG feitos para a Oficina. Usam linha de latão sobre tinta escura e uma lua carmesim. Os textos e figuras representam cenas modulares de mesa, sem material gráfico oficial.

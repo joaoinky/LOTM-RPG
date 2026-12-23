@@ -9,7 +9,10 @@ const inventory = catalog.filter((a) => a.status !== 'example');
 const archiveVersion = createHash('sha256').update(JSON.stringify(catalog)).digest('hex').slice(0, 12);
 const factions=JSON.parse(read('src/worker/factions.json'));
 const factionVersion=createHash('sha256').update(JSON.stringify(factions)).digest('hex').slice(0,12);
+const toolkit=JSON.parse(read('src/worker/toolkit.json'));
+const toolkitVersion=createHash('sha256').update(JSON.stringify(toolkit)).digest('hex').slice(0,12);
 const coverage =
+  'Oficina · '+toolkitVersion+' · '+toolkit.scenes.length+' cenas e '+toolkit.regions.length+' contextos originais. '+
   'Facções · '+factionVersion+' · '+factions.length+' modelos privados de campanha. '+
   'Acervo do Livro 1 · ' +
   archiveVersion +

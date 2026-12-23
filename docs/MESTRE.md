@@ -66,9 +66,9 @@ Ao revelar, leia título, origem e texto. A publicação é permanente. Use o re
 Na primeira cena após a passagem, pergunte o que o personagem faria com a capacidade anterior e o que agora pode tentar. Mostre a nova opção na ficha pública. Uma leitura pode apontar para uma passarela e o controle corporal ajudar na travessia. As duas ações pertencem à mesma pessoa.
 
 <!-- cards:start -->
-Regras 1.1+b11c02bbf678
+Regras 1.2+87b1aa0c2eb5
 
-Facções · 975ba717ec10 · 18 modelos privados de campanha. Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
+Oficina · e3d43b8a0dd5 · 6 cenas e 4 contextos originais. Facções · 975ba717ec10 · 18 modelos privados de campanha. Acervo do Livro 1 · a8ac369fb8f0 · 96 fichas, 29 com menção direta localizada. Referências parciais, sem garantia de cobertura total.
 
 #### Vidente → Palhaço (Clown)
 
@@ -147,3 +147,13 @@ Regra da Mesa. A pessoa propõe uma conquista por feito, treino ou decisão com 
 Após uma proposta pública em Facções, encerre de imediato ou firme compromisso com termos, sessão de cobrança e consequência anunciada. Retome na Cena e registre o resultado no mural. Negociar ou descumprir pode abrir outra cena. Não aplique punição automática.
 
 Em Formação, planeje um treino opcional com competência-alvo e oportunidade real de prática. Registre quem orientou e o que foi exercitado. Demonstre em situação diferente, apresente evidência e custo. O mestre pode pedir revisão ou reconhecer o benefício específico. Não há pontos por tempo gasto.
+
+## Oficina do mestre
+
+Use o seletor no Painel do mestre. Comece com Roteiro. Escreva o acontecimento, a verdade privada, quem tem um motivo e o que muda com a demora. Para cada descoberta indispensável liste uma prova por linha. O alerta conta linhas distintas. Só você pode avaliar se uma entrevista e um papel dependem da mesma porta trancada. Cadastre os cartões que serão revelados em Dossiê → Pistas privadas.
+
+Em Ensaio escolha uma fonte do rascunho e experimente decisões de narração. O exercício não grava, não rola dados nem publica. Em Improviso escolha região e necessidade. Na Biblioteca cada módulo oferece gancho, escolha, bastidores e mudança. Adapte antes de guardar a nota privada. Publique apenas a parte desejada pelo roteiro ou pelo Dossiê.
+
+No Encerramento, reveja os fatos, compromissos e fichas. Confira com o grupo o que decidiu, o que ficou pendente, o progresso e a primeira pergunta da volta. Publique só o texto público. Revisões não apagam o histórico. Em Cena abra Retomar. No próximo encontro inicie outra sessão pelo Ritmo da mesa.
+
+No Copiloto escolha o destinatário e momento. Marque somente o contexto autorizado e revise a prévia. Trocar de destinatário descarta o texto. A cópia é manual e pode ser usada em modelo local offline. O pacote completo continua exclusivo do mestre. Nada é transmitido automaticamente a uma IA.

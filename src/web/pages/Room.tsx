@@ -1,3 +1,4 @@
+import {RecapCard} from './Workshop';
 import { CareerPanel,Options } from './Career';
 import { PreparationDesk,PublicScene } from './PreparationDesk';
 import { Recovery } from './Recovery';
@@ -226,6 +227,7 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
             <a className="primary" href={root+'/'+next}>{next==='painel'?'Criar personagem':next==='dossie'?'Examinar pistas':'Registrar um fato'}</a>
             <a href={root+'/'+(next==='fatos'?'dossie':'fatos')}>{next==='fatos'?'Abrir dossiê':'Ver fatos'}</a>
           </div>
+          <RecapCard s={s}/>
           <Options c={current && (isMaster||current.ownerId===me)?current:undefined} root={root}/>
           {s.dispatches?.filter(d=>d.promise&&!d.promise.resolution).map(d=><a className="news" key={d.id} href={root+'/faccoes'}>
             {(s.session??1)>=d.promise!.due?'Cobrança em aberto':'Compromisso'} · {d.alias} · sessão {d.promise!.due}

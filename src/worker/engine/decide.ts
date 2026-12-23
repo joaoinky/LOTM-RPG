@@ -39,6 +39,14 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   const isMaster = principal.role === 'master';
 
   switch (action.kind) {
+    case 'session.recap': {
+      if(!isMaster)return reject('forbidden','somente o mestre publica o resumo');
+      const r=action.recap;
+      const previous=state.recaps?.find(x=>x.session===r.session);
+      if(r.session!==(state.session??1)||r.revision!==(previous?.revision??0)+1)
+        return reject('stale_version','revise o resumo e a sessão');
+      return {ok:true,critical:true,event:{type:'session.recapped',payload:r}};
+    }
     case 'career.study':
     case 'career.start':
     case 'career.condition':
@@ -65,7 +73,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
         const {track,proof,gain,cost}=action;
         const norm=(s:string)=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
         if(!career.profile||career.pending||!norm(proof)||gains.some(g=>g.session===session||norm(g.proof)===norm(proof)||norm(g.gain)===norm(gain))||
-          gains.filter(g=>g.track===track).length>=2)
+          gains.filter(g=>g.track===track).length>=rules.human.gradesPerTrack)
           return reject('invalid_state','use outro feito e uma conquista nova, até um avanço por sessão e dois por área');
         if(career.study && norm(proof)===norm(career.study.practice))return reject('invalid_state','demonstre em uma situação nova');
         career.pending={track,proof,gain,cost,session,study:career.study};

@@ -9,7 +9,13 @@ Crie a campanha, convide o grupo e escolha Vidente, Espectador, Insone ou invest
 
 ### Interface da mesa
 
-A campanha abre na Cena. A barra de seções funciona com toque ou Tab e Enter. **Guia básico** abre uma página ilustrada com retorno à mesma seção. O mestre encontra o manual e o prompt no fim do guia da sala. Copiar o prompt não envia dados. O app não chama serviços de IA. [Direção visual e prévias locais](docs/VISUAL.md).
+A campanha em branco abre na Cena. O Turno das 00h13 abre no Painel do mestre com roteiro privado. Em Oficina do mestre revise a prévia antes de publicar, experimente o Ensaio, adapte um módulo de Biblioteca ou Improviso, feche com um resumo e retome pela Cena. O Copiloto monta uma prévia editável com campos escolhidos pelo mestre. Só a pessoa decide se vai compartilhar a cópia. Ao mudar `src/worker/toolkit.json`, rode `npm run guides`.
+
+Em Fichas → Formação o mestre combina o ofício inicial com cada pessoa. Treino opcional, demonstração e avaliação permitem avançar em Perícia, Influência e Equipamento com ou sem poção. Facções podem cobrar compromissos nas sessões seguintes.
+
+No Painel do mestre baixe o backup depois da confirmação do banco. Contém segredos e identificadores. Guarde em segurança. Para restaurar crie outra campanha em branco, abra o painel antes da primeira ação, selecione um arquivo confiável de até 110 KiB e confira a prévia. Não se transfere participação. Confira o conteúdo antes de distribuir o novo convite e reatribuir fichas. Mantenha o original. É uma cópia do estado atual com os históricos retidos, sem os eventos antigos completos.
+
+ A barra de seções funciona com toque ou Tab e Enter. **Guia básico** abre uma página ilustrada com retorno à mesma seção. O mestre encontra o manual e o prompt no fim do guia da sala. Copiar o prompt não envia dados. O app não chama serviços de IA. [Direção visual e prévias locais](docs/VISUAL.md).
 
 ### Facções e contatos
 
@@ -172,4 +178,4 @@ Logs: Workers Logs (observability habilitado), em JSON (`outbox.persist_failed`,
 - Com o banco fora do ar por muito tempo, ações críticas ficam bloqueadas (por desenho) e a revalidação periódica de participação usa o último valor conhecido (a revogação imediata pelo endpoint continua funcionando).
 - Para jogadores, a existência (não o conteúdo) de eventos secretos é visível como `tick`.
 - Sem limitação de taxa por usuário ainda; mensagens >64 KB são recusadas.
-- Esta versão termina na passagem para 8. Instabilidade, contenção e o roteiro do piloto são conduzidos pelo mestre com o guia. Não há segredos individuais nem automação de IA.
+- Esta versão termina na passagem para 8. Instabilidade e contenção continuam sob condução do mestre. Não há segredos individuais nem automação de IA.

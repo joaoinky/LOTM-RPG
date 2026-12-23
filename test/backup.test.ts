@@ -53,3 +53,17 @@ it('mantém o piloto privado e impede uma segunda carga',()=>{
   const pub=decide({...ctx,state},{kind:'scene.publish',revision:1});
   expect(pub.ok&&pub.event.payload).toEqual(state.plan.scene);
 });
+
+it('resumo público é revisável pelo mestre da sessão e mantém os bastidores privados',()=>{
+  const principal={role:'master' as const,userId:id()};
+  const ctx={principal,state:emptyState(id()),newId:id};
+  const recap={session:1,revision:1,summary:'Fato',open:'Dívida',resume:'Decisão',progress:'Treino'};
+  const action={kind:'session.recap' as const,recap};
+  expect(decide({...ctx,principal:{role:'player',userId:id()}},action).ok).toBe(false);
+  const state={...ctx.state,recaps:[recap]};
+  expect(decide({...ctx,state},action).ok).toBe(false);
+  const revised={...action,recap:{...recap,revision:2}};
+  expect(decide({...ctx,state},revised).ok).toBe(true);
+  expect(decide({...ctx,state:{...state,session:2}},revised).ok).toBe(false);
+  expect(backupOf(state).state.recaps).toEqual([recap]);
+});

@@ -5,7 +5,10 @@ const id=z.string().uuid(), n=z.number().int().nonnegative().safe(), positive=n.
 const text=(length=600)=>z.string().min(1).max(length).refine(v=>!v.includes('\0'));
 const name=text(80), short=text(140), detail=text(), step=n.max(4);
 export const sceneSchema=z.object({place:short,situation:detail,known:detail,decision:detail,risk:detail,next:detail}).strict();
-export const planSchema=z.object({scene:sceneSchema,truth:detail,route:detail,ending:detail,revision:positive}).strict();
+export const recapSchema=z.object({session:positive,summary:detail,open:detail,progress:detail,resume:detail,revision:positive}).strict();
+export const planSchema=z.object({suspects:z.string().max(600).optional(),essentials:z.array(z.object({
+  finding:short,routes:z.string().max(600)
+}).strict()).max(12).optional(),scene:sceneSchema,truth:detail,route:detail,ending:detail,revision:positive}).strict();
 const clue=z.object({id,title:short,origin:short,body:detail}).strict();
 const log=z.object({id,authorId:id.nullable(),body:text(4000),seq:positive}).strict();
 const faction=z.object({
@@ -35,7 +38,7 @@ const item=z.object({id,characterId:id,name,quantity:positive.max(2147483647),ra
   updatedSeq:positive,artifact:z.object({effect:detail,cost:detail,containment:detail}).strict().optional()}).strict();
 
 export const backupSchema=z.object({format:z.literal('mesa-lotm/1'),state:z.object({
-  plan:planSchema.optional(),scene:sceneSchema.optional(),
+  recaps:z.array(recapSchema).optional(),plan:planSchema.optional(),scene:sceneSchema.optional(),
   campaignId:id,seq:n,session:positive.optional(),pressure:z.object({label:short,step}).strict().optional(),
   factions:z.array(faction).optional(),moves:z.array(faction).max(60).optional(),dispatches:z.array(dispatch).optional(),
   drafts:z.array(clue).optional(),clues:z.array(clue).optional(),theories:z.array(log).optional(),

@@ -119,7 +119,7 @@ afterAll(async () => {
 });
 
 describe('Worker + Durable Object (workerd)', () => {
-  it.each(['manual','prompt'])('protege %s inclusive entre campanhas', async (kind) => {
+  it.each(['manual','prompt','toolkit'])('protege %s inclusive entre campanhas', async (kind) => {
     const other = await sb.createUser(kind+'@example.invalid');
     const [row] = await sb.asUser<{id:string}>(other,
       "insert into campaigns(name,owner_id) values ('Outra',$1) returning id",[other]);
@@ -131,6 +131,7 @@ describe('Worker + Durable Object (workerd)', () => {
     expect((await read(seed.masterId,row!.id)).status).toBe(403);
     const res=await read(seed.masterId);
     expect(res.headers.get('cache-control')).toBe('no-store');
+    if(kind==='toolkit'){expect((await res.json()).scenes.length).toBeGreaterThanOrEqual(6);return;}
     expect((await res.json()).text).toContain('Conduzir a primeira investigação');
   });
 

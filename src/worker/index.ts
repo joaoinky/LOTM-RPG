@@ -1,3 +1,4 @@
+import toolkit from './toolkit.json';
 import manuals from './manuals.json';
 import factions from './factions.json';
 import artifacts from './artifacts.json';
@@ -69,10 +70,10 @@ async function route(req: Request, env: Env): Promise<Response> {
       return json({text:manuals[sub]});
     }
 
-    if ((sub === 'artifacts' || sub === 'factions') && req.method === 'GET') {
+    if ((sub === 'toolkit' || sub === 'artifacts' || sub === 'factions') && req.method === 'GET') {
       const { membership } = await requireMember(env, req, campaignId);
       if (membership.role !== 'master') throw new HttpError(403, 'forbidden', 'acervo reservado ao mestre');
-      return json(sub === 'artifacts' ? artifacts : factions);
+      return json(sub==='toolkit'?toolkit:sub === 'artifacts' ? artifacts : factions);
     }
 
     // POST /api/campaigns/:id/ticket  -> ticket de uso único para o WebSocket

@@ -9,7 +9,7 @@ const benefits={
   'Equipamento':['Obtenha uso temporário da ferramenta conquistada.','Equipe também um aliado ou monte uma estação de trabalho.']
 };
 type Track=keyof typeof benefits;
-const tracks=Object.keys(benefits) as Track[];
+const tracks=rules.human.tracks as Track[];
 
 function Abilities({c}:{c:Character}){
   const p=c.career?.profile,gains=c.career?.gains??[];
@@ -43,7 +43,7 @@ export function Options({c,root}:{c?:Character;root:string}){
 export function CareerPanel({c,master,control,act,session}:{c:Character;master:boolean;control:boolean;act:(a:ActionInput)=>Promise<AckMessage>;session:number}){
   const career=c.career,p=career?.profile,pending=career?.pending,gains=career?.gains??[],condition=career?.condition;
   const target={characterId:c.id,expectedVersion:c.version};
-  const available=tracks.filter(t=>gains.filter(g=>g.track===t).length<2);
+  const available=tracks.filter(t=>gains.filter(g=>g.track===t).length<rules.human.gradesPerTrack);
   return <section>
     <small>Formação humana · regra da Mesa</small>
     <Abilities c={c}/>

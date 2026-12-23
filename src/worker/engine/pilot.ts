@@ -4,6 +4,12 @@ import type {Plan,Clue} from '../../shared/state';
 export function pilot(newId:()=>string):{plan:Plan;drafts:Clue[]}{
   return {plan:{
     revision:1,
+    suspects:'Supervisor · teme perder o emprego. Colega do turno · quer proteger a família.',
+    essentials:[
+      {finding:'A aprendiz compareceu',routes:'Segunda via na guarita\nColega de turno\nLuva usada na oficina'},
+      {finding:'A aprendiz ainda pode responder',routes:'Fita da oficina\nBatidas no saguão\nSinal da irmã'},
+      {finding:'Houve encobrimento',routes:'Ordem rasurada\nDepoimento do supervisor\nCópia na redação'}
+    ],
     scene:{
       place:'Tingen · Estação do bairro industrial',
       situation:'O ponteiro salta de 00h12 para 00h14. Uma aprendiz não voltou para casa.',

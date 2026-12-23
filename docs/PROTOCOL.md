@@ -54,3 +54,11 @@ GET /api/campaigns/:id/factions exige mestre ativo da campanha e responde sem ca
 ## Guias
 
 O fragmento `#/c/{id}/{seção}/guia` pertence ao cliente. Mudar de seção não abre outra conexão. A autorização é feita no Worker a cada GET em `/api/campaigns/:id/manual` ou `/api/campaigns/:id/prompt`. Ambos exigem mestre ativo, retornam JSON com texto estático e Cache-Control no-store. Não há campanha embutida no documento. Nenhuma migração SQL nova. O repositório contém documentação pública com spoilers, independente dos controles da aplicação.
+
+## Recuperação, formação e oficina
+
+- `archive.restore` exige mestre e campanha sem eventos diferente da origem. O evento crítico privado `archive.restored` recria o estado com novos IDs, sem autoria antiga nem controle herdado. A réplica de jogador recebe snapshot filtrado. O formato JSON `mesa-lotm/1` é validado pelo cliente e Worker. O seletor limita a importação a 110 KiB e o Worker permite mensagens maiores que o limite comum apenas ao mestre. O arquivo não é assinado ou criptografado. Use fonte confiável. `character.assign` exige mestre, versão atual e novo controlador ativo ou nulo.
+- Após um ack com sequência reservada, o cliente reconcilia o avanço persistido por welcome, snapshot, synced e persisted. O acompanhamento pendente vive na aba. Um recarregamento completo exige conferir o estado.
+- `pilot.load` instala uma única vez na campanha sem eventos. `plan.save` usa próxima revisão e gera `plan.saved` privado, como a carga inicial. `clue.edit` gera `clue.edited` privado. A publicação crítica `scene.publish` verifica revisão e emite só a cena pública. `session.recap` exige mestre, sessão corrente e revisão seguinte. `session.recapped` mantém a última versão pública por encontro no estado.
+- As operações `career.start`, `career.study`, `career.propose`, `career.review` e `career.condition` exigem versão atual e geram `career.updated` público. O controlador pode planejar e propor. Formação inicial, aprovação crítica e condição exigem mestre. `favor.accept` e `favor.resolve` são ações críticas do mestre que geram `favor.updated` público na oferta.
+- GET /api/campaigns/:id/toolkit exige mestre ativo e responde sem cache. Ensaio e prévia do copiloto não emitem eventos. O kit usa master.note apenas quando a pessoa guarda conteúdo em notas privadas.
