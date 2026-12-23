@@ -37,3 +37,19 @@ it('confirma operação reservada quando a reconexão informa persistência',asy
   expect(client.pending.size).toBe(0);
   expect(client.confirmation).toContain('#4');
 });
+
+it('mantém o piloto privado e impede uma segunda carga',()=>{
+  const ctx={principal:{role:'master' as const,userId:id()},state:emptyState(id()),newId:id};
+  const a={kind:'pilot.load' as const};
+  expect(decide({...ctx,principal:{role:'player',userId:id()}},a).ok).toBe(false);
+  const d=decide(ctx,a);
+  if(!d.ok||d.event.type!=='plan.saved') throw Error();
+  const state={...ctx.state,...d.event.payload,seq:1};
+  expect(backupOf(state).state.drafts).toHaveLength(4);
+  expect(decide({...ctx,state},a).ok).toBe(false);
+  expect(visibilityOf(d.event.type)).toBe('master');
+  expect(viewFor(state,'player').plan).toBeUndefined();
+  expect(viewFor(state,'player').drafts).toBeUndefined();
+  const pub=decide({...ctx,state},{kind:'scene.publish',revision:1});
+  expect(pub.ok&&pub.event.payload).toEqual(state.plan.scene);
+});

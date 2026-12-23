@@ -2,7 +2,7 @@
 // Mensagens do cliente são validadas no servidor com zod; nada vindo do
 // cliente é confiável além da *intenção* (a ação). Permissões, papel,
 // ator, seq e resultados são sempre definidos pelo servidor.
-import {backupSchema} from './backup';
+import {backupSchema,planSchema} from './backup';
 import { z } from 'zod';
 import type { CampaignEvent, Role, SessionState } from './state';
 
@@ -20,6 +20,10 @@ const attributes = z
   .refine((r) => Object.keys(r).length <= 16, 'too_many_attributes');
 
 export const ActionSchema = z.discriminatedUnion('kind', [
+  z.object({kind:z.literal('pilot.load')}),
+  z.object({kind:z.literal('plan.save'),plan:planSchema}),
+  z.object({kind:z.literal('scene.publish'),revision:version}),
+  z.object({kind:z.literal('clue.edit'),id:uuid,title:short,origin:short,body:detail,previous:detail}),
   z.object({kind:z.literal('archive.restore'),backup:backupSchema}),
   z.object({kind:z.literal('character.assign'),characterId:uuid,ownerId:uuid.nullable(),expectedVersion:version}),
   z.object({
@@ -193,7 +197,7 @@ export type ServerMessage =
 /** Ações críticas exigem confirmação do Supabase antes de serem consideradas definitivas. */
 export function isCriticalAction(action: Action, rarityOfItem?: string): boolean {
   switch (action.kind) {
-    case 'archive.restore': case 'character.assign': case 'potion.advance':
+    case 'scene.publish': case 'pilot.load': case 'archive.restore': case 'character.assign': case 'potion.advance':
       return true;
     case 'item.consume':
     case 'item.transfer':

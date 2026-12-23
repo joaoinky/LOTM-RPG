@@ -7,7 +7,7 @@ type Act = (action: ActionInput) => Promise<AckMessage>;
 type Fields = (name: string) => string;
 
 // Os campos só são limpos depois de o servidor aceitar a ação.
-function Entry({
+export function Entry({
   children,
   submit,
   label,
@@ -51,7 +51,7 @@ function Entry({
     </form>
   );
 }
-function Field({
+export function Field({
   name,
   label,
   long = false,
@@ -131,6 +131,13 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
                 <small>{d.origin}</small>
                 <h4>{d.title}</h4>
                 <p>{d.body}</p>
+                <details><summary>Editar pista privada</summary>
+                  <Entry key={JSON.stringify(d)} reset={false} label="Salvar revisão" submit={r=>act({kind:'clue.edit',id:d.id,previous:d.body,title:r('title'),origin:r('origin'),body:r('body')})}>
+                    <Field name="title" label="Novo título" value={d.title}/>
+                    <Field name="origin" label="Nova origem" value={d.origin}/>
+                    <Field long name="body" label="Texto revisto" value={d.body}/>
+                  </Entry>
+                </details>
                 <button
                   onClick={() => {
                     if (confirm('Revelar a pista inteira ao grupo? A publicação é permanente.'))

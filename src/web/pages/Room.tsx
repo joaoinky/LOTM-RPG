@@ -1,3 +1,4 @@
+import { PreparationDesk,PublicScene } from './PreparationDesk';
 import { Recovery } from './Recovery';
 import { Guide, HelpLink, titles, type Topic } from '../Guide';
 import { Herald } from '../Etching';
@@ -102,6 +103,13 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
     return ack;
   }
 
+  useEffect(()=>{
+    if(client.status==='live' && isMaster && location.hash.endsWith('/painel/preparar')){
+      location.replace('#/c/'+campaignId+'/painel');
+      if(!client.seq) void act({kind:'pilot.load'});
+    }
+  },[client.status,isMaster,campaignId]);
+
   const chars = Object.values(s.characters).sort((a, b) => a.name.localeCompare(b.name));
   const itemsOf = (cid: string) => Object.values(s.items).filter((i) => i.characterId === cid);
   const unsaved = client.seq - client.lastPersistedSeq;
@@ -203,15 +211,16 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
         </aside>
         <fieldset className="room-content" disabled={client.status !== 'live'}>
         {page==='cena' && <div className="scene">
-          <small>{s.pressure?'Pressão da cena':'Em andamento'}</small>
-          <h2>{s.pressure?.label??campaign?.name??'Início da sessão'}</h2>
+          <small>{s.scene?'Cena publicada':s.pressure?'Pressão da cena':'Em andamento'}</small>
+          {s.scene?<PublicScene scene={s.scene}/>:<h2>{s.pressure?.label??campaign?.name??'Início da sessão'}</h2>}
+          {isMaster && <a href={root+'/painel'}>{s.plan?'Retomar preparação privada':'Preparar cena'}</a>}
           {s.pressure && <p className="pressure"><progress max={4} value={s.pressure.step} aria-label="Pressão"/> {s.pressure.step}/4 {s.pressure.step===4?'· Pressão máxima':''}</p>}
-          {latest && <blockquote><small>Último fato · {nameOf(latest.authorId)}</small>{latest.body.slice(0,220)}{latest.body.length>220 && "…"}</blockquote>}
-          {!chars.length ? <p>{isMaster ? (members.some(m=>m.role==='player'&&!m.revoked_at)
+          {!s.scene && latest && <blockquote><small>Último fato · {nameOf(latest.authorId)}</small>{latest.body.slice(0,220)}{latest.body.length>220 && "…"}</blockquote>}
+          {!s.scene && (!chars.length ? <p>{isMaster ? (members.some(m=>m.role==='player'&&!m.revoked_at)
             ?'Escolha o jogador no painel do mestre e crie a primeira ficha.'
             :'Copie o convite e envie ao grupo. Prepare uma ficha enquanto espera.')
             :'O mestre vai criar sua ficha. Você já pode registrar uma observação.'}</p>
-            : !latest && <p>{isMaster?'Descreva a primeira cena e pergunte o que o grupo quer investigar.':'O que chamou sua atenção? Conte ao grupo o que quer investigar.'}</p>}
+            : !latest && <p>{isMaster?'Descreva a primeira cena e pergunte o que o grupo quer investigar.':'O que chamou sua atenção? Conte ao grupo o que quer investigar.'}</p>)}
           <div className="actions">
             <a className="primary" href={root+'/'+next}>{next==='painel'?'Criar personagem':next==='dossie'?'Examinar pistas':'Registrar um fato'}</a>
             <a href={root+'/'+(next==='fatos'?'dossie':'fatos')}>{next==='fatos'?'Abrir dossiê':'Ver fatos'}</a>
@@ -270,6 +279,7 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
         <div hidden={page!=='faccoes'}><Factions key={campaignId} state={s} master={isMaster} act={act} /></div>
         {isMaster && <div hidden={page!=='acervo'}><Catalog key={campaignId} campaignId={campaignId} chars={chars} act={act}/></div>}
         {isMaster && <div hidden={page!=='painel'}>
+          <PreparationDesk s={s} act={act} root={root}/>
           <MasterPanel
             client={client}
             members={members}

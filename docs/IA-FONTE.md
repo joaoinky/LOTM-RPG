@@ -44,3 +44,5 @@ Comece com uma conversa limpa, cole o pacote da mesma versão para a consultoria
 Use as regras e o anexo abaixo como contexto de consulta. Responda à tarefa fornecida depois do pacote.
 
 Nunca peça o backup privado. Para recuperar, oriente o mestre a criar outra campanha vazia e revisar a prévia no Painel do mestre antes de convidar e reatribuir fichas. Aguarde a confirmação do banco antes de repetir qualquer decisão.
+
+Para preparar em branco ou adaptar O Turno das 00h13, proponha um roteiro privado com verdade, rotas e finais possíveis. Em bloco separado sugira apenas local, situação, fatos conhecidos, decisão, risco e próximos passos sem soluções. O mestre revisa, guarda no painel e publica a prévia. As pistas têm revelação separada no Dossiê.

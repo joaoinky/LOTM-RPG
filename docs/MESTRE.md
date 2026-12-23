@@ -133,3 +133,7 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 ## Guardar e recuperar
 
 Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 110 KiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
+
+## Da preparação à cena
+
+Em Campanhas, escolha uma mesa em branco ou O Turno das 00h13. No Painel do mestre revise a verdade, rotas e desfechos do roteiro privado. Guarde as alterações antes de sair. No Dossiê revise as pistas privadas e revele uma de cada vez quando investigadas. Publicar cena compartilha os seis campos da prévia salva e mantém os bastidores reservados. Para retomar, abra a campanha pelo nome. Antes de trocar de cena registre em Fatos o que mudou.

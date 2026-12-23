@@ -17,7 +17,7 @@ const steps:Record<Topic,Step[]> = {
   ],
   campanhas:[
     ['convite','Cheguei por convite','Cole o código em Entrar com convite. Só o mestre precisa criar a campanha.'],
-    ['mesa','Vou mestrar','Dê um nome à nova campanha e escolha Criar. Na cena, copie o convite para o grupo.'],
+    ['mesa','Vou mestrar','Comece em branco ou com O Turno das 00h13. Revise o roteiro privado no painel.'],
     ['selo','Já participei','Clique no nome da campanha. A indicação ao lado mostra seu papel.'],
   ],
   cena:[
@@ -46,6 +46,7 @@ const steps:Record<Topic,Step[]> = {
     ['troca','Faça uma proposta','Exemplo: “Entregamos a cópia e guardamos o original”. O mestre registra o desfecho.'],
   ],
   painel:[
+    ['mesa','Prepare a cena','Guarde o roteiro, confira a prévia e publique só a abertura. O Guia oferece o prompt opcional.'],
     ['fichas','Crie a ficha','Dê um nome, escolha o Caminho e atribua ao jogador que entrou ou a um PNJ.'],
     ['nota','Proteja os bastidores','Guarde a solução em Notas secretas. Para publicar uma pista, vá ao Dossiê.'],
     ['convite','Receba o grupo','Confira Participantes. Se alguém faltar, volte à Cena e copie o convite.'],

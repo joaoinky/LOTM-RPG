@@ -12,6 +12,7 @@ interface CampaignRow {
 
 export function CampaignsPage({ session }: { session: Session }) {
   const [rows, setRows] = useState<CampaignRow[]>([]);
+  const [pilot,setPilot]=useState(false);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState<'create' | 'join' | null>(null);
@@ -48,7 +49,7 @@ export function CampaignsPage({ session }: { session: Session }) {
           .select('id')
           .single();
         if (error) throw error;
-        location.hash = '#/c/' + data.id;
+        location.hash = '#/c/' + data.id+(pilot?'/painel/preparar':'');
       } else {
         const { data, error } = await sb.rpc('join_campaign', { p_invite_code: code.trim().toLowerCase() });
         if (error) throw error;
@@ -100,6 +101,11 @@ export function CampaignsPage({ session }: { session: Session }) {
       <div className="grid2">
         <form className="card" onSubmit={(e) => submit(e, 'create')}>
           <h2>Nova campanha</h2>
+          <label>Começar com<select value={pilot?'pilot':'blank'} onChange={e=>setPilot(e.target.value==='pilot')}>
+            <option value="blank">Campanha em branco</option>
+            <option value="pilot">O Turno das 00h13 · rascunho privado</option>
+          </select></label>
+          <small>{pilot?'40–50 min · Revise antes de publicar. ':'Escreva no Painel do mestre ou recupere um backup. '}IA opcional no Guia básico da sala.</small>
           <input
             aria-label="Nome da campanha"
             placeholder="Nome (ex.: Tingen, 1349)"

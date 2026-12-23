@@ -146,3 +146,7 @@ h1:focus,.quick:focus {outline:none}
   .folio-cena .frontispiece h1 {align-self:start}
   .switch button {padding-inline:8px;font-size:.89rem}
 }
+.planning {margin-bottom:1.2rem;overflow-wrap:anywhere}
+.room-content summary {cursor:pointer;min-height:44px;padding:12px 0;color:var(--accent)}
+.room-content summary:focus-visible {outline:2px solid currentColor}
+.planning .dispatch {border-inline-start:3px solid var(--accent);padding-inline:1rem}

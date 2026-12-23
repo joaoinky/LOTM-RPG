@@ -85,7 +85,10 @@ export interface MasterNote {
   seq: number;
 }
 
+export type Plan=Extract<Action,{kind:'plan.save'}>['plan'];
 export interface SessionState {
+  plan?:Plan;
+  scene?:Plan['scene'];
   factions?: Faction[];
   moves?: Faction[];
   dispatches?: Dispatch[];
@@ -113,6 +116,9 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | {type:'plan.saved';payload:{plan:Plan;drafts?:Clue[]}}
+  | {type:'scene.published';payload:Plan['scene']}
+  | {type:'clue.edited';payload:Clue}
   | { type:'archive.restored'; payload:SessionState }
   | { type:'character.assigned'; payload:{characterId:string;ownerId:string|null} }
   | { type: 'faction.moved'; payload: Faction }
@@ -169,7 +175,7 @@ export type CampaignEvent = DomainEvent & {
 };
 
 export function visibilityOf(type: EventType): Visibility {
-  return type==='archive.restored' || type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
+  return type==='plan.saved'||type==='clue.edited'||type==='archive.restored' || type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
 }
 
 function bump(c: Character, seq: number): Character {
@@ -191,6 +197,12 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'plan.saved':
+      s.plan=ev.payload.plan;
+      if(ev.payload.drafts) s.drafts=[...(s.drafts??[]),...ev.payload.drafts];
+      break;
+    case 'scene.published': s.scene=ev.payload;break;
+    case 'clue.edited': s.drafts=s.drafts?.map(c=>c.id===ev.payload.id?ev.payload:c);break;
     case 'archive.restored': return ev.payload;
     case 'character.assigned': {
       const {characterId,ownerId}=ev.payload;
@@ -313,7 +325,7 @@ export function applyTick(state: SessionState, seq: number): SessionState {
 /** Visão filtrada do estado para um papel. Segredos nunca saem para jogadores. */
 export function viewFor(state: SessionState, role: Role): SessionState {
   if (role === 'master') return state;
-  const { drafts, factions, moves, ...visible } = state;
+  const { plan, drafts, factions, moves, ...visible } = state;
   return { ...visible, masterNotes: [] };
 }
 

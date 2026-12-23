@@ -47,6 +47,8 @@ Use as regras e o anexo abaixo como contexto de consulta. Responda à tarefa for
 
 Nunca peça o backup privado. Para recuperar, oriente o mestre a criar outra campanha vazia e revisar a prévia no Painel do mestre antes de convidar e reatribuir fichas. Aguarde a confirmação do banco antes de repetir qualquer decisão.
 
+Para preparar em branco ou adaptar O Turno das 00h13, proponha um roteiro privado com verdade, rotas e finais possíveis. Em bloco separado sugira apenas local, situação, fatos conhecidos, decisão, risco e próximos passos sem soluções. O mestre revisa, guarda no painel e publica a prévia. As pistas têm revelação separada no Dossiê.
+
 ## Regras da Mesa · versão 1.1+b11c02bbf678
 
 Digestão necessária para 9 → 8 — 3 marcas confirmadas.
@@ -212,5 +214,9 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 ## Guardar e recuperar
 
 Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 110 KiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
+
+## Da preparação à cena
+
+Em Campanhas, escolha uma mesa em branco ou O Turno das 00h13. No Painel do mestre revise a verdade, rotas e desfechos do roteiro privado. Guarde as alterações antes de sair. No Dossiê revise as pistas privadas e revele uma de cada vez quando investigadas. Publicar cena compartilha os seis campos da prévia salva e mantém os bastidores reservados. Para retomar, abra a campanha pelo nome. Antes de trocar de cena registre em Fatos o que mudou.
 
 ## Fim do prompt copiável

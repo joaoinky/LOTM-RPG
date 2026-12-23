@@ -1,3 +1,4 @@
+import {pilot} from './pilot';
 import {restore} from '../../shared/backup';
 import rules from '../../shared/rules.json';
 // Validação de permissões e regras de jogo no servidor.
@@ -38,6 +39,25 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   const isMaster = principal.role === 'master';
 
   switch (action.kind) {
+    case 'pilot.load':
+      if(!isMaster) return reject('forbidden','somente o mestre prepara');
+      if(state.seq) return reject('invalid_state','use uma campanha nova');
+      return {ok:true,critical:true,event:{type:'plan.saved',payload:pilot(ctx.newId)}};
+    case 'plan.save':
+      if(!isMaster) return reject('forbidden','somente o mestre prepara');
+      if(action.plan.revision!==(state.plan?.revision??0)+1) return reject('stale_version','revise o roteiro atualizado');
+      return {ok:true,critical:false,event:{type:'plan.saved',payload:{plan:action.plan}}};
+    case 'scene.publish':
+      if(!isMaster) return reject('forbidden','somente o mestre publica');
+      if(state.plan?.revision!==action.revision || JSON.stringify(state.scene)===JSON.stringify(state.plan.scene))
+        return reject('invalid_state','revise o roteiro antes de publicar');
+      return {ok:true,critical:true,event:{type:'scene.published',payload:state.plan.scene}};
+    case 'clue.edit': {
+      if(!isMaster) return reject('forbidden','somente o mestre edita');
+      const {id,title,origin,body,previous}=action;
+      if(state.drafts?.find(c=>c.id===id)?.body!==previous) return reject('stale_version','confira a pista');
+      return {ok:true,critical:false,event:{type:'clue.edited',payload:{id,title,origin,body}}};
+    }
     case 'archive.restore':
       if(!isMaster) return reject('forbidden','somente o mestre restaura');
       if(state.seq!==0 || state.campaignId===action.backup.state.campaignId)
