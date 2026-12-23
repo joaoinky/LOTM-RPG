@@ -131,6 +131,7 @@ export type DomainEvent =
   | {type:'plan.saved';payload:{plan:Plan;drafts?:Clue[]}}
   | {type:'scene.published';payload:Plan['scene']}
   | {type:'clue.edited';payload:Clue}
+  | { type:'archive.checkpoint';payload:{format:'mesa-lotm/1'} }
   | { type:'archive.restored'; payload:SessionState }
   | { type:'character.assigned'; payload:{characterId:string;ownerId:string|null} }
   | { type: 'faction.moved'; payload: Faction }
@@ -187,7 +188,7 @@ export type CampaignEvent = DomainEvent & {
 };
 
 export function visibilityOf(type: EventType): Visibility {
-  return type==='plan.saved'||type==='clue.edited'||type==='archive.restored' || type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
+  return type==='plan.saved'||type==='clue.edited'||type==='archive.checkpoint'||type==='archive.restored' || type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
 }
 
 function bump(c: Character, seq: number): Character {
@@ -231,6 +232,7 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
       break;
     case 'scene.published': s.scene=ev.payload;break;
     case 'clue.edited': s.drafts=s.drafts?.map(c=>c.id===ev.payload.id?ev.payload:c);break;
+    case 'archive.checkpoint': throw Error('missing_restore_checkpoint');
     case 'archive.restored': return ev.payload;
     case 'character.assigned': {
       const {characterId,ownerId}=ev.payload;

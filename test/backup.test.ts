@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {randomUUID as id} from 'node:crypto';
-import {backupOf,backupSchema} from '../src/shared/backup';
+import {BACKUP_BYTES,importSchema,readBackup,backupOf,backupSchema} from '../src/shared/backup';
 import {emptyState,viewFor,visibilityOf} from '../src/shared/state';
 import {decide} from '../src/worker/engine/decide';
 import {SessionClient} from '../src/web/realtime/client';
@@ -66,4 +66,17 @@ it('resumo público é revisável pelo mestre da sessão e mantém os bastidores
   expect(decide({...ctx,state},revised).ok).toBe(true);
   expect(decide({...ctx,state:{...state,session:2}},revised).ok).toBe(false);
   expect(backupOf(state).state.recaps).toEqual([recap]);
+});
+
+it('limita os bytes antes da leitura e após normalização e exige texto UTF-8 válido para jsonb',()=>{
+  expect(()=>readBackup(new ArrayBuffer(BACKUP_BYTES+1))).toThrow();
+  expect(()=>readBackup(new Uint8Array([255]).buffer)).toThrow();
+  const state=emptyState(id());
+  state.seq=200;
+  state.masterNotes=Array.from({length:200},(_,i)=>({id:id(),characterId:null,seq:i+1,body:'á'.repeat(3000)}));
+  const file=backupOf(state);
+  expect(importSchema.safeParse(file).success).toBe(false);
+  for(const body of ['\u0000','\ud800']){
+    expect(importSchema.safeParse({...file,state:{...state,masterNotes:[{...state.masterNotes[0],body}]}}).success).toBe(false);
+  }
 });

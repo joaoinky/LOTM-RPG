@@ -7,6 +7,7 @@
 //   * fila durável de saída (outbox) para o Supabase, com retry e backoff;
 //   * distribuição filtrada por papel (segredos só para o mestre);
 //   * recuperação (sync incremental ou snapshot) após reconexão/reinício.
+import {BACKUP_BYTES,byteLength} from '../../shared/backup';
 import {
   ClientMessageSchema,
   MAX_MESSAGE_BYTES,
@@ -68,6 +69,7 @@ export interface Meta {
   persistFailures: number;
   lastPersistError: string | null;
   /** operações críticas aplicadas aguardando confirmação do Supabase */
+  restoring?:boolean;
   pendingCritical: { actionId: string; seq: number; actorId: string }[];
 }
 
@@ -297,14 +299,16 @@ export class SessionHub {
   // ------------------------------------------------------------------
 
   async handleRaw(conn: Connection, raw: string | ArrayBuffer): Promise<void> {
-    const text = typeof raw === 'string' ? raw : new TextDecoder().decode(raw);
-    if (text.length > MAX_MESSAGE_BYTES && (conn.role!=='master' || new TextEncoder().encode(text).length>120*1024)) {
+    // A folga cobre apenas o envelope do protocolo. A ação tem seu próprio limite.
+    const limit=conn.role==='master'?BACKUP_BYTES+1024:MAX_MESSAGE_BYTES;
+    const size=typeof raw==='string'?(raw.length>limit?raw.length:byteLength(raw)):raw.byteLength;
+    if (size>limit) {
       this.safeSend(conn, { v: 1, type: 'error', code: 'invalid_message', message: 'mensagem muito grande' });
       return;
     }
     let json: unknown;
     try {
-      json = JSON.parse(text);
+      json = JSON.parse(typeof raw==='string'?raw:new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(raw));
     } catch {
       this.safeSend(conn, { v: 1, type: 'error', code: 'invalid_message', message: 'JSON inválido' });
       return;
@@ -313,10 +317,19 @@ export class SessionHub {
       this.safeSend(conn, { v: 1, type: 'error', code: 'unsupported_version', message: 'versão de protocolo não suportada' });
       return;
     }
+    const request=json as {action?:{kind?:string};actionId?:string}|null;
+    if(size>MAX_MESSAGE_BYTES && request?.action?.kind!=='archive.restore'){
+      this.safeSend(conn,{v:1,type:'error',code:'invalid_message',message:'mensagem muito grande'});
+      return;
+    }
+    if(request?.action?.kind==='archive.restore' && conn.role!=='master'){
+      if(typeof request.actionId==='string')this.safeSend(conn,this.rejectAck(request.actionId,'forbidden','somente o mestre restaura',false));
+      return;
+    }
     const parsed = ClientMessageSchema.safeParse(json);
     if (!parsed.success) {
-      const actionId = (json as { actionId?: unknown })?.actionId;
-      const message = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ').slice(0, 300);
+      const actionId = request?.actionId;
+      const message = request?.action?.kind==='archive.restore'?'Backup inválido ou superior a 1 MiB':parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ').slice(0, 300);
       if (typeof actionId === 'string') this.safeSend(conn, this.rejectAck(actionId, 'invalid_message', message, false));
       else this.safeSend(conn, { v: 1, type: 'error', code: 'invalid_message', message });
       return;
@@ -377,6 +390,10 @@ export class SessionHub {
     const evs = await this.deps.store.list<CampaignEvent>({ prefix: 'ev:', start: evKey(lastSeq + 1), end: evKey(seq + 1) });
     if (evs.size !== seq - lastSeq) {
       this.sendSnapshot(conn); // eventos já podados do armazenamento local
+      return;
+    }
+    if([...evs.values()].some(e=>e.type==='archive.checkpoint')){
+      this.sendSnapshot(conn);
       return;
     }
     for (const ev of evs.values()) {
@@ -461,7 +478,14 @@ export class SessionHub {
     const m = await this.checkMembership(conn.userId);
     if (!m || m.revoked) return this.rejectAck(actionId, 'access_revoked', 'acesso revogado', false);
     const principal = { userId: conn.userId, role: m.role };
-    const hash = stableStringify(action);
+    if(action.kind==='archive.restore' && m.role!=='master')
+      return this.rejectAck(actionId,'forbidden','somente o mestre restaura',false);
+    // Não manter uma segunda cópia do acervo em op:<id>.
+    const canonical=stableStringify(action);
+    const hash=action.kind==='archive.restore'
+      ? 'sha256:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical))),
+          b=>b.toString(16).padStart(2,'0')).join('')
+      : canonical;
 
     const dup = await this.findDuplicate(actionId, hash);
     if (dup) return dup;
@@ -484,6 +508,7 @@ export class SessionHub {
     const result = await this.locked(async () => {
       const again = await this.findDuplicate(actionId, hash);
       if (again) return { ack: again };
+      if(this.meta.restoring)return {ack:this.rejectAck(actionId,'persistence_unavailable','aguarde a confirmação da restauração',true)};
       let ownerIsMember: boolean | undefined;
       if ((action.kind === 'character.create'|| action.kind==='character.assign') && action.ownerId) {
         const om = await this.checkMembership(action.ownerId, true);
@@ -554,16 +579,26 @@ export class SessionHub {
       ts: this.deps.clock.now(),
     } as CampaignEvent;
     const state = applyEvent(this.state, ev);
+    const restoring=ev.type==='archive.restored';
+    // O estado e o marcador são atômicos no DO. No banco, o mesmo RPC
+    // persiste marcador, projeções e checkpoint ou não grava nenhum deles.
+    const stored:CampaignEvent=restoring
+      ? {...ev,type:'archive.checkpoint',payload:{format:'mesa-lotm/1'}}
+      : ev;
     const meta: Meta = {
       ...this.meta,
       seq,
+      restoring,
       pendingCritical: d.critical ? [...this.meta.pendingCritical, { actionId, seq, actorId }] : this.meta.pendingCritical,
     };
     const op: OpRecord = { actionId, hash, seq, status: d.critical ? 'pending' : 'applied', critical: d.critical, actorId, ts: ev.ts };
-    await this.deps.store.put({ meta, state, [evKey(seq)]: ev, [opKey(actionId)]: op });
+    await this.deps.store.put({ meta, state, [evKey(seq)]: stored, [opKey(actionId)]: op });
     this.meta = meta;
     this.state = state;
-    for (const c of this.conns.values()) this.sendEvent(c, ev, d.critical ? 'pending_db' : 'durable_local');
+    for (const c of this.conns.values()){
+      if(restoring)this.sendSnapshot(c);
+      else this.sendEvent(c, ev, d.critical ? 'pending_db' : 'durable_local');
+    }
     return ev;
   }
 
@@ -610,6 +645,12 @@ export class SessionHub {
     const log: PersistBatch['log'] = [];
     for (const ev of events) {
       switch (ev.type) {
+        case 'archive.checkpoint':
+          Object.keys(snap.characters).forEach(id=>chars.add(id));
+          Object.keys(snap.items).forEach(id=>items.add(id));
+          masterNotes.push(...snap.masterNotes);
+          log.push(...snap.log);
+          break;
         case 'archive.restored':
           Object.keys(ev.payload.characters).forEach(id=>chars.add(id));
           Object.keys(ev.payload.items).forEach(id=>items.add(id));
@@ -681,7 +722,7 @@ export class SessionHub {
       await this.recordPersistFailure('eventos locais ausentes', to - from);
       return false;
     }
-    const withCheckpoint = to - this.meta.lastCheckpointSeq >= this.cfg.checkpointEvery;
+    const withCheckpoint = events.some(e=>e.type==='archive.checkpoint') || to - this.meta.lastCheckpointSeq >= this.cfg.checkpointEvery;
     const batch = this.buildBatch(events, snap, withCheckpoint);
     const started = this.deps.clock.now();
     try {
@@ -692,6 +733,7 @@ export class SessionHub {
       const meta: Meta = {
         ...this.meta,
         lastPersistedSeq: Math.max(this.meta.lastPersistedSeq, persistedTo),
+        restoring:false,
         lastCheckpointSeq: withCheckpoint ? to : this.meta.lastCheckpointSeq,
         persistFailures: 0,
         lastPersistError: null,
@@ -725,14 +767,15 @@ export class SessionHub {
           await store.put({ meta: this.meta });
         }
       }
+      const detail=this.meta.restoring?'falha ao persistir restauração privada':String(e);
       logger.error('outbox.persist_failed', {
         from: from + 1,
         to,
         kind: e instanceof PersistenceError ? e.kind : 'unknown',
-        error: String(e),
+        error: detail,
         failures: this.meta.persistFailures + 1,
       });
-      await this.recordPersistFailure(String(e), to - from);
+      await this.recordPersistFailure(detail, to - from);
       return false;
     }
   }

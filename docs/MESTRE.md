@@ -132,7 +132,7 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 
 ## Guardar e recuperar
 
-Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 110 KiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
+Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 1 MiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
 
 ## Da preparação à cena
 

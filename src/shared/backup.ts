@@ -2,6 +2,13 @@ import {human,statNames,validInitial} from './human';
 import { z } from 'zod';
 import type { SessionState } from './state';
 
+// PostgreSQL jsonb não aceita NUL nem unidades UTF-16 sem par, mesmo escapadas.
+function compatible(value:unknown):boolean {
+  if(typeof value==='string')return !/[\u0000\uD800-\uDFFF]/u.test(value);
+  if(!value||typeof value!=='object')return true;
+  return Object.entries(value).every(([key,v])=>compatible(key)&&compatible(v));
+}
+
 const id=z.string().uuid(), n=z.number().int().nonnegative().safe(), positive=n.min(1);
 const text=(length=600)=>z.string().min(1).max(length).refine(v=>!v.includes('\0'));
 const name=text(80), short=text(140), detail=text(), step=n.max(4);
@@ -69,8 +76,17 @@ export const backupSchema=z.object({format:z.literal('mesa-lotm/1'),state:z.obje
     Object.entries(s.characters).every(([k,c])=>k===c.id && c.hp<=c.maxHp && c.sanity<=c.maxSanity && c.updatedSeq<=s.seq) &&
     Object.entries(s.items).every(([k,i])=>k===i.id && s.characters[i.characterId] && i.updatedSeq<=s.seq) &&
     s.masterNotes.every(m=>!m.characterId||s.characters[m.characterId]) &&
-    !JSON.stringify(s).includes('\\u0000');
+    compatible(s);
 });
+// O limite se aplica à importação. A exportação deve continuar possível acima dele.
+export const BACKUP_BYTES=1024*1024;
+export const byteLength=(value:string)=>new TextEncoder().encode(value).byteLength;
+export const importSchema=backupSchema.refine(b=>byteLength(JSON.stringify(b))<=BACKUP_BYTES,'backup acima de 1 MiB');
+export function readBackup(bytes:ArrayBuffer){
+  if(bytes.byteLength>BACKUP_BYTES)throw Error('backup acima de 1 MiB');
+  const json=new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(bytes);
+  return importSchema.parse(JSON.parse(json));
+}
 export type Backup=z.infer<typeof backupSchema>;
 export function backupOf(state:SessionState):Backup {
   return backupSchema.parse({format:'mesa-lotm/1',state});
@@ -85,9 +101,9 @@ export function restore(s:Backup['state'],campaignId:string,newId:()=>string):Se
   }
   const rows=<T extends {id:string}>(xs:T[]=[])=>xs.map(x=>({...x,id:map(x.id)}));
   const logs=(xs:z.infer<typeof log>[]=[])=>rows(xs).map(x=>({...x,authorId:null,seq:1}));
-  const copy:SessionState={...s,campaignId,seq:1,characters:{},items:{},log:logs(s.log),theories:logs(s.theories),
+  const copy:SessionState={...s,campaignId,seq:1,characters:{},items:{},log:logs(s.log),theories:s.theories&&logs(s.theories),
     masterNotes:rows(s.masterNotes).map(m=>({...m,seq:1,characterId:m.characterId && map(m.characterId)})),
-    factions:rows(s.factions),moves:rows(s.moves),dispatches:rows(s.dispatches),drafts:rows(s.drafts),clues:rows(s.clues)};
+    factions:s.factions&&rows(s.factions),moves:s.moves&&rows(s.moves),dispatches:s.dispatches&&rows(s.dispatches),drafts:s.drafts&&rows(s.drafts),clues:s.clues&&rows(s.clues)};
   for(const c of Object.values(s.characters)){
     const p=c.preparation;
     copy.characters[map(c.id)]={...c,id:map(c.id),ownerId:null,updatedSeq:1,journal:rows(c.journal),

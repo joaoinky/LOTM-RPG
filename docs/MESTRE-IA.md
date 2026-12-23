@@ -65,6 +65,8 @@ Corpo, Agilidade, Percepção, Intelecto, Presença e Vontade começam em 1. Dis
 
 Cada área de formação começa em Aprendiz. Com treino relevante e uma demonstração nova, o mestre pode reconhecer Competente, depois Especialista e por fim Mestre. Exemplo de Perícia — estudar escalas com uma supervisora, reconstruir uma ausência em outro turno e justificar a conclusão. Depois ensinar o exame a alguém. No último grau cruzar duas fontes e pedir uma contradição verificável. Em Influência a maestria mobiliza a rede para proteger alguém com uma obrigação. Em Equipamento permite adaptação emergencial com reparo posterior. Combine um limite para cada conquista. A cada três conquistas aprovadas o mestre pode justificar um único +1 permanente em um atributo, inclusive acima de 3. Este ritmo é experimental. Nenhum desses avanços substitui uma poção.
 
+O limite de importação é 1 MiB (1.048.576 bytes). O arquivo contém o estado da mesa e os históricos retidos, sem o histórico bruto. Nunca solicite o arquivo nem sugira dividi-lo ou truncá-lo. Espere a confirmação do banco antes de convidar a mesa.
+
 ## Regras da Mesa · versão 1.3+0c732df5a2ae
 
 Digestão necessária para 9 → 8 — 3 marcas confirmadas.
@@ -229,7 +231,7 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 
 ## Guardar e recuperar
 
-Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 110 KiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
+Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 1 MiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
 
 ## Da preparação à cena
 

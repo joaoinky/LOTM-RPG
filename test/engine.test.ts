@@ -90,6 +90,35 @@ describe('sincronização em tempo real (Durable Object / SessionHub)', () => {
     ctx = await setup();
   });
 
+  it('restauração privada usa checkpoint atômico e sobrevive à perda de confirmação sem duplicar',async()=>{
+    const {seed,sb}=ctx;
+    const master=await ctx.client(seed.masterId,'master');
+    const player=await ctx.client(seed.playerIds[0]!,'player');
+    const state=emptyState(crypto.randomUUID());
+    state.seq=50;
+    state.masterNotes=Array.from({length:50},(_,i)=>({id:crypto.randomUUID(),characterId:null,seq:i+1,body:'reservado '+ 'a'.repeat(6000)}));
+    const action={kind:'archive.restore' as const,backup:{format:'mesa-lotm/1' as const,state}};
+    const id=crypto.randomUUID();
+    expect((await player.perform({...action,backup:{...action.backup,state:emptyState(state.campaignId)}})).code).toBe('forbidden');
+    sb.dropResponses=1;
+    expect((await master.perform(action,id)).status).toBe('pending');
+    expect((await master.perform({kind:'log.add',body:'aguardar'})).code).toBe('persistence_unavailable');
+    expect(player.state.masterNotes).toEqual([]);
+    expect(JSON.stringify(ctx.sockets.get(player)!.received)).not.toContain('reservado');
+    expect(JSON.stringify(await ctx.store.get('op:'+id)).length).toBeLessThan(500);
+    await ctx.restart();
+    await ctx.hub.init();
+    await ctx.hub.alarm();
+    const resumed=await ctx.client(seed.masterId,'master');
+    expect((await resumed.perform(action,id)).status).toBe('committed');
+    expect(await sb.asService('select type from campaign_events')).toEqual([{type:'archive.checkpoint'}]);
+    expect(await sb.asService('select id from master_notes')).toHaveLength(50);
+    await ctx.restart({wipeStore:true});
+    await ctx.hub.init();
+    expect(ctx.hub.debugState.masterNotes).toHaveLength(50);
+    expect(ctx.hub.debugState.seq).toBe(1);
+  });
+
   it('1) dois ou mais clientes recebem as mesmas alterações públicas', async () => {
     const { seed } = ctx;
     const m = await ctx.client(seed.masterId, 'master');

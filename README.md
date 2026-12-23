@@ -13,7 +13,7 @@ A campanha em branco abre na Cena. O Turno das 00h13 abre no Painel do mestre co
 
 Em Fichas → Formação o mestre combina o ofício inicial com cada pessoa. O jogador distribui seis pontos na ficha ou o mestre define os valores na criação. Treino, demonstração e avaliação permitem avançar em Perícia, Influência e Equipamento com ou sem poção. Facções podem cobrar compromissos nas sessões seguintes.
 
-No Painel do mestre baixe o backup depois da confirmação do banco. Contém segredos e identificadores. Guarde em segurança. Para restaurar crie outra campanha em branco, abra o painel antes da primeira ação, selecione um arquivo confiável de até 110 KiB e confira a prévia. Não se transfere participação. Confira o conteúdo antes de distribuir o novo convite e reatribuir fichas. Mantenha o original. É uma cópia do estado atual com os históricos retidos, sem os eventos antigos completos.
+No Painel do mestre baixe o backup depois da confirmação do banco. Contém segredos e identificadores. Guarde em segurança. Para restaurar crie outra campanha em branco, abra o painel antes da primeira ação, selecione um arquivo confiável de até 1 MiB e confira a prévia. Não se transfere participação. Confira o conteúdo antes de distribuir o novo convite e reatribuir fichas. Mantenha o original. É uma cópia do estado atual com os históricos retidos, sem os eventos antigos completos.
 
  A barra de seções funciona com toque ou Tab e Enter. **Guia básico** abre uma página ilustrada com retorno à mesma seção. O mestre encontra o manual e o prompt no fim do guia da sala. Copiar o prompt não envia dados. O app não chama serviços de IA. [Direção visual e prévias locais](docs/VISUAL.md).
 

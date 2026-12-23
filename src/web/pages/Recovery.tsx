@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {backupOf,backupSchema,type Backup} from '../../shared/backup';
+import {backupOf,readBackup,BACKUP_BYTES,type Backup} from '../../shared/backup';
 import type {SessionState} from '../../shared/state';
 import type {AckMessage,ActionInput} from '../../shared/protocol';
 
@@ -15,15 +15,15 @@ export function Recovery({state,ready,act,members}:{state:SessionState;ready:boo
       a.download='mesa-privada-'+state.seq+'.json';
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-      say(file.size>110*1024?'Arquivo excede 110 KiB. Guarde a cópia, a importação atual não suporta este tamanho.':'Backup gerado. Mantenha o arquivo em local privado.');
+      say(file.size>BACKUP_BYTES?'Arquivo excede 1 MiB. Guarde a cópia, a importação atual não suporta este tamanho.':'Backup gerado. Mantenha o arquivo em local privado.');
     }catch{say('Não foi possível validar o estado. Mantenha esta campanha.');}
   }
   async function preview(file?:File){
     setCopy(undefined);say('');
     if(!file)return;
-    if(file.size>110*1024)return say('Limite de restauração de 110 KiB.');
+    if(file.size>BACKUP_BYTES)return say('Limite de restauração de 1 MiB.');
     wait(true);
-    try{setCopy(backupSchema.parse(JSON.parse(await file.text())));}
+    try{setCopy(readBackup(await file.arrayBuffer()));}
     catch{say('Backup inválido ou versão incompatível.');}
     finally{wait(false);}
   }
@@ -32,13 +32,16 @@ export function Recovery({state,ready,act,members}:{state:SessionState;ready:boo
     <p>Inclui segredos, fichas e notas. Guarde em local seguro. Para recuperar, crie outra campanha em branco e abra este painel antes de jogar.</p>
     <button disabled={!ready||busy} onClick={download}>Baixar backup privado</button>
     {state.seq===0 && <>
-      <label>Arquivo de backup<input disabled={busy} type="file" accept=".json" onChange={e=>void preview(e.target.files?.[0])}/></label>
+      <label>Arquivo de backup · até 1 MiB<input disabled={busy} type="file" accept=".json" onChange={e=>void preview(e.target.files?.[0])}/></label>
       {copy && <article className="dispatch">
         Sessão {copy.state.session??1} · {Object.keys(copy.state.characters).length} fichas · {copy.state.masterNotes.length} notas privadas · {copy.state.clues?.length??0} pistas públicas
         <p>Use apenas arquivos confiáveis. Convite novo, sem participantes herdados. Reatribua as fichas após convidar o grupo.</p>
         <button disabled={!ready||busy} onClick={async()=>{
           wait(true);
-          try{await act({kind:'archive.restore',backup:copy});}finally{wait(false);}
+          try{
+            const ack=await act({kind:'archive.restore',backup:copy});
+            if(ack.status!=='rejected')setCopy(undefined);
+          }finally{wait(false);}
         }}>Restaurar nesta campanha vazia</button>
       </article>}
     </>}

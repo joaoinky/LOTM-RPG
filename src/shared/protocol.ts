@@ -2,7 +2,7 @@
 // Mensagens do cliente são validadas no servidor com zod; nada vindo do
 // cliente é confiável além da *intenção* (a ação). Permissões, papel,
 // ator, seq e resultados são sempre definidos pelo servidor.
-import {recapSchema,study,vocation,condition,track,backupSchema,planSchema} from './backup';
+import {recapSchema,study,vocation,condition,track,importSchema,planSchema} from './backup';
 import { z } from 'zod';
 import type { CampaignEvent, Role, SessionState } from './state';
 
@@ -34,7 +34,7 @@ export const ActionSchema = z.discriminatedUnion('kind', [
   z.object({kind:z.literal('plan.save'),plan:planSchema}),
   z.object({kind:z.literal('scene.publish'),revision:version}),
   z.object({kind:z.literal('clue.edit'),id:uuid,title:short,origin:short,body:detail,previous:detail}),
-  z.object({kind:z.literal('archive.restore'),backup:backupSchema}),
+  z.object({kind:z.literal('archive.restore'),backup:importSchema}),
   z.object({kind:z.literal('character.assign'),characterId:uuid,ownerId:uuid.nullable(),expectedVersion:version}),
   z.object({
     kind: z.literal('character.create'),

@@ -592,9 +592,32 @@ async function runRoom(factions:boolean) {
     await master.getByRole('button',{name:/Criar \(/}).click();
     await master.getByText('ao vivo').waitFor();
     await section(master,'Painel do mestre');
-    await master.getByLabel('Arquivo de backup').setInputFiles(file!);
+    const chooser=master.getByLabel('Arquivo de backup');
+    const load=(buffer:Buffer)=>chooser.setInputFiles({name:'mesa.json',mimeType:'application/json',buffer});
+    await load(Buffer.alloc(1048577));
+    await master.getByText(/Limite de restauração/).waitFor();
+    await load(Buffer.from('{"format":"incompatível"}'));
+    await master.getByText(/Backup inválido/).waitFor();
+    const source=JSON.parse(readFileSync(file!,'utf8'));
+    // Preenche o arquivo exportado com notas sintéticas UTF-8 até a fronteira exata.
+    const notes=source.state.masterNotes;
+    source.state.seq=200;
+    for(let i=0;i<140;i++) notes.push({id:randomUUID(),seq:40+i,characterId:null,body:'arquivo privado '});
+    let spare=1048576-Buffer.byteLength(JSON.stringify(source));
+    for(const n of notes.slice(-140)){
+      const bytes=Math.min(spare,7900);
+      n.body+='á'.repeat(Math.floor(bytes/2))+'x'.repeat(bytes%2);
+      spare-=bytes;
+    }
+    const full=Buffer.from(JSON.stringify(source));
+    expect(full.length).toBe(1048576);
+    await load(full);
     await press(master,'Restaurar nesta campanha vazia');
     await master.getByText(/evento #1 · tudo salvo/).waitFor();
+    const [again]=await Promise.all([master.waitForEvent('download'),press(master,'Baixar backup privado')]);
+    const restored=JSON.parse(readFileSync((await again.path())!,'utf8'));
+    expect(restored.state.masterNotes.map((n:{body:string})=>n.body)).toEqual(notes.map((n:{body:string})=>n.body));
+    expect(Buffer.byteLength(JSON.stringify(restored))).toBeLessThanOrEqual(1048576);
     await master.reload();
     await master.getByText('ao vivo').waitFor();
     await section(master,'Fichas');
