@@ -1,3 +1,4 @@
+import {restore} from '../../shared/backup';
 import rules from '../../shared/rules.json';
 // Validação de permissões e regras de jogo no servidor.
 // Recebe a intenção do cliente (Action) e devolve o evento de domínio a
@@ -37,6 +38,18 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   const isMaster = principal.role === 'master';
 
   switch (action.kind) {
+    case 'archive.restore':
+      if(!isMaster) return reject('forbidden','somente o mestre restaura');
+      if(state.seq!==0 || state.campaignId===action.backup.state.campaignId)
+        return reject('invalid_state','crie uma campanha vazia para restaurar');
+      return {ok:true,critical:true,event:{type:'archive.restored',payload:restore(action.backup.state,state.campaignId,ctx.newId)}};
+    case 'character.assign': {
+      if(!isMaster) return reject('forbidden','somente o mestre atribui fichas');
+      const {characterId,ownerId,expectedVersion}=action;
+      if(state.characters[characterId]?.version!==expectedVersion || (ownerId && !ctx.ownerIsMember))
+        return reject('invalid_state','confira a ficha e os participantes ativos');
+      return {ok:true,critical:true,event:{type:'character.assigned',payload:{characterId,ownerId}}};
+    }
     case 'character.create': {
       if (!isMaster) return reject('forbidden', 'apenas o mestre cria personagens');
       if (action.sequence !== 9) return reject('invalid_state', 'a ficha começa na Sequência 9');

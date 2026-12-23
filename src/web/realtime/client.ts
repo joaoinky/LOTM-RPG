@@ -236,6 +236,15 @@ export class SessionClient {
 
   // ------------------------------------------------------------------
 
+  confirmation='';
+  private reconcile(seq:number){
+    this.lastPersistedSeq=seq;
+    for(const p of this.pending.values()){
+      if((p.status==='applied'||p.status==='pending') && p.seq!==undefined && p.seq<=seq)
+        this.onAck({v:1,type:'ack',actionId:p.actionId,status:'committed',seq:p.seq});
+    }
+  }
+
   onMessage(data: string) {
     this.lastMessageAt = this.o.now();
     let msg: ServerMessage;
@@ -249,7 +258,7 @@ export class SessionClient {
         this.attempt = 0;
         this.role = msg.role;
         this.userId = msg.userId;
-        this.lastPersistedSeq = msg.lastPersistedSeq;
+        this.reconcile(msg.lastPersistedSeq);
         this.requestSync();
         // reenviar ações sem confirmação (mesmo actionId)
         for (const p of this.pending.values()) if (p.status === 'sending') this.resend(p);
@@ -257,7 +266,7 @@ export class SessionClient {
       }
       case 'snapshot': {
         this.state = msg.state;
-        this.lastPersistedSeq = msg.lastPersistedSeq;
+        this.reconcile(msg.lastPersistedSeq);
         for (const k of [...this.buffer.keys()]) if (k <= msg.seq) this.buffer.delete(k);
         this.drain();
         this.status = 'live';
@@ -273,7 +282,7 @@ export class SessionClient {
         break;
       }
       case 'synced':
-        this.lastPersistedSeq = msg.lastPersistedSeq;
+        this.reconcile(msg.lastPersistedSeq);
         if (msg.seq === this.state.seq) this.status = 'live';
         else this.requestSync();
         break;
@@ -281,7 +290,7 @@ export class SessionClient {
         this.onAck(msg);
         break;
       case 'persisted':
-        this.lastPersistedSeq = Math.max(this.lastPersistedSeq, msg.upToSeq);
+        this.reconcile(Math.max(this.lastPersistedSeq,msg.upToSeq));
         this.persistWarning = null;
         for (const p of this.pending.values()) {
           if (p.status === 'applied' && p.seq !== undefined && p.seq <= msg.upToSeq) {
@@ -353,9 +362,10 @@ export class SessionClient {
       return;
     }
     p.seq = a.seq;
+    if(a.status==='committed' && p.status!=='applied') this.confirmation='Operação confirmada no banco · evento #'+a.seq;
     p.status = a.status;
     if (a.status === 'rejected' || a.status === 'committed') this.pending.delete(a.actionId);
-    if (a.status === 'applied' && a.seq !== undefined && a.seq <= this.lastPersistedSeq) this.pending.delete(a.actionId);
+    if ((a.status==='applied'||a.status==='pending') && a.seq!==undefined && a.seq<=this.lastPersistedSeq) this.reconcile(this.lastPersistedSeq);
     const w = this.waiters.get(a.actionId);
     if (w) {
       this.waiters.delete(a.actionId);

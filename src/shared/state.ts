@@ -113,6 +113,8 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | { type:'archive.restored'; payload:SessionState }
+  | { type:'character.assigned'; payload:{characterId:string;ownerId:string|null} }
   | { type: 'faction.moved'; payload: Faction }
   | { type: 'faction.published'; payload: Dispatch }
   | { type: 'faction.replied'; payload: { id:string; response:string } }
@@ -167,7 +169,7 @@ export type CampaignEvent = DomainEvent & {
 };
 
 export function visibilityOf(type: EventType): Visibility {
-  return type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
+  return type==='archive.restored' || type === 'faction.moved' || type === 'master.note_added' || type === 'clue.drafted' ? 'master' : 'all';
 }
 
 function bump(c: Character, seq: number): Character {
@@ -189,6 +191,12 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'archive.restored': return ev.payload;
+    case 'character.assigned': {
+      const {characterId,ownerId}=ev.payload;
+      s.characters[characterId]={...bump(s.characters[characterId]!,ev.seq),ownerId};
+      break;
+    }
     case 'faction.moved':
       s.factions = [ev.payload,...(s.factions ?? []).filter(f=>f.id!==ev.payload.id)];
       s.moves = [ev.payload,...(s.moves ?? [])].slice(0,60);

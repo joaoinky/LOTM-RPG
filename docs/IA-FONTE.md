@@ -42,3 +42,5 @@ Reservado ao mestre — “Fato da campanha: os números coincidem. Hipótese: h
 Comece com uma conversa limpa, cole o pacote da mesma versão para a consultoria privada e complete a entrada. Exemplo público — “Sessão 1, pressão 1/4. Bilhetes coincidem. Adulteração é hipótese. Próximo passo: ouvir a fita.” Exemplo reservado — “Conferir a decisão sobre a marca. Ainda não revelar a causa.” Para um chat de jogador, comece com a instrução isolada “Use somente os fatos públicos a seguir, sem acrescentar cânone nem soluções” e o resumo público, sem o pacote ou conversa do mestre.
 
 Use as regras e o anexo abaixo como contexto de consulta. Responda à tarefa fornecida depois do pacote.
+
+Nunca peça o backup privado. Para recuperar, oriente o mestre a criar outra campanha vazia e revisar a prévia no Painel do mestre antes de convidar e reatribuir fichas. Aguarde a confirmação do banco antes de repetir qualquer decisão.

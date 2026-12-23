@@ -287,6 +287,7 @@ export class SessionHub {
 
   /** Envia um evento respeitando a visibilidade: segredos viram 'tick' para jogadores. */
   private sendEvent(c: Connection, ev: CampaignEvent, durability: 'durable_local' | 'pending_db') {
+    if(ev.type==='archive.restored' && c.role==='player') return this.sendSnapshot(c);
     if (ev.visibility === 'master' && c.role !== 'master') this.safeSend(c, { v: 1, type: 'tick', seq: ev.seq });
     else this.safeSend(c, { v: 1, type: 'event', event: ev, durability });
   }
@@ -297,7 +298,7 @@ export class SessionHub {
 
   async handleRaw(conn: Connection, raw: string | ArrayBuffer): Promise<void> {
     const text = typeof raw === 'string' ? raw : new TextDecoder().decode(raw);
-    if (text.length > MAX_MESSAGE_BYTES) {
+    if (text.length > MAX_MESSAGE_BYTES && (conn.role!=='master' || new TextEncoder().encode(text).length>120*1024)) {
       this.safeSend(conn, { v: 1, type: 'error', code: 'invalid_message', message: 'mensagem muito grande' });
       return;
     }
@@ -368,7 +369,7 @@ export class SessionHub {
       this.safeSend(conn, { v: 1, type: 'synced', seq, lastPersistedSeq: this.meta.lastPersistedSeq });
       return;
     }
-    if (lastSeq > seq || seq - lastSeq > this.cfg.maxCatchUp) {
+    if ((lastSeq===0 && conn.role==='player') || lastSeq > seq || seq - lastSeq > this.cfg.maxCatchUp) {
       // cliente divergente (à frente do servidor) ou muito atrasado: snapshot completo
       this.sendSnapshot(conn);
       return;
@@ -484,7 +485,7 @@ export class SessionHub {
       const again = await this.findDuplicate(actionId, hash);
       if (again) return { ack: again };
       let ownerIsMember: boolean | undefined;
-      if (action.kind === 'character.create' && action.ownerId) {
+      if ((action.kind === 'character.create'|| action.kind==='character.assign') && action.ownerId) {
         const om = await this.checkMembership(action.ownerId, true);
         ownerIsMember = !!om && !om.revoked;
       }
@@ -609,6 +610,15 @@ export class SessionHub {
     const log: PersistBatch['log'] = [];
     for (const ev of events) {
       switch (ev.type) {
+        case 'archive.restored':
+          Object.keys(ev.payload.characters).forEach(id=>chars.add(id));
+          Object.keys(ev.payload.items).forEach(id=>items.add(id));
+          masterNotes.push(...ev.payload.masterNotes);
+          log.push(...ev.payload.log);
+          break;
+        case 'character.assigned':
+          chars.add(ev.payload.characterId);
+          break;
         case 'character.created':
           chars.add(ev.payload.character.id);
           break;

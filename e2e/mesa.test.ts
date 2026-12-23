@@ -548,6 +548,23 @@ async function runRoom(factions:boolean) {
       }));
       expect(layout).toEqual({ width: 320, unlabeled: 0, small: 0 });
     }
+    await section(master,'Painel do mestre');
+    const [download]=await Promise.all([master.waitForEvent('download'),press(master,'Baixar backup privado')]);
+    const file=await download.path();
+    expect(readFileSync(file!,'utf8')).not.toContain(code);
+    expect(await player.getByText('Baixar backup privado').count()).toBe(0);
+    await master.goto(sb.url+'/#/');
+    await master.getByLabel('Nome da campanha').fill('Arquivo restaurado');
+    await master.getByRole('button',{name:/Criar \(/}).click();
+    await master.getByText('ao vivo').waitFor();
+    await section(master,'Painel do mestre');
+    await master.getByLabel('Arquivo de backup').setInputFiles(file!);
+    await press(master,'Restaurar nesta campanha vazia');
+    await master.getByText(/evento #1 · tudo salvo/).waitFor();
+    await master.reload();
+    await master.getByText('ao vivo').waitFor();
+    await section(master,'Fichas');
+    await master.getByText(/Esquecer um minuto/).waitFor();
   } finally {
     await browser?.close();
     await web?.close();

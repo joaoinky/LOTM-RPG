@@ -1,3 +1,4 @@
+import { Recovery } from './Recovery';
 import { Guide, HelpLink, titles, type Topic } from '../Guide';
 import { Herald } from '../Etching';
 import { Imprint } from '../Identity';
@@ -29,7 +30,7 @@ function useClient(campaignId: string) {
   const version = useSyncExternalStore(
     (cb) => client.subscribe(cb),
     () =>
-      `${client.status}:${client.seq}:${client.lastPersistedSeq}:${client.pending.size}:${JSON.stringify(client.presence)}:${client.persistWarning}`,
+      `${client.status}:${client.seq}:${client.lastPersistedSeq}:${client.confirmation}:${Array.from(client.pending.values(),p=>p.status).join()}:${client.pending.size}:${JSON.stringify(client.presence)}:${client.persistWarning}`,
   );
   return { client, version };
 }
@@ -95,8 +96,9 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
 
   async function act(action: ActionInput) {
     const ack: AckMessage = await client.perform(action);
-    if (ack.status === 'rejected') setToast(`Recusado: ${ack.message ?? ack.code}`);
-    else if (ack.status === 'pending') setToast('Operação crítica reservada — aguardando confirmação do banco.');
+    if (client.pending.get(ack.actionId)?.status==='unknown') setToast('Sem confirmação. Confira a mesa antes de repetir.');
+    else if (ack.status === 'rejected') setToast(`Recusado: ${ack.message ?? ack.code}`);
+
     return ack;
   }
 
@@ -141,10 +143,11 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
         {client.status !== 'live'
           ? 'aguardando conexão'
           : client.pending.size
-            ? 'enviando alterações…'
+            ? [...client.pending.values()].some(p=>p.status==='unknown')?'resultado incerto · confira antes de repetir':[...client.pending.values()].some(p=>p.status==='pending')?'operação crítica reservada · aguardando banco':'enviando alterações…'
             : unsaved > 0
               ? `${unsaved} alteração(ões) aguardando o banco`
               : 'tudo salvo'}
+        {client.confirmation && !client.pending.size && <span role="status"> · {client.confirmation}</span>}
         {client.persistWarning && <span className="warn"> · {client.persistWarning}</span>}
         {isMaster && campaign && page==='cena' && (
           <>
@@ -276,6 +279,7 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
             campaignId={campaignId}
             onToast={setToast}
           />
+          <Recovery state={s} ready={!client.pending.size && !unsaved} act={act} members={members.filter(m=>!m.revoked_at).map(m=>({id:m.user_id,name:nameOf(m.user_id)}))}/>
         </div>}
       </fieldset>
       </div>

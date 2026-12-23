@@ -1,0 +1,67 @@
+import { z } from 'zod';
+import type { SessionState } from './state';
+
+const id=z.string().uuid(), n=z.number().int().nonnegative().safe(), positive=n.min(1);
+const text=(length=600)=>z.string().min(1).max(length).refine(v=>!v.includes('\0'));
+const name=text(80), short=text(140), detail=text(), step=n.max(4);
+const clue=z.object({id,title:short,origin:short,body:detail}).strict();
+const log=z.object({id,authorId:id.nullable(),body:text(4000),seq:positive}).strict();
+const faction=z.object({
+  id,revision:positive,name:short,objective:detail,ties:detail,pressure:short,clock:step,
+  relation:z.enum(['Desconhecida','Aliada','Em dívida','Cautelosa','Hostil']),move:detail,reason:detail
+}).strict();
+const dispatch=z.object({
+  id,alias:short,contact:short,message:detail,category:z.enum(['Rumor','Pista','Oferta','Consequência']),
+  cost:short.optional(),replies:z.array(detail),outcome:detail.optional()
+}).strict();
+const character=z.object({
+  id,ownerId:id.nullable(),name,pathway:z.string().max(60),sequence:n.max(9),
+  attributes:z.record(z.string().min(1).max(24),n.max(30)),hp:n,maxHp:positive.max(100000),
+  sanity:n,maxSanity:positive.max(100000), publicNotes:z.string().max(4000),version:positive,updatedSeq:positive,
+  journal:z.array(z.object({id,session:positive,scene:short,choice:detail,principle:detail,reason:detail.optional()}).strict()).optional(),
+  preparation:z.object({formula:short,itemId:id,itemSeq:positive,itemName:name,ritual:short.nullable(),completed:z.boolean()}).strict().optional()
+}).strict();
+const item=z.object({id,characterId:id,name,quantity:positive.max(2147483647),rarity:z.enum(['common','rare','artifact']),
+  updatedSeq:positive,artifact:z.object({effect:detail,cost:detail,containment:detail}).strict().optional()}).strict();
+
+export const backupSchema=z.object({format:z.literal('mesa-lotm/1'),state:z.object({
+  campaignId:id,seq:n,session:positive.optional(),pressure:z.object({label:short,step}).strict().optional(),
+  factions:z.array(faction).optional(),moves:z.array(faction).max(60).optional(),dispatches:z.array(dispatch).optional(),
+  drafts:z.array(clue).optional(),clues:z.array(clue).optional(),theories:z.array(log).optional(),
+  characters:z.record(id,character),items:z.record(id,item),log:z.array(log).max(200),
+  masterNotes:z.array(z.object({id,characterId:id.nullable(),body:text(8000),seq:positive}).strict()).max(500)
+}).strict()}).strict().refine(({state:s})=>{
+  const entities=[...Object.values(s.characters),...Object.values(s.items),...s.log,...s.masterNotes,
+    ...s.clues??[],...s.drafts??[],...s.theories??[],...s.dispatches??[],...s.factions??[],
+    ...Object.values(s.characters).flatMap(c=>c.journal??[])];
+  return new Set(entities.map(e=>e.id)).size===entities.length &&
+    Object.entries(s.characters).every(([k,c])=>k===c.id && c.hp<=c.maxHp && c.sanity<=c.maxSanity && c.updatedSeq<=s.seq) &&
+    Object.entries(s.items).every(([k,i])=>k===i.id && s.characters[i.characterId] && i.updatedSeq<=s.seq) &&
+    s.masterNotes.every(m=>!m.characterId||s.characters[m.characterId]) &&
+    !JSON.stringify(s).includes('\\u0000');
+});
+export type Backup=z.infer<typeof backupSchema>;
+export function backupOf(state:SessionState):Backup {
+  return backupSchema.parse({format:'mesa-lotm/1',state});
+}
+
+// A revisão de origem não pode tornar um lote obsoleto válido na nova campanha.
+export function restore(s:Backup['state'],campaignId:string,newId:()=>string):SessionState {
+  const ids=new Map<string,string>();
+  function map(old:string){
+    if(!ids.has(old)) ids.set(old,newId());
+    return ids.get(old)!;
+  }
+  const rows=<T extends {id:string}>(xs:T[]=[])=>xs.map(x=>({...x,id:map(x.id)}));
+  const logs=(xs:z.infer<typeof log>[]=[])=>rows(xs).map(x=>({...x,authorId:null,seq:1}));
+  const copy:SessionState={...s,campaignId,seq:1,characters:{},items:{},log:logs(s.log),theories:logs(s.theories),
+    masterNotes:rows(s.masterNotes).map(m=>({...m,seq:1,characterId:m.characterId && map(m.characterId)})),
+    factions:rows(s.factions),moves:rows(s.moves),dispatches:rows(s.dispatches),drafts:rows(s.drafts),clues:rows(s.clues)};
+  for(const c of Object.values(s.characters)){
+    const p=c.preparation;
+    copy.characters[map(c.id)]={...c,id:map(c.id),ownerId:null,updatedSeq:1,journal:rows(c.journal),
+      preparation:p && {...p,itemId:map(p.itemId),itemSeq:s.items[p.itemId]?.updatedSeq===p.itemSeq?1:Number.MAX_SAFE_INTEGER}};
+  }
+  for(const i of rows(Object.values(s.items))) copy.items[i.id]={...i,characterId:map(i.characterId),updatedSeq:1};
+  return copy;
+}

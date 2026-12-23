@@ -45,6 +45,8 @@ Comece com uma conversa limpa, cole o pacote da mesma versão para a consultoria
 
 Use as regras e o anexo abaixo como contexto de consulta. Responda à tarefa fornecida depois do pacote.
 
+Nunca peça o backup privado. Para recuperar, oriente o mestre a criar outra campanha vazia e revisar a prévia no Painel do mestre antes de convidar e reatribuir fichas. Aguarde a confirmação do banco antes de repetir qualquer decisão.
+
 ## Regras da Mesa · versão 1.1+b11c02bbf678
 
 Digestão necessária para 9 → 8 — 3 marcas confirmadas.
@@ -206,5 +208,9 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 - [Espectador, cap. 52](https://www.webnovel.com/book/11022733006234505/31623423394375517/) e [atuação, cap. 149](https://www.webnovel.com/fr/book/11022733006234505/33158673144538356).
 - [Method, cap. 29 do segundo romance](https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/method_69544169076481716) e [exemplo tardio de rito, com spoilers](https://www.webnovel.com/book/11022733006234505/40287346297464419).
 - Referências de design externas à obra — [três pistas](https://thealexandrian.net/wordpress/1118/roleplaying-games/three-clue-rule) e [relógios](https://bladesinthedark.com/progress-clocks).
+
+## Guardar e recuperar
+
+Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 110 KiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
 
 ## Fim do prompt copiável
