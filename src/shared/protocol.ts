@@ -2,7 +2,7 @@
 // Mensagens do cliente são validadas no servidor com zod; nada vindo do
 // cliente é confiável além da *intenção* (a ação). Permissões, papel,
 // ator, seq e resultados são sempre definidos pelo servidor.
-import {backupSchema,planSchema} from './backup';
+import {study,vocation,condition,track,backupSchema,planSchema} from './backup';
 import { z } from 'zod';
 import type { CampaignEvent, Role, SessionState } from './state';
 
@@ -20,6 +20,13 @@ const attributes = z
   .refine((r) => Object.keys(r).length <= 16, 'too_many_attributes');
 
 export const ActionSchema = z.discriminatedUnion('kind', [
+  z.object({kind:z.literal('career.study'),characterId:uuid,expectedVersion:version,study:study.nullable()}),
+  z.object({kind:z.literal('career.start'),characterId:uuid,expectedVersion:version,profile:vocation}),
+  z.object({kind:z.literal('career.propose'),characterId:uuid,expectedVersion:version,track,proof:detail,gain:short,cost:short}),
+  z.object({kind:z.literal('career.review'),characterId:uuid,expectedVersion:version,approve:z.boolean(),reason:detail}),
+  z.object({kind:z.literal('career.condition'),characterId:uuid,expectedVersion:version,condition:condition.nullable()}),
+  z.object({kind:z.literal('favor.accept'),id:uuid,terms:short,due:version,consequence:short}),
+  z.object({kind:z.literal('favor.resolve'),id:uuid,resolution:detail}),
   z.object({kind:z.literal('pilot.load')}),
   z.object({kind:z.literal('plan.save'),plan:planSchema}),
   z.object({kind:z.literal('scene.publish'),revision:version}),
@@ -197,7 +204,7 @@ export type ServerMessage =
 /** Ações críticas exigem confirmação do Supabase antes de serem consideradas definitivas. */
 export function isCriticalAction(action: Action, rarityOfItem?: string): boolean {
   switch (action.kind) {
-    case 'scene.publish': case 'pilot.load': case 'archive.restore': case 'character.assign': case 'potion.advance':
+    case 'career.review': case 'favor.accept': case 'favor.resolve': case 'scene.publish': case 'pilot.load': case 'archive.restore': case 'character.assign': case 'potion.advance':
       return true;
     case 'item.consume':
     case 'item.transfer':

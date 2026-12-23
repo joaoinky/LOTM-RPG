@@ -10,7 +10,11 @@ export type Visibility = 'all' | 'master';
 import type { Action } from './protocol';
 
 export type Faction = Omit<Extract<Action,{kind:'faction.move'}>,'kind'|'id'> & { id:string };
+import type {z} from 'zod';
+import type {career,promiseSchema} from './backup';
+export type Career=z.infer<typeof career>;
 export interface Dispatch {
+  promise?:z.infer<typeof promiseSchema>;
   id:string;
   alias:string;
   contact:string;
@@ -44,6 +48,7 @@ export interface Preparation {
   completed: boolean;
 }
 export interface Character {
+  career?:Career;
   journal?: ActingEntry[];
   preparation?: Preparation;
   id: string;
@@ -116,6 +121,8 @@ export function emptyState(campaignId: string): SessionState {
 // ------------------------- Eventos de domínio -------------------------
 
 export type DomainEvent =
+  | {type:'career.updated';payload:{characterId:string;career:Career}}
+  | {type:'favor.updated';payload:{id:string;promise:NonNullable<Dispatch['promise']>}}
   | {type:'plan.saved';payload:{plan:Plan;drafts?:Clue[]}}
   | {type:'scene.published';payload:Plan['scene']}
   | {type:'clue.edited';payload:Clue}
@@ -197,6 +204,14 @@ export function applyEvent(state: SessionState, ev: CampaignEvent): SessionState
     items: { ...state.items },
   };
   switch (ev.type) {
+    case 'career.updated': {
+      const {characterId,career}=ev.payload;
+      s.characters[characterId]={...bump(s.characters[characterId]!,ev.seq),career};
+      break;
+    }
+    case 'favor.updated':
+      s.dispatches=s.dispatches?.map(d=>d.id===ev.payload.id?{...d,promise:ev.payload.promise}:d);
+      break;
     case 'plan.saved':
       s.plan=ev.payload.plan;
       if(ev.payload.drafts) s.drafts=[...(s.drafts??[]),...ev.payload.drafts];

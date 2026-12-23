@@ -35,10 +35,10 @@ const steps:Record<Topic,Step[]> = {
     ['pena','Compartilhe só o visível','Escreva no campo público e toque em Enviar. Todos na mesa poderão ler.'],
   ],
   fichas:[
+    ['pena','Cresça pelo ofício','Em Formação, combine um talento com o mestre. Proponha um feito, uma conquista e o custo. Vale com ou sem poção.'],
     ['fichas','Encontre seu personagem','Escolha o nome. Confira PV e sanidade. Só altere valores combinados com a mesa.'],
     ['bolsa','Organize o inventário','Em Inventário, adicione um objeto. Usar ou consumir retira uma unidade.'],
-    ['diario','Registre uma escolha','Em Atuação, conte a situação, sua decisão e o princípio que aprendeu.'],
-    ['pocao','Prepare o avanço','Três marcas em sessões distintas, fórmula verificada, lote e rito se exigido. O mestre confirma.'],
+    ['pocao','Com poção · atuação e avanço','Três marcas em sessões distintas, fórmula verificada, lote e rito se exigido. O mestre confirma.'],
   ],
   faccoes:[
     ['carta','Leia o comunicado','Veja quem faz contato. Um rumor pode estar errado.'],

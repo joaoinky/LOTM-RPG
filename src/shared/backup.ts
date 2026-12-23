@@ -12,12 +12,20 @@ const faction=z.object({
   id,revision:positive,name:short,objective:detail,ties:detail,pressure:short,clock:step,
   relation:z.enum(['Desconhecida','Aliada','Em dívida','Cautelosa','Hostil']),move:detail,reason:detail
 }).strict();
+export const vocation=z.object({job:short,specialty:short,bond:short,resource:short}).strict();
+export const track=z.enum(['Perícia','Influência','Equipamento']);
+export const study=z.object({goal:short,practice:detail}).strict();
+export const training=z.object({study:study.optional(),track,proof:detail,gain:short,cost:short,session:positive,reason:detail.optional()}).strict();
+export const condition=z.object({name:short,effect:short,exit:short}).strict();
+export const career=z.object({study:study.optional(),profile:vocation.optional(),pending:training.optional(),gains:z.array(training).max(6).optional(),
+  condition:condition.optional(),feedback:detail.optional()}).strict();
+export const promiseSchema=z.object({terms:short,due:positive,consequence:short,resolution:detail.optional()}).strict();
 const dispatch=z.object({
-  id,alias:short,contact:short,message:detail,category:z.enum(['Rumor','Pista','Oferta','Consequência']),
+  promise:promiseSchema.optional(),id,alias:short,contact:short,message:detail,category:z.enum(['Rumor','Pista','Oferta','Consequência']),
   cost:short.optional(),replies:z.array(detail),outcome:detail.optional()
 }).strict();
 const character=z.object({
-  id,ownerId:id.nullable(),name,pathway:z.string().max(60),sequence:n.max(9),
+  career:career.optional(),id,ownerId:id.nullable(),name,pathway:z.string().max(60),sequence:n.max(9),
   attributes:z.record(z.string().min(1).max(24),n.max(30)),hp:n,maxHp:positive.max(100000),
   sanity:n,maxSanity:positive.max(100000), publicNotes:z.string().max(4000),version:positive,updatedSeq:positive,
   journal:z.array(z.object({id,session:positive,scene:short,choice:detail,principle:detail,reason:detail.optional()}).strict()).optional(),

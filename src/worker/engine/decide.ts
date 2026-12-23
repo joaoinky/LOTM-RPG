@@ -39,6 +39,62 @@ export function decide(ctx: DecideContext, action: Action): Decision {
   const isMaster = principal.role === 'master';
 
   switch (action.kind) {
+    case 'career.study':
+    case 'career.start':
+    case 'career.condition':
+    case 'career.propose':
+    case 'career.review': {
+      const {characterId,expectedVersion}=action;
+      const denied=canControl(ctx,characterId);
+      if(denied)return denied;
+      const c=state.characters[characterId]!;
+      if(c.version!==expectedVersion)return reject('stale_version','confira a ficha atualizada');
+      const career={...c.career};
+      const gains=career.gains??[];
+      const session=state.session??1;
+      if(action.kind==='career.study'){
+        if(!career.profile||career.pending)return reject('invalid_state','confira sua formação e propostas');
+        career.study=action.study??undefined;
+      }else if(action.kind==='career.start'){
+        if(!isMaster)return reject('forbidden','combine a formação com o mestre');
+        career.profile=action.profile;
+      }else if(action.kind==='career.condition'){
+        if(!isMaster)return reject('forbidden','somente o mestre altera condições');
+        career.condition=action.condition??undefined;
+      }else if(action.kind==='career.propose'){
+        const {track,proof,gain,cost}=action;
+        const norm=(s:string)=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+        if(!career.profile||career.pending||!norm(proof)||gains.some(g=>g.session===session||norm(g.proof)===norm(proof)||norm(g.gain)===norm(gain))||
+          gains.filter(g=>g.track===track).length>=2)
+          return reject('invalid_state','use outro feito e uma conquista nova, até um avanço por sessão e dois por área');
+        if(career.study && norm(proof)===norm(career.study.practice))return reject('invalid_state','demonstre em uma situação nova');
+        career.pending={track,proof,gain,cost,session,study:career.study};
+        delete career.feedback;
+      }else{
+        if(!isMaster)return reject('forbidden','somente o mestre reconhece avanços');
+        if(!career.pending)return reject('invalid_state','não há proposta');
+        if(action.approve){
+          if(gains.some(g=>g.session===session))return reject('invalid_state','já avançou nesta sessão');
+          delete career.study;
+          career.gains=[...gains,{...career.pending,session,reason:action.reason}];
+        }else career.feedback=action.reason;
+        delete career.pending;
+      }
+      return {ok:true,critical:action.kind==='career.review',event:{type:'career.updated',payload:{characterId,career}}};
+    }
+    case 'favor.accept':
+    case 'favor.resolve': {
+      if(!isMaster)return reject('forbidden','somente o mestre firma acordos');
+      const d=state.dispatches?.find(d=>d.id===action.id);
+      if(!d||d.category!=='Oferta'||d.outcome||d.promise?.resolution)return reject('invalid_state','oferta indisponível');
+      if(action.kind==='favor.accept'){
+        const {terms,due,consequence}=action;
+        if(d.promise||!d.replies.length||due<(state.session??1))return reject('invalid_state','confira a proposta e o prazo');
+        return {ok:true,critical:true,event:{type:'favor.updated',payload:{id:d.id,promise:{terms,due,consequence}}}};
+      }
+      if(!d.promise)return reject('invalid_state','acordo não encontrado');
+      return {ok:true,critical:true,event:{type:'favor.updated',payload:{id:d.id,promise:{...d.promise,resolution:action.resolution}}}};
+    }
     case 'pilot.load':
       if(!isMaster) return reject('forbidden','somente o mestre prepara');
       if(state.seq) return reject('invalid_state','use uma campanha nova');
@@ -160,7 +216,7 @@ export function decide(ctx: DecideContext, action: Action): Decision {
       const {id}=action;
       const d=state.dispatches?.find(row=>row.id===id);
       if (action.kind==='faction.settle' && !isMaster) return reject('forbidden','apenas o mestre encerra');
-      if (!d || d.category!=='Oferta' || d.outcome) return reject('invalid_state','oferta indisponível');
+      if (!d || d.promise || d.category!=='Oferta' || d.outcome) return reject('invalid_state','oferta indisponível');
       if (action.kind==='faction.settle')
         return {ok:true,critical:false,event:{type:'faction.settled',payload:{id,outcome:action.outcome}}};
       if (d.replies.length>=12 || d.replies.includes(action.response))

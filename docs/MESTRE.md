@@ -137,3 +137,13 @@ Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fo
 ## Da preparação à cena
 
 Em Campanhas, escolha uma mesa em branco ou O Turno das 00h13. No Painel do mestre revise a verdade, rotas e desfechos do roteiro privado. Guarde as alterações antes de sair. No Dossiê revise as pistas privadas e revele uma de cada vez quando investigadas. Publicar cena compartilha os seis campos da prévia salva e mantém os bastidores reservados. Para retomar, abra a campanha pelo nome. Antes de trocar de cena registre em Fatos o que mudou.
+
+## Formação e compromissos
+
+Em Fichas → Formação combine ofício, talento, vínculo público e recurso cotidiano com cada pessoa, com ou sem poção. A escriturária identifica uma baixa anômala pela rotina. Outra pessoa pode comparar cópias ou consultar um colega. Na Cena, abra Como agir para lembrar as opções. Uma condição pública descreve efeito e saída. Registre uma por vez e confirme a recuperação.
+
+Regra da Mesa. A pessoa propõe uma conquista por feito, treino ou decisão com evidência e custo. O mestre reconhece ou pede revisão com motivo. Até uma aprovação por sessão, dois graus cumulativos por área, sem repetir feito. Perícia reconstrói uma etapa e depois ensina a repetir o exame. Influência apresenta uma fonte e depois abre uma audiência com dívida. Equipamento permite usar a ferramenta e depois equipar um aliado ou montar uma estação. São permissões narrativas humanas. Não alteram o inventário, a digestão ou os requisitos da poção.
+
+Após uma proposta pública em Facções, encerre de imediato ou firme compromisso com termos, sessão de cobrança e consequência anunciada. Retome na Cena e registre o resultado no mural. Negociar ou descumprir pode abrir outra cena. Não aplique punição automática.
+
+Em Formação, planeje um treino opcional com competência-alvo e oportunidade real de prática. Registre quem orientou e o que foi exercitado. Demonstre em situação diferente, apresente evidência e custo. O mestre pode pedir revisão ou reconhecer o benefício específico. Não há pontos por tempo gasto.

@@ -616,6 +616,7 @@ export class SessionHub {
           masterNotes.push(...ev.payload.masterNotes);
           log.push(...ev.payload.log);
           break;
+        case 'career.updated':
         case 'character.assigned':
           chars.add(ev.payload.characterId);
           break;

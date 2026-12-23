@@ -150,10 +150,25 @@ export function Factions(props:Props) {
       {d.cost && <>
         <strong>Preço — {d.cost}</strong>
         {d.replies.map(reply=><p key={reply}>Proposta do grupo — {reply}</p>)}
-        {d.outcome?<p>Desfecho — {d.outcome}</p>:master?
-          <Order act={act} label="Encerrar e publicar" build={r=>({kind:'faction.settle',id:d.id,outcome:r('outcome')})}>
+         {d.promise?<article className="dispatch">
+          <h3>{d.promise.resolution?'Acordo encerrado':(state.session??1)>=d.promise.due?'Cobrança em aberto':'Compromisso'}</h3>
+          <p>{d.promise.terms} · até a sessão {d.promise.due}</p>
+          <p>Se ficar em aberto · {d.promise.consequence}</p>
+          {d.promise.resolution?<p>{d.promise.resolution}</p>:master && <Order act={act} label="Concluir compromisso" build={r=>({kind:'favor.resolve',id:d.id,resolution:r('resolution')})}>
+            <Field name="resolution" title="Resultado do acordo e nova cena"/>
+          </Order>}
+        </article>:d.outcome?<p>Desfecho — {d.outcome}</p>:master?
+          <>
+          {!!d.replies.length && <details><summary>Firmar compromisso entre sessões</summary>
+            <Order act={act} label="Firmar acordo público" build={r=>({kind:'favor.accept',id:d.id,terms:r('terms'),due:Number(r('due')),consequence:r('consequence')})}>
+              <Field short name="terms" title="Termos combinados"/>
+              <label>Prazo em sessões (número da sessão)<input type="number" name="due" min={state.session??1} defaultValue={(state.session??1)+1} required/></label>
+              <Field short name="consequence" title="Se o grupo não cumprir"/>
+            </Order>
+          </details>}
+          <Order act={act} label="Encerrar e publicar"  build={r=>({kind:'faction.settle',id:d.id,outcome:r('outcome')})}>
             <Field name="outcome" title="Consequência pública e próximo passo"/>
-          </Order>:
+          </Order></>:
           <Order act={act} label="Propor ao grupo" build={r=>({kind:'faction.reply',id:d.id,response:r('reply')})}>
             <Field name="reply" title="Aceitar, recusar ou negociar?"/>
             <small>A proposta é pública. O mestre registra a decisão após a conversa.</small>

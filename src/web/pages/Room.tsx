@@ -1,3 +1,4 @@
+import { CareerPanel,Options } from './Career';
 import { PreparationDesk,PublicScene } from './PreparationDesk';
 import { Recovery } from './Recovery';
 import { Guide, HelpLink, titles, type Topic } from '../Guide';
@@ -225,6 +226,10 @@ export function RoomPage({ campaignId, session, area, help, kind }: { campaignId
             <a className="primary" href={root+'/'+next}>{next==='painel'?'Criar personagem':next==='dossie'?'Examinar pistas':'Registrar um fato'}</a>
             <a href={root+'/'+(next==='fatos'?'dossie':'fatos')}>{next==='fatos'?'Abrir dossiê':'Ver fatos'}</a>
           </div>
+          <Options c={current && (isMaster||current.ownerId===me)?current:undefined} root={root}/>
+          {s.dispatches?.filter(d=>d.promise&&!d.promise.resolution).map(d=><a className="news" key={d.id} href={root+'/faccoes'}>
+            {(s.session??1)>=d.promise!.due?'Cobrança em aberto':'Compromisso'} · {d.alias} · sessão {d.promise!.due}
+          </a>)}
           {update && <a className="news" href={root+'/faccoes'}>{update.category} · {update.alias} →</a>}
         <section className="present">
           <h2>Presentes</h2>
@@ -310,7 +315,7 @@ function CharacterCard(props: {
   const { c, items, canEdit, isMaster, act } = props;
   const upd = (changes: { hp?: number; sanity?: number }) =>
     act({ kind: 'character.update', characterId: c.id, changes, expectedVersion: c.version });
-  const [journal,setJournal]=useState(false);
+  const [tab,setTab]=useState('Inventário');
   return (
     <article className="card char">
       <h3>
@@ -321,7 +326,7 @@ function CharacterCard(props: {
       </h3>
       <p className="muted">Jogador: {props.ownerName}</p>
       {canEdit && !isMaster && !items.length && (
-        <p className="guide">Esta é sua ficha. Para começar, digite um item e toque em Adicionar.</p>
+        <p className="guide">Esta é sua ficha. Em Formação, combine seu ofício com o mestre. No inventário, adicione o que carrega.</p>
       )}
       <Stat label="PV" value={c.hp} max={c.maxHp} canEdit={canEdit} onChange={(hp) => upd({ hp })} />
       <Stat
@@ -341,10 +346,12 @@ function CharacterCard(props: {
         </p>
       )}
       <div className="switch">
-        <button type="button" aria-pressed={!journal} onClick={()=>setJournal(false)}>Inventário</button>
-        <button type="button" aria-pressed={journal} onClick={()=>setJournal(true)}>Atuação e avanço</button>
+        {['Inventário','Formação',...(rules.paths.some(p=>p.name===c.pathway)?['Atuação e avanço']:[])].map(label=>
+          <button key={label} type="button" aria-pressed={tab===label} onClick={()=>setTab(label)}>{label}</button>)}
       </div>
-      <div hidden={journal}>
+      {c.career?.condition && <p className="warn">{c.career.condition.name} · {c.career.condition.effect} · Saída — {c.career.condition.exit}</p>}
+      <div hidden={tab!=='Formação'}><CareerPanel c={c} master={isMaster} control={canEdit} act={act} session={props.session}/></div>
+      <div hidden={tab!=='Inventário'}>
       <ul className="inv">
         {items.map((it) => (
           <li key={it.id} className={it.rarity}>
@@ -396,7 +403,7 @@ function CharacterCard(props: {
       </ul>
       {canEdit && <AddItem characterId={c.id} allowRare={isMaster} act={act} />}
       </div>
-      <div hidden={!journal}><Journal c={c} items={items} master={isMaster} canEdit={canEdit} act={act} session={props.session} /></div>
+      <div hidden={tab!=='Atuação e avanço'}><Journal c={c} items={items} master={isMaster} canEdit={canEdit} act={act} session={props.session} /></div>
     </article>
   );
 }
