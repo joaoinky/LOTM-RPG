@@ -796,11 +796,31 @@
   .frontispiece .emblem {
     display: none;
   }
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .chapters a {
-    padding-inline: 6px;
+    flex-direction: column;
+    gap: var(--u);
+    padding: 6px 2px;
+    min-height: 56px;
+  }
+  .chapters a:nth-child(5):last-child {
+    flex-direction: row;
+    grid-column: 1 / -1;
+    min-height: var(--hit);
+  }
+  .stat {
+    gap: 6px;
   }
   .stat span {
-    flex-basis: 64px;
+    font-size: 1rem;
+    flex-basis: max(72px, 4.5em);
+    white-space: nowrap;
+  }
+  .stat b {
+    font-size: 1rem;
   }
   .desk button {
     padding-inline: 4px;

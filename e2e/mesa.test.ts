@@ -462,6 +462,11 @@ async function runRoom(factions:boolean) {
     await section(player,'Fichas');
     await player.getByText('Elias Morel').waitFor();
     await player.locator('.attrs').getByText('Corpo 2').waitFor();
+    await player.evaluate(()=>document.fonts.ready.then(()=>true));
+    const sanity=player.locator('.stat > span').filter({hasText:'Sanidade'});
+    expect(await sanity.evaluate(el=>el.clientHeight<=Math.ceil(parseFloat(getComputedStyle(el).lineHeight))&&el.scrollWidth<=el.clientWidth)).toBe(true);
+    const chapterTops=await player.locator('.chapters a').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().top));
+    expect(new Set(chapterTops).size).toBe(1);
     await player.getByText(/Esta é sua ficha/).waitFor();
     expect(await player.getByText('Palhaço · Sequência 8').count()).toBe(0);
     await help(player,'Fichas');

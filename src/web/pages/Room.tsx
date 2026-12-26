@@ -581,7 +581,7 @@ function CharacterCard(props: {
             <small>
               {isMaster
                 ? c.ownerId
-                  ? 'Jogador · ' + props.ownerName
+                  ? 'Controle · ' + props.ownerName
                   : 'PNJ'
                 : canEdit
                   ? 'Sua ficha'
