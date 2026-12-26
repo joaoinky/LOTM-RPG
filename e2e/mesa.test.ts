@@ -14,8 +14,18 @@ async function previewShot(page:Page, name:string, width=1360, selector?:string)
   await page.setViewportSize({width,height:width<500?844:920});
   await page.evaluate(()=>window.scrollTo(0,0));
   if(selector) await page.locator(selector).first().evaluate(el=>el.scrollIntoView());
-  await page.evaluate(async()=>{for(const img of document.images) if(img.getClientRects().length) await img.decode()});
-  await page.screenshot({path:'/tmp/lotm-capitulos/'+name+'.png',animations:'disabled',mask:[page.locator('.meta code')]});
+  await page.evaluate(async()=>{
+    const paint=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    await document.fonts.ready;
+    await paint();
+    for(const img of document.images) if(img.getClientRects().length) {
+      await img.decode();
+      if(!img.naturalWidth) throw new Error('Gravura não carregada');
+    }
+    await paint();
+    await paint();
+  });
+  await page.screenshot({path:resolve(process.env.LOTM_PREVIEW_DIR||'/tmp/lotm-capitulos',name+'.png'),animations:'disabled',maskColor:'#414a50',fullPage:true,mask:[page.locator('.meta code')]});
   await page.setViewportSize({width:320,height:640});
 }
 
@@ -152,6 +162,18 @@ async function help(page:Page,name:string){
   await page.locator('.quick').waitFor({state:'hidden'});
 }
 
+async function ensureLayout(page:Page,widths:number[]){
+  for(const width of widths){
+    await page.setViewportSize({width,height:900});
+    const result=await page.evaluate(async()=>{
+      await document.fonts.ready;
+      const controls=[...document.querySelectorAll<HTMLElement>('button,input:not([type=checkbox],[type=radio]),select,summary,.chapters a')];
+      return {width:document.documentElement.scrollWidth,small:controls.filter(el=>el.getClientRects().length&&el.offsetHeight<44).map(el=>el.outerHTML.slice(0,90))};
+    });
+    expect(result).toEqual({width,small:[]});
+  }
+}
+
 async function send(page: Page, field: string, text: string) {
   const input = page.getByPlaceholder(field);
   await input.fill(text);
@@ -225,6 +247,7 @@ async function runRoom(factions:boolean) {
       .filter({ hasText: /dados da campanha/ })
       .waitFor({ timeout: 16000 });
     restoreCampaign();
+    await previewShot(master,'erro',390);
     await master.getByRole('button', { name: 'Tentar novamente' }).click();
     await master.getByRole('button', { name: 'Copiar convite' }).click();
     await master.getByText('Convite copiado').waitFor();
@@ -272,6 +295,7 @@ async function runRoom(factions:boolean) {
     expect(copied).toContain('Formação humana');
     expect(copied).toContain('Atributos e graus');
     expect(copied).toContain('Copiloto da oficina');
+    expect(copied).toContain('Backup e controle');
     await master.locator('.quick .return').click();
     await master.locator('.quick .primary').click();
     await player.getByText(/O mestre vai criar/).waitFor();
@@ -376,6 +400,7 @@ async function runRoom(factions:boolean) {
     await mf.dispose();
     await player.getByText('reconectando…', { exact: true }).waitFor();
     expect(await player.getByLabel('Nova pista ou anotação pública').isDisabled()).toBe(true);
+    await previewShot(player,'reconexao',390);
     mf = start();
     await mf.ready;
     await player.getByText('ao vivo').waitFor();
@@ -383,6 +408,7 @@ async function runRoom(factions:boolean) {
     await send(master, 'Nova pista', 'A oficina ainda está iluminada.');
     await player.getByText('A oficina ainda está iluminada.').waitFor();
     await master.getByText(/evento #4 · tudo salvo/).waitFor();
+    await previewShot(player,'fatos',1440);
     await player.reload();
     await player.getByText('ao vivo').waitFor();
     await player.getByText('A aprendiz não voltou para casa.').waitFor();
@@ -520,10 +546,12 @@ async function runRoom(factions:boolean) {
     expect(await archive.getByLabel('Buscar no acervo').count()).toBe(0);
     const before = await player.locator('.inv li').count();
     await section(master,'Acervo');
+    await previewShot(master,'acervo',1440);
     await help(master,'Acervo');
     await press(master, 'Abrir acervo com spoilers');
     const search = archive.getByLabel('Buscar no acervo');
     const select = archive.getByLabel(/Registro do acervo/);
+    await previewShot(master,'catalogo',1440);
     await search.fill('3-0271');
     await select.selectOption({ index: 1 });
     await archive.getByText(/Também grafado 3-0271/).waitFor();
@@ -583,6 +611,7 @@ async function runRoom(factions:boolean) {
       expect(layout).toEqual({ width: 320, unlabeled: 0, small: 0 });
     }
     await section(master,'Painel do mestre');
+    await press(master,'Backup e controle');
     const [download]=await Promise.all([master.waitForEvent('download'),press(master,'Baixar backup privado')]);
     const file=await download.path();
     expect(readFileSync(file!,'utf8')).not.toContain(code);
@@ -592,6 +621,7 @@ async function runRoom(factions:boolean) {
     await master.getByRole('button',{name:/Criar \(/}).click();
     await master.getByText('ao vivo').waitFor();
     await section(master,'Painel do mestre');
+    await press(master,'Backup e controle');
     const chooser=master.getByLabel('Arquivo de backup');
     const load=(buffer:Buffer)=>chooser.setInputFiles({name:'mesa.json',mimeType:'application/json',buffer});
     await load(Buffer.alloc(1048577));
@@ -629,12 +659,14 @@ async function runRoom(factions:boolean) {
     await player.getByLabel('Código de convite').fill(restoredCode);
     await press(player,'Entrar');
     await player.getByText('ao vivo').waitFor();
+    await player.getByText(/O mestre vai criar/).waitFor();
     await section(player,'Fichas');
     await player.getByText(/Esquecer um minuto/).waitFor();
     expect(await player.getByLabel('Novo item').count()).toBe(0);
     await section(master,'Painel do mestre');
     await press(master,'Notas secretas');
     await master.getByText(secret).waitFor();
+    await press(master,'Backup e controle');
     await master.getByLabel('Controle de Elias Morel').selectOption({label:'jogador'});
     await player.getByLabel('Novo item').waitFor();
     await master.getByText(/evento #2 · tudo salvo/).waitFor();
@@ -665,6 +697,7 @@ async function runRoom(factions:boolean) {
     await master.reload();
     await master.getByText('ao vivo').waitFor();
     await section(master,'Cena');
+    await previewShot(master,'rascunho');
     const pilotCode=await master.locator('.meta code').innerText();
     await player.goto(sb.url+'/#/');
     await player.getByLabel('Código de convite').fill(pilotCode);
@@ -681,6 +714,8 @@ async function runRoom(factions:boolean) {
     await master.getByText(/Ensaio encerrado/).waitFor();
     await master.getByText(/evento #2 · tudo salvo/).waitFor();
     await desk.selectOption('Roteiro');
+    await previewShot(master,'oficina',1440);
+    await previewShot(master,'oficina-celular',390);
     await press(master,'Publicar cena no grupo');
     await player.getByText('Estação das brumas').waitFor();
     await player.reload();
@@ -729,6 +764,7 @@ async function runRoom(factions:boolean) {
     await press(master,'Pistas privadas');
     expect(await master.getByRole('button',{name:'Revelar ao grupo'}).count()).toBe(4);
     await section(master,'Painel do mestre');
+    await press(master,'Personagem');
     await master.getByLabel('Nome do personagem').fill('Eva');
     await master.getByLabel(ownerLabel).selectOption({label:'jogador'});
     await press(master,'Criar ficha');
@@ -776,10 +812,89 @@ async function runRoom(factions:boolean) {
     await player.locator('.char .warn').filter({hasText:'Dormir'}).waitFor();
     await player.reload();
     await section(player,'Cena');
+    await previewShot(player,'investigadora',1440);
+    await previewShot(player,'investigadora-telefone',390);
     await player.getByText('Como agir com Eva').click();
     await player.locator('.scene').getByText('Perícia · Competente').waitFor();
     await player.locator('.scene').getByText(/Intelecto 3/).waitFor();
     expect(await player.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+    expect(leaked).toBe(false);
+
+    // Uma ficha consultada não deve mudar quem pode agir na Cena.
+    await section(master,'Cena');
+    await previewShot(master,'cena-publicada',1440);
+    await previewShot(master,'cena-tablet',768);
+    await section(master,'Painel do mestre');
+    await press(master,'Personagem');
+    const npc='Isabel '+ 'Fernandes '.repeat(7)+'Luz';
+    expect(npc.length).toBe(80);
+    await master.getByLabel('Nome do personagem').fill(npc);
+    await master.getByLabel(ownerLabel).selectOption('npc');
+    await master.getByLabel('Atributos iniciais').selectOption('balanced');
+    await press(master,'Criar ficha');
+    await section(player,'Fichas');
+    await previewShot(player,'formacao',1440);
+    const selector=player.locator('.roster>label select');
+    await selector.selectOption({label:npc});
+    await ensureLayout(player,[320,390,768,1440]);
+    await section(player,'Cena');
+    await player.getByText('Como agir com Eva').focus();
+    await player.keyboard.press('Enter');
+    await player.getByRole('link',{name:'Abrir ficha',exact:true}).click();
+    await player.locator('.identity h3').filter({hasText:'Eva'}).waitFor();
+    await section(master,'Painel do mestre');
+    await press(master,'Oficina');
+    await desk.selectOption('Roteiro');
+    await master.locator('.planning summary').first().click();
+    const long=(prefix:string,n=600)=>prefix+' O funcionário confere os bilhetes e procura a assinatura correta.'.repeat(12).slice(0,n-prefix.length-1)+'!';
+    const fields=[long('Local',140),long('Situação'),long('Sabemos'),long('Decisão'),long('Risco'),long('Próximo')];
+    for(const [i,key] of ['place','situation','known','decision','risk','next'].entries())
+      await master.locator('.planning [name='+key+']').fill(fields[i]);
+    await press(master,'Guardar roteiro privado');
+    const saved=master.locator('.planning>div>.dispatch').filter({hasText:'Prévia salva'});
+    await saved.getByText(fields[0]).waitFor();
+    const reviewed=await saved.innerText();
+    for(const value of fields)expect(reviewed).toContain(value);
+    expect(reviewed).not.toContain(secret);
+    await ensureLayout(master,[320,1440]);
+    await press(master,'Publicar cena no grupo');
+    await section(player,'Cena');
+    await player.locator('.story h2').filter({hasText:fields[0]}).waitFor();
+    await section(master,'Cena');
+    for(const page of [master,player]){
+      for(const images of [true,false]){
+        if(!images){
+          await page.route('**/gravuras/**',route=>route.abort());
+          await page.reload();
+          await page.getByText('ao vivo').waitFor();
+          await page.locator('.story img[hidden]').waitFor({state:'attached'});
+        }else await page.locator('.story img').evaluate(img=>(img as HTMLImageElement).decode());
+        await ensureLayout(page,[320,390,768,1440]);
+        if(page===player) {
+          await previewShot(page,images?'extremos':'sem-gravuras',320);
+          await page.setViewportSize({width:320,height:680});
+          await page.getByRole('button',{name:'Ir à decisão e ao risco'}).focus();
+          await page.keyboard.press('Enter');
+          await page.locator('.decision:focus').waitFor();
+        }
+        const text=await page.locator('.scene').innerText();
+        for(const value of fields)expect(text).toContain(value);
+        const decision=page.locator('.decision > h3,.decision > .stakes');
+        expect(await decision.count()).toBe(2);
+        for(const element of await decision.all()){
+          expect(await element.isVisible()).toBe(true);
+          expect(await element.evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1);
+        }
+        if(page===player)expect(await player.content()).not.toContain(secret);
+      }
+    }
+    await section(player,'Fichas');
+    await selector.selectOption({label:npc});
+    await ensureLayout(player,[320,1440]);
+    await section(player,'Fatos');
+    const note='Observação '+ 'A'.repeat(3989);
+    await send(player,'Nova pista',note);
+    await ensureLayout(player,[320,1440]);
     expect(leaked).toBe(false);
   } finally {
     await browser?.close();

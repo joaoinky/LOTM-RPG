@@ -1,3 +1,4 @@
+import { Plate } from '../Print';
 import { Imprint } from '../Identity';
 import { useState, type FormEvent } from 'react';
 import { getSupabase } from '../api';
@@ -43,60 +44,78 @@ export function AuthPage() {
   }
 
   return (
-    <main className="center foyer"><div className="entrance"><Imprint/>
-      <form className="card auth" onSubmit={submit}>
-        <h1>{mode==='up'?'Criar conta':'Entrar na mesa'}</h1>
-        <p className="muted">Entre ou crie uma conta para abrir uma campanha ou usar o convite do mestre.</p>
-        {mode === 'up' && (
-          <input
-            aria-label="Nome de exibição"
-            autoComplete="nickname"
-            maxLength={80}
-            pattern=".*\S.*"
-            placeholder="Nome de exibição"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-        )}
-        <input
-          aria-label="E-mail"
-          type="email"
-          placeholder="E-mail"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          aria-label="Senha"
-          type="password"
-          placeholder="Senha"
-          autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          minLength={mode === 'up' ? 8 : undefined}
-        />
-        {mode === 'up' && <small>Use pelo menos 8 caracteres na senha. Seu nome será visível na mesa.</small>}
-        <button disabled={busy}>{busy ? 'Aguarde…' : mode === 'in' ? 'Entrar' : 'Criar conta'}</button>
-        <button
-          type="button"
-          className="link"
-          disabled={busy}
-          onClick={() => {
-            setMsg(null);
-            setMode(mode === 'in' ? 'up' : 'in');
-          }}
-        >
-          {mode === 'in' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}
-        </button>
-        {msg && (
-          <p role="status" className="notice">
-            {msg}
-          </p>
-        )}
-      </form>
-    </div></main>
+    <main className="center foyer">
+      <div className="entrance">
+        <figure>
+          <Plate topic="entrada" large />
+          <figcaption>Arquivo de Tingen</figcaption>
+        </figure>
+        <div>
+          <Imprint />
+          <form className="card auth" onSubmit={submit}>
+            <h1>{mode === 'up' ? 'Criar conta' : 'Entrar na mesa'}</h1>
+            <p className="muted">Abra suas campanhas ou use o convite do mestre.</p>
+            {mode === 'up' && (
+              <label>
+                Nome de exibição
+                <input
+                  aria-label="Nome de exibição"
+                  autoComplete="nickname"
+                  maxLength={80}
+                  pattern=".*\S.*"
+                  placeholder="Nome de exibição"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </label>
+            )}
+            <label>
+              E-mail
+              <input
+                aria-label="E-mail"
+                type="email"
+                placeholder="voce@exemplo.com"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </label>
+            <label>
+              Senha
+              <input
+                aria-label="Senha"
+                type="password"
+                placeholder="Senha"
+                autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={mode === 'up' ? 8 : undefined}
+              />
+            </label>
+            {mode === 'up' && <small>Use pelo menos 8 caracteres na senha. Seu nome será visível na mesa.</small>}
+            <button disabled={busy}>{busy ? 'Aguarde…' : mode === 'in' ? 'Entrar' : 'Criar conta'}</button>
+            <button
+              type="button"
+              className="link"
+              disabled={busy}
+              onClick={() => {
+                setMsg(null);
+                setMode(mode === 'in' ? 'up' : 'in');
+              }}
+            >
+              {mode === 'in' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}
+            </button>
+            {msg && (
+              <p role="status" className="notice">
+                {msg}
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </main>
   );
 }

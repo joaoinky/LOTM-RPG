@@ -29,16 +29,16 @@ function Abilities({c}:{c:Character}){
   </>;
 }
 
-export function Options({c,root}:{c?:Character;root:string}){
+export function Options({c,root,select}:{c?:Character;root:string;select:(id:string)=>void}){
   if(!c)return null;
   const path=rules.paths.find(p=>p.name===c.pathway);
   return <details>
     <summary>Como agir com {c.name}</summary>
-    {c.career?.condition && <p>{c.career.condition.effect} · Saída — {c.career.condition.exit}</p>}
+    {c.career?.condition && <p>Saída — {c.career.condition.exit}</p>}
     <Approaches c={c}/>
     <Abilities c={c}/>
     {path && [path,...(c.sequence===8?[path.eight]:[])].map(p=><p key={p.name}><strong>{p.name}</strong> · {p.power} {p.limit}</p>)}
-    <a href={root+'/fichas'}>Abrir ficha</a>
+    <a onClick={()=>select(c.id)} href={root+'/fichas'}>Abrir ficha</a>
   </details>;
 }
 

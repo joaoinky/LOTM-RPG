@@ -1,3 +1,4 @@
+import {Plate, Icon} from '../Print';
 import { useState, type ReactNode } from 'react';
 import rules from '../../shared/rules.json';
 import type { AckMessage, ActionInput } from '../../shared/protocol';
@@ -78,7 +79,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
   const [desk,setDesk]=useState('Grupo');
   return (
     <section className="case-file">
-      <h2>Dossiê · sessão {session}</h2>
+      <h2 className="visually-hidden">Dossiê · sessão {session}</h2>
       {s.pressure && (
         <p className="instrument" role="status">
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -97,11 +98,12 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
       </div>}
       <div className="grid2">
         <div hidden={desk!=='Grupo'} className="card paper">
-          <h3>Pistas reveladas</h3>
+          <header><h3><Icon name="eye"/>Pistas reveladas</h3>
+            <Plate topic="dossie"/></header>
           {!s.clues?.length && <span className="muted">O mestre compartilha as pistas descobertas aqui.</span>}
-          {s.clues?.map((c) => (
+          {s.clues?.map((c,i) => (
             <article className="dispatch" key={c.id}>
-              <small>{c.origin}</small>
+              <small><span aria-hidden="true">Nº {String(i+1).padStart(2,"0")} · </span>{c.origin}</small>
               <h4>{c.title}</h4>
               {c.body}
             </article>
@@ -117,7 +119,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
         </div>
         {master && (
           <div hidden={desk!=='Pistas privadas'} className="card secret wide">
-            <h3>Pistas privadas do mestre</h3>
+            <h3><Icon name="lock"/>Pistas privadas do mestre</h3>
             <Entry
               label="Guardar pista privada"
               submit={(r) => act({ kind: 'clue.draft', title: r('title'), origin: r('origin'), body: r('body') })}

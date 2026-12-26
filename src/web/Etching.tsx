@@ -38,9 +38,3 @@ export function Etching({motif}:{motif:Motif}){
     <path d={cuts[motif]} strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round"/>
   </svg>;
 }
-
-export function Herald({motif}:{motif:string}){
-  const image=motif==='painel'?'preparacao':motif==='fatos'?'conversa':motif;
-  return <img aria-hidden="true" className="herald" width={512} height={512}
-    src={'/selos/selo-'+image+'.webp'} alt="" decoding="async"/>;
-}

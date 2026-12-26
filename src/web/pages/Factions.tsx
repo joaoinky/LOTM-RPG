@@ -1,3 +1,4 @@
+import {Plate, Icon} from '../Print';
 import { useState, type ReactNode } from 'react';
 import type { ActionInput, AckMessage } from '../../shared/protocol';
 import type { Dispatch, Faction, SessionState } from '../../shared/state';
@@ -140,10 +141,12 @@ export function Factions(props:Props) {
   const {state,master,act}=props;
   if(!master&&!state.dispatches?.length) return null;
   return <section className="factions">
-    <h2>Facções e contatos</h2>
+    <header><Plate topic="faccoes"/>
+      <div><h2>Facções e contatos</h2><small><Icon name="group"/>Mural do grupo · {state.dispatches?.length??0} {state.dispatches?.length===1?'comunicado':'comunicados'}</small>
     {master && !state.dispatches?.length && <p className="muted">O mural está vazio. Ative uma facção em segredo e publique um comunicado quando quiser.</p>}
+    </div></header>
     {master && <PrivatePanel {...props}/>}
-    {state.dispatches?.map(d=><article className="card dispatch" key={d.id}>
+    <div className="board">{state.dispatches?.map(d=><article className="card dispatch" key={d.id}>
       <strong>{d.category} · {d.alias}</strong>
       <p>Contato — {d.contact}</p>
       <p>{d.message}</p>
@@ -174,7 +177,7 @@ export function Factions(props:Props) {
             <small>A proposta é pública. O mestre registra a decisão após a conversa.</small>
           </Order>}
       </>}
-    </article>)}
+    </article>)}</div>
   </section>;
 }
 

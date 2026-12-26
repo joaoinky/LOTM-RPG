@@ -4,19 +4,21 @@
 
 ## Orientação na sala
 
-Abra **Cena** para conferir o último fato, o prazo e quem está presente. **Fatos** guarda o registro público. Use **Dossiê → Grupo** para comparar provas e hipóteses, **Pistas privadas** para preparar a próxima revelação e **Ritmo da mesa** para ajustar a pressão ou passar de sessão.
+Na **Cena**, leia em voz alta o local e a situação. Mostre a decisão em aberto e o risco ao lado da pressão. Dê tempo para conferir **O que sabemos** e **Por onde começar**. Sem cena publicada, o último fato ajuda a retomar a conversa. A gravura é ilustrativa. Horários, rostos e documentos desenhados não são pistas.
 
-Em **Fichas**, selecione o personagem e alterne entre **Inventário** e **Atuação e avanço**. Use **Painel do mestre** para criar personagens, escrever notas secretas ou conferir participantes. **Facções** aparece ao jogador após a primeira publicação. **Acervo** é exclusivo do mestre.
+**Fatos** guarda observações públicas. Compare provas e hipóteses em **Dossiê → Grupo**. Passe a **Pistas privadas** para preparar a revelação ou a **Ritmo da mesa** para ajustar a pressão e passar de sessão. Confira o título e a origem antes de revelar um cartão inteiro.
 
-Em qualquer seção, **Guia básico** abre instruções ilustradas. Volte pelo nome da seção. O link **← Campanhas** sai da sala. Para abrir este manual ou copiar o prompt, entre na sala como mestre e procure os links reservados no fim do guia. Não projete essas telas. Copiar não envia texto nem inclui dados da campanha.
+Em **Fichas**, selecione um personagem. **Inventário** e **Formação** também servem a quem investiga sem poção. **Atuação e avanço** aparece para os Caminhos implementados. Ao consultar a ficha de outra pessoa, o jogador continua agindo com a própria na Cena. O retrato ilustra a seção. A mesa decide a aparência de cada pessoa.
 
-Papel claro identifica uma pista revelada ou um despacho público. Confira também o título. Mantenha os cartões de pistas privadas e notas secretas fora da projeção. O instrumento de pressão repete o valor textual de zero a quatro, sem mudar a regra.
+O **Painel do mestre** abre uma tarefa por vez. Escolha **Oficina** para o roteiro e o ensaio, **Personagem** para criar uma ficha, **Notas secretas** para os bastidores, **Participantes** para revisar o grupo ou **Backup e controle** para recuperar a mesa e reatribuir fichas. **Facções** aparece ao jogador após a primeira publicação. **Acervo** é exclusivo do mestre.
+
+O **Guia básico** volta para a mesma seção. Para abrir este manual ou copiar o prompt, procure os links reservados no fim do guia da sala. Não projete essas telas. Copiar não envia texto nem inclui dados da campanha. A marca no topo permite voltar a **Campanhas**. Guarde o que estiver escrevendo antes de sair.
 
 ## Antes da mesa
 
 1. Combinem o limite de leitura ou episódios. Na dúvida, use só os nomes iniciais, sem identidades, destinos, entidades ou revelações futuras. Pergunte sobre temas proibidos, o que deve ficar fora de cena e um sinal para pausar ou voltar sem justificar. Para reduzir o horror, troque o desaparecimento por uma mensagem presa no tempo.
 2. Cada pessoa escolhe uma profissão, alguém que quer proteger e um motivo para investigar. Pode jogar sem poção. Não distribua papéis obrigatórios. Combine se há narração em terceira pessoa, texto e cenas breves fora de jogo. Todos valem igualmente.
-3. Crie uma campanha, copie o código e espere os jogadores entrarem. Em **Novo personagem**, escolha o Caminho, o nome e quem controla a ficha. PNJ é para personagens conduzidos pelo mestre. O Caminho fica fixo. Prepare pistas em **Pistas privadas do mestre**. Guarde a solução separada nas notas privadas. Nunca coloque o segredo na origem de um cartão que pretende revelar.
+3. Crie uma campanha, copie o código e espere os jogadores entrarem. Em **Painel do mestre → Personagem**, escolha o nome, quem controla a ficha e se há um Caminho. PNJ é para personagens conduzidos pelo mestre. O Caminho fica fixo. Prepare pistas em **Pistas privadas do mestre**. Guarde a solução separada nas notas privadas. Nunca coloque o segredo na origem de um cartão que pretende revelar.
 4. Escolha um risco público com quatro passos. Explique o que o faz subir e o que acontece ao completar. O relógio só muda quando o mestre o ajusta. A cada cena, dê oportunidade a quem falou menos.
 
 ## Facções na estação · adaptação original
@@ -132,7 +134,7 @@ Fontes do relatório de pesquisa da mesa. Os nomes portugueses são de trabalho.
 
 ## Guardar e recuperar
 
-Espere “tudo salvo”. No Painel do mestre, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra o painel antes da primeira ação e confira a prévia do arquivo (até 1 MiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
+Espere “tudo salvo”. Em **Painel do mestre → Backup e controle**, baixe o backup privado e guarde fora da mesa. Inclui o estado atual e os históricos retidos, sem o histórico bruto de eventos. Crie outra campanha em branco, abra **Backup e controle** antes da primeira ação e confira a prévia do arquivo (até 1 MiB). Restaure, confira as notas e o inventário, convide de novo e reatribua o controle das fichas. A autoria antiga dos fatos fica anônima. Em queda mantenha a aba aberta até confirmar, sem repetir consumo.
 
 ## Da preparação à cena
 
@@ -150,7 +152,7 @@ Em Formação, planeje um treino com competência-alvo e oportunidade real de pr
 
 ## Oficina do mestre
 
-Use o seletor no Painel do mestre. Comece com Roteiro. Escreva o acontecimento, a verdade privada, quem tem um motivo e o que muda com a demora. Para cada descoberta indispensável liste uma prova por linha. O alerta conta linhas distintas. Só você pode avaliar se uma entrevista e um papel dependem da mesma porta trancada. Cadastre os cartões que serão revelados em Dossiê → Pistas privadas.
+Use o seletor em **Painel do mestre → Oficina**. Comece com Roteiro. Escreva o acontecimento, a verdade privada, quem tem um motivo e o que muda com a demora. Para cada descoberta indispensável liste uma prova por linha. O alerta conta linhas distintas. Só você pode avaliar se uma entrevista e um papel dependem da mesma porta trancada. Cadastre os cartões que serão revelados em Dossiê → Pistas privadas.
 
 Em Ensaio escolha uma fonte do rascunho e experimente decisões de narração. O exercício não grava, não rola dados nem publica. Em Improviso escolha região e necessidade. Na Biblioteca cada módulo oferece gancho, escolha, bastidores e mudança. Adapte antes de guardar a nota privada. Publique apenas a parte desejada pelo roteiro ou pelo Dossiê.
 

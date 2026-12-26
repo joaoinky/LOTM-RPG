@@ -1,5 +1,4 @@
 import { Guide, HelpLink } from './Guide';
-import { Herald } from './Etching';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Session } from '@supabase/supabase-js';
@@ -60,7 +59,6 @@ function App() {
     {help && <Guide topic={topic} base={base}/>}
     <div hidden={help} className={'gate '+topic}>
       <HelpLink base={base}/>
-      <Herald motif={topic}/>
       {session?<CampaignsPage session={session}/>:<AuthPage/>}
     </div>
   </>;

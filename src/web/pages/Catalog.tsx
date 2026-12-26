@@ -1,3 +1,4 @@
+import {Plate, Icon} from '../Print';
 import { useState } from 'react';
 import type { AckMessage, ActionInput } from '../../shared/protocol';
 import type { Character } from '../../shared/state';
@@ -47,8 +48,9 @@ export function Catalog({ campaignId, chars, act }: Props) {
     ) ?? [];
   const card = matches.find((a) => a.id === id);
   return (
-    <section className="card archive">
-      <h3>Acervo de Artefatos Selados</h3>
+    <section className={rows?"archive browsing":"archive vault"}>
+      {!rows && <Plate topic="acervo" />}
+      <div><h3><Icon name="lock"/>Acervo de Artefatos Selados</h3>
       {!rows ? (
         <>
           <p>Reservado ao mestre. Contém spoilers até o fim do Livro 1. Evite compartilhar esta tela.</p>
@@ -75,7 +77,7 @@ export function Catalog({ campaignId, chars, act }: Props) {
             Grau indica perigo, não raridade. Graus 0 e 1 podem ser o foco da investigação. Atribuir representa
             custódia, sem conceder uso seguro.
           </p>
-          <label>
+          <div className="filters"><label>
             Buscar no acervo
             <input
               type="search"
@@ -120,7 +122,7 @@ export function Catalog({ campaignId, chars, act }: Props) {
               <option value="example">Exemplo de numeração</option>
             </select>
           </label>
-          <label>
+          </div><label>
             Registro do acervo ({matches.length})
             <select value={id} onChange={(e) => setId(e.target.value)}>
               <option value="">{matches.length ? 'Escolha uma ficha' : 'Nenhum registro encontrado'}</option>
@@ -187,6 +189,7 @@ export function Catalog({ campaignId, chars, act }: Props) {
           )}
         </>
       )}
+      </div>
     </section>
   );
 }
