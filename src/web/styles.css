@@ -285,8 +285,8 @@ button.small,
   color: var(--accent);
 }
 button.danger {
-  color: var(--danger);
-  border-color: currentColor;
+  color: var(--text);
+  border-color: var(--alert);
 }
 small,
 .muted,
@@ -299,9 +299,11 @@ small {
   display: block;
 }
 .error,
-.warn,
 [role='alert'] {
-  color: var(--danger);
+  color: var(--alert);
+}
+.warn {
+  color: var(--text);
 }
 .notice,
 .guide,
@@ -311,9 +313,14 @@ small {
   border-inline-start: 3px solid currentColor;
   background: var(--panel);
 }
+.warn,
+.error[role='alert'] {
+  border-inline-start-color: var(--alert);
+}
 .notice,
 .guide {
-  color: var(--accent);
+  color: var(--text);
+  border-inline-start-color: var(--accent);
 }
 .notice,
 .error[role='alert'] {
@@ -442,14 +449,14 @@ details[open] > * + *,
   background: transparent;
 }
 .dispatch strong {
-  color: var(--accent);
+  color: var(--ivory);
 }
 .secret {
   padding-left: var(--md);
   border-left: 2px solid var(--accent);
 }
 .secret h3 {
-  color: var(--accent);
+  color: var(--text);
 }
 .distribution {
   gap: var(--md);
@@ -495,6 +502,13 @@ details[open] > * + *,
   }
 }
 @media (forced-colors: active) {
+  .seal {
+    fill: CanvasText;
+  }
+  .pill.live::before {
+    border-color: CanvasText;
+    background: CanvasText;
+  }
   [aria-current='page'],
   [aria-pressed='true'] {
     outline: 2px solid Highlight;

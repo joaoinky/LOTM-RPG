@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#dfc291">
+  <!-- Matriz para 16 e 32 px. O fundo de tinta permanece em abas claras e escuras. -->
+  <rect width="32" height="32" rx="6" fill="#151819"/>
+  <path d="M16 1 19 5 27 8H5L13 5Z"/>
+  <path fill-rule="evenodd" d="M4 10H28L24 24H8ZM8 12 11 22H21L24 12Z"/>
+  <path d="M16 12Q17 16 20 17 17 18 16 22 15 18 12 17 15 16 16 12ZM8 26H24L19 28 16 31 13 28Z"/>
+</svg>

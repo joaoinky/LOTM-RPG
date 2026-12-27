@@ -18,6 +18,12 @@ As sete gravuras em `src/web/public/gravuras` foram geradas com ImageGen para a 
 
 Os ícones, pictogramas e livro de Fatos são desenhos SVG próprios em `Print.tsx`. Os guias usam matrizes vetoriais próprias em `Etching.tsx`. A coleção anterior de selos em WebP, também original de ImageGen, fica no histórico visual do projeto. Nenhuma imagem controla uma ação. Consulte [DESIGN.md](../DESIGN.md) para as escolhas de escala, tipos e contraste.
 
+## Marca e redução
+
+O Lampião de Tingen é um desenho vetorial original da Mesa LOTM, construído com curvas e recortes em `src/web/Identity.tsx`. A referência é o lampião na gravura da entrada. A estrela no vidro sugere a presença do extraordinário na vida comum. A marca não representa um emblema oficial de personagem, Igreja ou organização da obra.
+
+Nos ensaios em tamanhos reais, a chave lunar perdeu definição nos dentes ao encolher, e o livro aberto se aproximou demais do símbolo de ajuda. O lampião preservou a silhueta na barra e na capa. Em `src/web/public/lampiao.svg`, a versão para aba usa um fundo próprio, alarga o vão do vidro e retira os arcos. Para reuso, consulte [tamanhos, paleta e estados](../DESIGN.md#lampião-de-tingen).
+
 ## Fontes, licença e manutenção
 
 A [Newsreader da Production Type](https://productiontype.com/font/newsreader) veio dos [TTFs variáveis de Google Fonts](https://github.com/google/fonts/tree/main/ofl/newsreader). A Source Sans 3 local veio de Fontsource. As licenças SIL OFL de ambos os projetos acompanham os WOFF2 em `src/web/public/tipos`. O navegador só faz requisições locais para as fontes. A romana e a sans usam preload e as três faces usam swap. A pilha reserva Georgia ou a serif disponível para prosa e a família do sistema para controles. A síntese de peso e estilo está desligada.
@@ -27,7 +33,7 @@ A prova usou a mesma Cena com “Estação de Tingen · Às 00h13”, o mesmo pr
 | Família | Título / prosa ajustados (px) | Observação editorial |
 | --- | --- | --- |
 | Fraunces | 44 / 20 | Serifa expressiva, manchas mais pesadas em parágrafos e títulos longos. |
-| Newsreader | 44,25 / 21,5 | A pergunta e o texto corrido continuam distintos com uma família. O itálico combina com o selo. |
+| Newsreader | 44,25 / 21,5 | A pergunta e o texto corrido continuam distintos com uma família. O itálico distingue a assinatura. |
 | Source Serif 4 | 46 / 20 | Leitura regular, título mais discreto junto à gravura. |
 | Bodoni Moda | 41 / 20,25 | Contraste forte com filetes delicados demais para o papel de leitura sobre carvão. |
 
@@ -41,7 +47,7 @@ A prova usou a mesma Cena com “Estação de Tingen · Às 00h13”, o mesmo pr
 
 O conjunto pesa 186.900 bytes. Antes da troca, as duas faces somavam 63.968 bytes. Source Sans 3 fornece algarismos alinhados e tabulares por padrão e expõe a variante proporcional. Confira a largura renderizada de 0 a 9 na ficha. O CSS usa `font-optical-sizing: auto` e respeita os limites de cada eixo. Para revisar os binários, rode `python3 scripts/fontes.py` com FontTools e Brotli disponíveis. Essa auditoria é opcional e a aplicação independe de Python.
 
-**Contraste.** Cálculo WCAG em fundos opacos. Texto em carvão 14,98:1, metadados sobre painel 8,42:1, perigo sobre painel 5,69:1, tinta da procedência sobre papel 6,46:1, tinta no botão 9,41:1, borda sobre superfície secundária 3,90:1 e foco sobre painel 10,45:1.
+**Contraste.** Cálculo WCAG em fundos opacos. Texto sobre carvão 14,81:1, apoio sobre painel 8,60:1, alerta sobre painel 7,81:1, procedência sobre papel 6,46:1, tinta no botão 9,86:1 e borda sobre superfície secundária 4,08:1. O foco atinge 11,74:1 no painel e 7,14:1 na capa de papel. O lampião em latão sobre carvão atinge 10,42:1.
 
 ## Referências de leitura
 

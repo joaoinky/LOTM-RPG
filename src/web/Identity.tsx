@@ -1,14 +1,14 @@
-
-
-export function Seal() {
-  return <svg className="seal" aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1.65">
-    <circle cx="40" cy="40" r="32"/>
-    <circle cx="40" cy="40" r="28" strokeDasharray="1 4.86" strokeWidth="3"/>
-    <path d="M40 1v14M1 40h14m50 0h14M40 65v14M16 16l8 8m32 32 8 8M16 64l8-8m32-32 8-8"/>
-    <circle cx="40" cy="34" r="13" stroke="none" fill="#c95345"/>
-    <path d="m23 50 17-32 17 32-17 13z" fill="#14222a"/>
-    <path d="M40 20v19m-3 4a3 3 0 1 0 6 0 3 3 0 1 0-6 0M23 50l17 4 17-4"/>
-  </svg>;
+// Lampião de Tingen. A marca acompanha a assinatura ou o nome acessível do link.
+function Seal() {
+  return (
+    <svg className="seal" aria-hidden="true" viewBox="0 0 96 96" fill="currentColor">
+      <path d="M48 1 55 11 52 15 Q57 22 74 26 L80 31H16L22 26 Q39 22 44 15L41 11Z" />
+      <path fillRule="evenodd" d="M19 35H77L67 73H29ZM28 40 35 68H61L68 40Z" />
+      <path d="M48 41C49 49 52 52 60 54 52 56 49 59 48 67 47 59 44 56 36 54 44 52 47 49 48 41Z" />
+      <path d="M28 77H68L73 82H60Q53 83 48 95 43 83 36 82H23Z" />
+      <path d="M17 67Q-14 26 36 11C8 24 10 43 17 67ZM79 67Q110 26 60 11C88 24 86 43 79 67Z" />
+    </svg>
+  );
 }
 
 export function Imprint() {

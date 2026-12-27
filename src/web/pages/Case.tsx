@@ -84,9 +84,9 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
       {s.pressure && (
         <p className="instrument" role="status">
           <svg viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="29" fill="#13212a" stroke="currentColor"/>
+            <circle cx="32" cy="32" r="29" fill="var(--panel)" stroke="currentColor"/>
             <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="1 5.02"/>
-            <path d="M32 39 29 32 32 11 35 32Z" fill="#ff8472" transform={'rotate('+ (s.pressure.step*60-120) +' 32 32)'}/>
+            <path d="M32 39 29 32 32 11 35 32Z" fill="var(--hand, var(--metal))" transform={'rotate('+ (s.pressure.step*60-120) +' 32 32)'}/>
             <circle cx="32" cy="32" r="3" fill="currentColor"/>
           </svg>
           <span><small>{s.pressure.step===4?'Pressão máxima':'Pressão da cena'}</small>

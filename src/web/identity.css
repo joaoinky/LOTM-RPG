@@ -19,26 +19,27 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #11171c;
-  --panel: #1c252b;
-  --input: #0e1419;
-  --subtle: #252d33;
-  --line: #414a50;
-  --edge: #858884;
+  --bg: #151819;
+  --panel: #202424;
+  --input: #101313;
+  --subtle: #2a2c2b;
+  --line: #484948;
+  --edge: #8e8a80;
   --ink: #181714;
   --text: #f0e9df;
   --ivory: #fff5e5;
-  --muted: #bac0bd;
-  --accent: #dbb682;
-  --ok: #97c0b5;
-  --danger: #e38177;
-  --focus: #ffcb7f;
+  --muted: #c7bfb2;
+  --accent: #d5bd96;
+  --metal: #dfc291;
+  --wax: #b8775d;
+  --alert: #e7a98d;
+  --focus: #ffda97;
   --serif: Newsreader, Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', system-ui, sans-serif;
 }
 .imprint {
   display: flex;
-  gap: 10px;
+  gap: var(--sm);
   align-items: center;
   font-size: var(--brand);
   color: var(--text);
@@ -55,7 +56,6 @@
   letter-spacing: -0.032em;
   font-size: 1.09em;
   font-weight: 460;
-  color: var(--accent);
 }
 .signature span:first-of-type {
   margin-inline: -0.074em -0.095em;
@@ -71,7 +71,7 @@ figcaption,
 .studio aside small,
 .profile small,
 .paper small:not(.muted) {
-  color: var(--accent);
+  color: var(--muted);
   font: 660 var(--rubric)/1.4 var(--sans);
   text-transform: uppercase;
   letter-spacing: 0.085em;
@@ -83,7 +83,10 @@ figcaption,
 .seal {
   width: 52px;
   flex: none;
-  color: var(--accent);
+  color: var(--metal);
+}
+.entrance .seal {
+  width: 64px;
 }
 .emblem,
 .etch {
@@ -189,6 +192,7 @@ figcaption::after {
   gap: var(--sm);
 }
 .cover {
+  --focus: #563e2a;
   position: relative;
   display: flex;
   align-items: center;
@@ -331,6 +335,15 @@ figcaption::after {
   .seal {
     width: 40px;
   }
+  .entrance .seal {
+    width: 48px;
+  }
+  /* O espaço à direita acompanha o tamanho real da ajuda, mesmo com texto ampliado. */
+  .gate.campanhas > .help-link {
+    position: static;
+    float: right;
+    margin: var(--md) var(--gutter) 0 var(--xs);
+  }
   .sky .imprint {
     font-size: 1.5rem;
     gap: 4px;
@@ -367,7 +380,10 @@ figcaption::after {
   }
 }
 @media (max-width: 355px) {
-  .sky .seal,
+  .sky .imprint {
+    font-size: 1.25rem;
+  }
+  .sky .imprint small,
   .cover > .glyph {
     display: none;
   }

@@ -124,7 +124,19 @@ async function login(browser: Browser, sb: FakeSupabase, name: string) {
   const page = await context.newPage();
   await page.goto(sb.url);
   await page.getByRole('button', { name: /Cadastre-se/ }).waitFor();
-  if(name==='mestre') { await previewShot(page,'entrada');await help(page,'Entrada'); }
+  if (name === 'mestre') {
+    await page.locator('.imprint .seal[aria-hidden="true"]').waitFor();
+    expect(await page.locator('.signature').textContent()).toBe('Mesa LOTM');
+    const icon = await page.locator('link[rel="icon"]').evaluate(async (link) => {
+      const img = new Image(16, 16);
+      img.src = (link as HTMLLinkElement).href;
+      await img.decode();
+      return new URL(img.src).origin === location.origin && img.naturalWidth > 0;
+    });
+    expect(icon).toBe(true);
+    await previewShot(page, 'entrada');
+    await help(page, 'Entrada');
+  }
   await page.getByRole('button', { name: /Cadastre-se/ }).click();
   await page.getByLabel('Nome de exibição').fill(name);
   await page.getByLabel('E-mail').fill(email);
@@ -286,6 +298,10 @@ async function runRoom(factions:boolean) {
     await player.getByRole('button', { name: 'Entrar', exact: true }).click();
     await player.getByText('ao vivo').waitFor();
     expect(player.url()).toBe(master.url());
+    for (const page of [master, player]) {
+      await page.getByRole('link', { name: 'Voltar às campanhas' }).waitFor();
+      expect(await page.locator('.pill[role="status"]').textContent()).toContain('ao vivo');
+    }
     const roomUrl=player.url().replace(/\/cena$/,'');
     await help(player,'Cena');
     await player.goto(roomUrl+'/acervo/guia/prompt');
@@ -465,6 +481,7 @@ async function runRoom(factions:boolean) {
     await master.getByLabel('Pressão de 0').fill('2');
     await press(master, 'Atualizar pressão');
     await player.getByText(/O turno fecha · 2/).waitFor();
+    expect(await player.locator('.instrument progress').getAttribute('aria-label')).toBe('Pressão');
     const owner = master.getByLabel(ownerLabel);
     await section(master,'Painel do mestre');
     await press(master,'Personagem');

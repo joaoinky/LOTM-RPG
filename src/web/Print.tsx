@@ -73,7 +73,7 @@ export function Emblem({ name }: { name: keyof typeof emblems }) {
       aria-hidden="true"
     >
       <path d={emblems[name]} />
-      <path stroke="none" fill="var(--danger)" d="M71 3q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z" />
+      <path stroke="none" fill="var(--metal)" d="M71 3q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z" />
     </svg>
   );
 }
@@ -133,7 +133,7 @@ export function Ledger() {
         {Array.from({ length: 13 }, (_, i) => (
           <path key={i} opacity=".62" d={'M50 ' + (48 + i * 6) + 'q30-5 67 9m24-1q36-15 69-9'} />
         ))}
-        <path d="M67 131v24l6-6 5 8 2-26" fill="var(--danger)" stroke="none" />
+        <path d="M67 131v24l6-6 5 8 2-26" fill="var(--wax)" stroke="none" />
         <path
           d="M58 55q22-3 37 1m-36 5q25-3 51 5m46 10q17-9 32-9m-32 15q25-9 46-9m-46 15q19-6 30-6"
           strokeWidth="2.6"
@@ -158,7 +158,7 @@ export function Ledger() {
           d="M239 155v-32l10-8-2-8h28l-2 8 10 8v32ZM250 114h22m-29 11h35m-35 24h35M250 125v24m22 0v-24"
           fill="var(--panel)"
         />
-        <path d="m261 131 5 6-5 6-5-6Z" fill="var(--danger)" />
+        <path d="m261 131 5 6-5 6-5-6Z" fill="var(--metal)" />
       </g>
     </svg>
   );

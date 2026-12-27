@@ -24,7 +24,7 @@ O tamanho e a forma devem dizer quem está falando. O título situa. A pergunta 
 
 | Função no código | Corpo de referência em px¹ | Uso |
 | --- | --- | --- |
-| `--brand` | 24–30 | Assinatura junto ao selo. Na entrada, 30–42. |
+| `--brand` | 24–30 | Assinatura junto ao lampião. Na entrada, 30–42. |
 | `--opening` | 34–52 | Local da cena. O título extenso ganha mais entrelinha e corpo de 26–32. |
 | `--heading` | 30–44 | Abertura de seção. Em telas compactas, o nome do capítulo cabe a partir de 26. |
 | `--decision` | 26–34 | Pergunta a resolver, peso 590. Acima de 160 caracteres, usar a escala narrativa com esse peso. |
@@ -39,19 +39,35 @@ O tamanho e a forma devem dizer quem está falando. O título situa. A pergunta 
 
 **Leitura rápida.** Deixe “PV 10/10”, atributos e sanidade na família de operação, com algarismos alinhados e tabulares. Uma legenda deve ficar próxima do que identifica. No dossiê, numere as provas e preserve a caixa original do nome da fonte. O livro de Fatos separa ordem, autoria e relato. No manual, a ênfase do autor destaca o nome dos controles. O texto copiável do prompt é integral.
 
-**Assinatura.** Mantenha símbolo e nome separados. Em `Imprint`, a palavra Mesa em itálico de latão abre um bloco de quatro capitais em marfim. Os pares LO, OT e TM têm ajustes locais de avanço. O nome permanece selecionável. Títulos de campanha variam em extensão e usam o kerning da própria fonte, sem ajustes manuais por nome.
+**Assinatura.** Mantenha símbolo e nome separados. Em `Imprint`, o nome inteiro usa marfim. A palavra Mesa em itálico dá passagem às quatro capitais em romano. Os pares LO, OT e TM têm ajustes locais de avanço. O nome permanece selecionável. Títulos de campanha variam em extensão e usam o kerning da própria fonte, sem ajustes manuais por nome.
 
 ## Aplicação à Mesa LOTM
 
 O tema está em `identity.css`. Newsreader dá voz às aberturas, passagens e documentos. Source Sans 3 conserva a leitura dos formulários. Ambas são locais. As cenas combinam carvão e papel com pequenos sinais de luz. A composição usa espaços e cortes de gravura inspirados na imprensa vitoriana. As referências de Morris e Beardsley motivam o uso de silhueta e negativo. O ritmo de leitura de Pentiment e Sunless Sea inspira o espaço dedicado à decisão. A arte é original. [Origem dos arquivos](docs/VISUAL.md).
 
+### Lampião de Tingen
+
+A estrela no vidro do lampião faz a ligação entre a rua da entrada e a mesa de investigação. O desenho em `Identity.tsx` usa uma única tinta. Conserve a distância entre a estrela e a armação, os arcos laterais e as duas aberturas horizontais. O relevo vem do recorte do fundo. Não use contorno, brilho ou sombra.
+
+Na entrada, o símbolo ocupa 64 px ou 48 px no telefone. No cabeçalho, use 52 px ou 40 px. Quando faltar espaço, conserve a silhueta e o texto “Campanhas” no link de retorno. A assinatura por extenso permanece na entrada. Em Campanhas, a linha “Arquivo de Tingen” pode sair para acomodar o guia. No modo de cores forçadas, o lampião segue a tinta do sistema. Na aba do navegador, use `public/lampiao.svg`, com moldura alargada e sem arcos laterais. Confira a versão de 16 px em fundo claro e escuro.
+
+### Tinta, papel e sinalização
+
 | Papel | Token | Valor |
 | --- | --- | --- |
-| Fundo e superfície | bg, panel | #11171C, #1C252B |
-| Leitura e apoio | text, muted | #F0E9DF, #BAC0BD |
-| Próxima ação e tinta no botão | accent, ink | #DBB682, #181714 |
-| Conectado e risco | ok, danger | #97C0B5, #E38177 |
-| Borda do controle e foco | edge, focus | #858884, #FFCB7F |
+| Carvão de fundo e painel | bg, panel | #151819, #202424 |
+| Campos e superfície secundária | input, subtle | #101313, #2A2C2B |
+| Leitura e apoio | text, muted | #F0E9DF, #C7BFB2 |
+| Próxima ação e tinta no botão | accent, ink | #D5BD96, #181714 |
+| Sinal do lampião e marfim claro | metal, ivory | #DFC291, #FFF5E5 |
+| Aviso funcional e cera de ilustração | alert, wax | #E7A98D, #B8775D |
+| Borda de controle e foco | edge, focus | #8E8A80, #FFDA97 |
+| Foco sobre capa de papel | focus local | #563E2A |
+
+- **Ficção.** Indique “Em risco” com triângulo e peso forte. O risco faz parte da decisão. Nos relatos e fichas, mostre autoria, presença e condição com posição, peso e rótulos. Use a cor do texto ou a de apoio. Reserve o latão para a marca, indicadores, navegação e ações.
+- **Conexão.** “Ao vivo” vem com losango preenchido. A inicialização usa losango vazado. Reconexão, revogação e desconexão usam quadrado vazado e descrevem o estado por escrito.
+- **Atenção.** Use o cobre em mensagens de erro, bordas de atenção e no ponteiro ou barra quando a pressão chegar ao máximo. Preserve o rótulo de pressão e a fração. A cor de cera fica restrita à ilustração. O foco muda para tinta escura em capas claras.
+- **Revisão.** Verifique se a ação atual ainda aparece em escala de cinza. Confira o foco da capa, o estado de conexão, as fichas dos dois papéis, um fato assinado, a pressão no Dossiê e o Guia básico em 320 px.
 
 | Área | Marca | Princípio de composição |
 | --- | --- | --- |
