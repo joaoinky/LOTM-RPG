@@ -12,5 +12,15 @@ export function Seal() {
 }
 
 export function Imprint() {
-  return <div className="imprint"><Seal/><div>Mesa LOTM<small>Arquivo de Tingen</small></div></div>;
+  return (
+    <div className="imprint">
+      <Seal />
+      <div>
+        <span className="signature">
+          <i>Mesa</i> L<span>O</span>T<span>M</span>
+        </span>
+        <small>Arquivo de Tingen</small>
+      </div>
+    </div>
+  );
 }

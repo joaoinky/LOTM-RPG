@@ -174,6 +174,20 @@ async function ensureLayout(page:Page,widths:number[]){
   }
 }
 
+async function checkTextSpacing(page: Page) {
+  const viewport = page.viewportSize();
+  const sheet = await page.addStyleTag({
+    content: `* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important }
+      p { margin-bottom: 2em !important }`,
+  });
+  try {
+    await ensureLayout(page, [320, 768, 1440]);
+  } finally {
+    await sheet.evaluate((el) => el.remove());
+    if (viewport) await page.setViewportSize(viewport);
+  }
+}
+
 async function send(page: Page, field: string, text: string) {
   const input = page.getByPlaceholder(field);
   await input.fill(text);
@@ -283,12 +297,16 @@ async function runRoom(factions:boolean) {
     await master.locator('.help-link').click();
     await master.getByRole('link',{name:'Manual do mestre'}).click();
     await master.getByLabel('Capítulo').waitFor();
+    await master.getByLabel('Capítulo').selectOption({label:'A poção e a escolha'});
+    await master.locator('.reference .prose h3').filter({hasText:'Ao beber a próxima poção'}).waitFor();
+    await checkTextSpacing(master);
     await master.getByLabel('Capítulo').selectOption({label:'Formação e compromissos'});
     await master.getByText(/perícia reconstrói/i).waitFor();
     await master.locator('.quick .return').click();
     await master.getByRole('link',{name:'Prompt portátil'}).click();
     await master.getByRole('button',{name:'Copiar prompt'}).click();
     const copied=await master.evaluate(()=>navigator.clipboard.readText());
+    expect(copied).toBe(await master.getByLabel('Texto do prompt').inputValue());
     expect(copied).toContain('Conduzir a primeira investigação');
     expect(copied).not.toContain(code);
     expect(copied).toContain('roteiro privado');
@@ -463,6 +481,18 @@ async function runRoom(factions:boolean) {
     await player.getByText('Elias Morel').waitFor();
     await player.locator('.attrs').getByText('Corpo 2').waitFor();
     await player.evaluate(()=>document.fonts.ready.then(()=>true));
+    const figures = await player.locator('.attrs b').first().evaluate((el) => {
+      const span = document.createElement('span');
+      span.style.display = 'inline-block';
+      el.appendChild(span);
+      const advances = Array.from('0123456789', (digit) => {
+        span.textContent = digit;
+        return span.getBoundingClientRect().width;
+      });
+      span.remove();
+      return new Set(advances).size;
+    });
+    expect(figures).toBe(1);
     const sanity=player.locator('.stat > span').filter({hasText:'Sanidade'});
     expect(await sanity.evaluate(el=>el.clientHeight<=Math.ceil(parseFloat(getComputedStyle(el).lineHeight))&&el.scrollWidth<=el.clientWidth)).toBe(true);
     const chapterTops=await player.locator('.chapters a').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().top));
@@ -852,12 +882,13 @@ async function runRoom(factions:boolean) {
     await desk.selectOption('Roteiro');
     await master.locator('.planning summary').first().click();
     const long=(prefix:string,n=600)=>prefix+' O funcionário confere os bilhetes e procura a assinatura correta.'.repeat(12).slice(0,n-prefix.length-1)+'!';
-    const fields=[long('Local',140),long('Situação'),long('Sabemos'),long('Decisão'),long('Risco'),long('Próximo')];
+    const fields=[long('Local',140),long('“Às 00h13, ouvi o apito.” Situação'),long('Sabemos'),long('Decisão'),long('Risco'),long('Próximo')];
     for(const [i,key] of ['place','situation','known','decision','risk','next'].entries())
       await master.locator('.planning [name='+key+']').fill(fields[i]);
     await press(master,'Guardar roteiro privado');
     const saved=master.locator('.planning>div>.dispatch').filter({hasText:'Prévia salva'});
     await saved.getByText(fields[0]).waitFor();
+    expect(await saved.locator('.prose i').innerText()).toBe('“Às 00h13, ouvi o apito.”');
     const reviewed=await saved.innerText();
     for(const value of fields)expect(reviewed).toContain(value);
     expect(reviewed).not.toContain(secret);
@@ -870,11 +901,13 @@ async function runRoom(factions:boolean) {
       for(const images of [true,false]){
         if(!images){
           await page.route('**/gravuras/**',route=>route.abort());
+          await page.route('**/tipos/**',route=>route.abort());
           await page.reload();
           await page.getByText('ao vivo').waitFor();
           await page.locator('.story img[hidden]').waitFor({state:'attached'});
         }else await page.locator('.story img').evaluate(img=>(img as HTMLImageElement).decode());
         await ensureLayout(page,[320,390,768,1440]);
+        await checkTextSpacing(page);
         if(page===player) {
           await previewShot(page,images?'extremos':'sem-gravuras',320);
           await page.setViewportSize({width:320,height:680});
@@ -882,6 +915,7 @@ async function runRoom(factions:boolean) {
           await page.keyboard.press('Enter');
           await page.locator('.decision:focus').waitFor();
         }
+        expect(await page.locator('.story .prose i').innerText()).toBe('“Às 00h13, ouvi o apito.”');
         const text=await page.locator('.scene').innerText();
         for(const value of fields)expect(text).toContain(value);
         const decision=page.locator('.decision > h3,.decision > .stakes');
@@ -896,9 +930,12 @@ async function runRoom(factions:boolean) {
     await section(player,'Fichas');
     await selector.selectOption({label:npc});
     await ensureLayout(player,[320,1440]);
+    await checkTextSpacing(player);
     await section(player,'Fatos');
     const note='Observação '+ 'A'.repeat(3989);
     await send(player,'Nova pista',note);
+    await checkTextSpacing(player);
+    expect(await player.locator('.log .prose').last().textContent()).toBe(note);
     await ensureLayout(player,[320,1440]);
     expect(leaked).toBe(false);
   } finally {

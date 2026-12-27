@@ -209,13 +209,26 @@ function Reference({ campaignId, kind }: { campaignId: string; kind: 'manual' | 
                 ))}
               </select>
             </label>
-            {chapters[part]
-              ?.split('\n')
-              .filter((l) => l && !l.startsWith('<!--'))
-              .slice(1)
-              .map((line, i) => (
-                <p key={i}>{line.replace(/\*\*|^#+ /g, '')}</p>
-              ))}
+            <div className="prose">
+              {chapters[part]
+                ?.split('\n')
+                .filter((l) => l && !l.startsWith('<!--'))
+                .slice(1)
+                .map((line, i) => {
+                  if (line.startsWith('### ')) return <h3 key={i}>{line.slice(4)}</h3>;
+                  if (line.startsWith('#### ')) return <h4 key={i}>{line.slice(5)}</h4>;
+                  return (
+                    <p key={i}>
+                      {line.split(/(\*\*.+?\*\*|\[[^\]]+\]\(https:\/\/[^)]+\))/).map((part, j) => {
+                        if (part.startsWith('**')) return <strong key={j}>{part.slice(2, -2)}</strong>;
+                        const link = /^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/.exec(part);
+                        if (link) return <a key={j} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a>;
+                        return part;
+                      })}
+                    </p>
+                  );
+                })}
+            </div>
           </>
         ))}
       <p role="status">{status}</p>

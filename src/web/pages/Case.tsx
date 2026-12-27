@@ -1,3 +1,4 @@
+import { Prose } from '../Prose';
 import {Plate, Icon} from '../Print';
 import { useState, type ReactNode } from 'react';
 import rules from '../../shared/rules.json';
@@ -105,7 +106,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
             <article className="dispatch" key={c.id}>
               <small><span aria-hidden="true">Nº {String(i+1).padStart(2,"0")} · </span>{c.origin}</small>
               <h4>{c.title}</h4>
-              {c.body}
+              <Prose text={c.body} />
             </article>
           ))}
         </div>
@@ -132,7 +133,7 @@ export function CaseFile({ state: s, master, act }: { state: SessionState; maste
               <article key={d.id} className="dispatch">
                 <small>{d.origin}</small>
                 <h4>{d.title}</h4>
-                <p>{d.body}</p>
+                <Prose text={d.body} />
                 <details><summary>Editar pista privada</summary>
                   <Entry key={JSON.stringify(d)} reset={false} label="Salvar revisão" submit={r=>act({kind:'clue.edit',id:d.id,previous:d.body,title:r('title'),origin:r('origin'),body:r('body')})}>
                     <Field name="title" label="Novo título" value={d.title}/>

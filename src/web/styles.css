@@ -14,7 +14,21 @@
   --reading: 1184px;
   --hit: 44px;
   --gap: clamp(var(--md), 2.4vw, var(--xl));
-  --heading: clamp(2rem, 3.6vw, 3rem);
+  /* Funções de leitura. As famílias e cores são definidas pelo tema. */
+  --brand: clamp(1.5rem, 1.125rem + 0.8vw, 1.875rem);
+  --opening: clamp(2.125rem, 1.78rem + 1.65vw, 3.25rem);
+  --heading: clamp(1.875rem, 1.5rem + 1.45vw, 2.75rem);
+  --decision: clamp(1.625rem, 1.43rem + 0.8vw, 2.125rem);
+  --chapter: clamp(1.5rem, 1.36rem + 0.5vw, 1.8125rem);
+  --section: clamp(1.375rem, 1.26rem + 0.48vw, 1.625rem);
+  --narrative: clamp(1.25rem, 1.18rem + 0.21vw, 1.375rem);
+  --copy: 1.0625rem;
+  --control: 1rem;
+  --metadata: 0.9375rem;
+  --rubric: 0.8125rem;
+  --reading-line: 1.53;
+  --label-weight: 610;
+  --primary-weight: 700;
 }
 *,
 *::before,
@@ -31,9 +45,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 1.0625rem/1.48 var(--sans);
-  font-variant-numeric: tabular-nums;
+  font: 420 var(--copy)/1.48 var(--sans);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: proportional-nums;
   overflow-wrap: anywhere;
+  caret-color: var(--focus);
 }
 h1,
 h2,
@@ -54,27 +73,47 @@ h3,
 h4,
 .imprint {
   font-family: var(--serif);
-  font-weight: 510;
-  letter-spacing: -0.025em;
-  line-height: 1.14;
+  font-weight: 550;
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.012em;
+  line-height: 1.18;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--heading);
+  letter-spacing: -0.023em;
 }
 h2 {
-  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-size: var(--chapter);
 }
 h3 {
-  font-size: 1.375rem;
+  font-size: var(--section);
 }
 h4 {
-  font-size: 1.2rem;
+  font-size: 1.3125rem;
 }
 p,
 blockquote {
   max-width: var(--measure);
   white-space: pre-line;
+}
+.prose {
+  font: 430 var(--narrative)/var(--reading-line) var(--serif);
+  font-variant-numeric: proportional-nums;
+  text-wrap: pretty;
+  max-width: 56ch;
+}
+.prose p + p {
+  margin-top: 0.68em;
+}
+.prose i,
+.inv em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 460;
+}
+.inv em {
+  font-size: 1.125rem;
 }
 b,
 strong {
@@ -154,9 +193,8 @@ select,
 textarea,
 button,
 .primary {
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1.35;
+  font: var(--control)/1.35 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
   border-radius: 4px;
   border: 1px solid var(--edge);
   min-height: var(--hit);
@@ -214,7 +252,7 @@ button,
   color: var(--ink);
   border-color: transparent;
   text-decoration: none;
-  font-weight: 680;
+  font-weight: var(--primary-weight);
 }
 button:enabled:hover,
 .primary:hover {
@@ -236,6 +274,7 @@ button.small,
 .switch button,
 .desk button {
   background: transparent;
+  font-weight: var(--label-weight);
   color: var(--text);
   border: 1px solid var(--edge);
 }
@@ -254,7 +293,7 @@ small,
 .guide,
 .meta {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--metadata);
 }
 small {
   display: block;
@@ -341,6 +380,7 @@ details[open] > * + *,
 .desk [aria-pressed='true'] {
   color: var(--accent);
   background: var(--panel);
+  font-weight: var(--primary-weight);
   border-bottom-color: currentColor;
 }
 .grid2,

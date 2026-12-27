@@ -1,7 +1,14 @@
 @font-face {
-  font-family: Fraunces;
-  src: url('/tipos/fraunces-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: Newsreader;
+  src: url('/tipos/newsreader-opsz-wght.woff2') format('woff2');
+  font-weight: 400 650;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('/tipos/newsreader-italic-opsz.woff2') format('woff2');
+  font-weight: 460;
+  font-style: italic;
   font-display: swap;
 }
 @font-face {
@@ -26,17 +33,35 @@
   --ok: #97c0b5;
   --danger: #e38177;
   --focus: #ffcb7f;
-  --serif: Fraunces, Georgia, serif;
+  --serif: Newsreader, Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', system-ui, sans-serif;
 }
 .imprint {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 1.4rem;
+  font-size: var(--brand);
   color: var(--text);
-  font-weight: 590;
-  line-height: 1.12;
+  font-weight: 570;
+  line-height: 1.08;
+}
+/* Assinatura em texto vivo. A curva do O entra sob o braço do T. */
+.signature {
+  display: block;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+}
+.signature i {
+  letter-spacing: -0.032em;
+  font-size: 1.09em;
+  font-weight: 460;
+  color: var(--accent);
+}
+.signature span:first-of-type {
+  margin-inline: -0.074em -0.095em;
+}
+.signature span:last-child {
+  margin-left: -0.035em;
 }
 .imprint small,
 figcaption,
@@ -47,13 +72,12 @@ figcaption,
 .profile small,
 .paper small:not(.muted) {
   color: var(--accent);
-  font: 650 0.8125rem/1.35 var(--sans);
+  font: 660 var(--rubric)/1.4 var(--sans);
   text-transform: uppercase;
-  letter-spacing: 0.105em;
+  letter-spacing: 0.085em;
 }
 .imprint small {
-  font-size: 0.72rem;
-  letter-spacing: 0.125em;
+  letter-spacing: 0.115em;
   margin-top: 4px;
 }
 .seal {
@@ -119,7 +143,7 @@ figcaption::after {
   flex: 1;
 }
 .entrance .imprint {
-  font-size: 1.75rem;
+  font-size: clamp(1.875rem, 1.375rem + 1.45vw, 2.625rem);
   margin-bottom: var(--xl);
 }
 .entrance .auth {
@@ -180,7 +204,9 @@ figcaption::after {
 .cover a {
   flex: 1;
   color: inherit;
-  font: 540 1.5rem/1.2 var(--serif);
+  font: 550 var(--chapter)/1.16 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -0.014em;
   text-decoration: none;
 }
 .cover a::after {
@@ -221,10 +247,11 @@ figcaption::after {
 .quick li h2 {
   display: inline;
   vertical-align: middle;
-  font-size: 1.48rem;
+  font-size: var(--section);
 }
 .quick li small {
   display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
   margin-right: var(--md);
   color: var(--accent);
   font-weight: 650;
@@ -242,8 +269,31 @@ figcaption::after {
   color: var(--muted);
 }
 .reference {
-  max-width: var(--measure);
+  max-width: 42rem;
   margin: var(--xl) auto;
+}
+.reference .prose {
+  max-width: none;
+  padding-top: var(--md);
+  border-top: 3px double var(--edge);
+}
+.reference .prose :is(h3, h4) {
+  margin: 1.3em 0 0.48em;
+  color: var(--accent);
+}
+.reference .prose > :first-child {
+  margin-top: 0;
+}
+.reference .prose strong {
+  font-weight: 620;
+}
+.reference .prose a {
+  display: inline;
+  min-height: auto;
+  font-weight: 520;
+}
+.reference textarea {
+  line-height: 1.55;
 }
 @media (max-width: 900px) {
   .entrance,
@@ -270,7 +320,6 @@ figcaption::after {
     display: none;
   }
   .entrance .imprint {
-    font-size: 1.25rem;
     margin-bottom: var(--md);
   }
   .entrance .auth {
@@ -283,7 +332,7 @@ figcaption::after {
     width: 40px;
   }
   .sky .imprint {
-    font-size: 1.125rem;
+    font-size: 1.5rem;
     gap: 4px;
   }
   .sky .bar {
@@ -294,7 +343,7 @@ figcaption::after {
     padding: var(--sm);
   }
   .cover a {
-    font-size: 1.25rem;
+    font-size: var(--section);
   }
   .quick > header {
     padding-block: var(--md);

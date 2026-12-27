@@ -1,3 +1,4 @@
+import { Prose } from '../Prose';
 import { useState } from 'react';
 import { Workshop, Routes } from './Workshop';
 import type { Plan, SessionState } from '../../shared/state';
@@ -8,7 +9,7 @@ export function PublicScene({ scene: c }: { scene: Plan['scene'] }) {
   return (
     <article>
       <h2>{c.place}</h2>
-      <p>{c.situation}</p>
+      <Prose text={c.situation} scene />
       <p>
         <strong>Sabemos que </strong>
         {c.known}

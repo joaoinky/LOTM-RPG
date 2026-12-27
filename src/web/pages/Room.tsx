@@ -1,3 +1,4 @@
+import { Prose } from '../Prose';
 import { Allocation, Development } from './Attributes';
 import { initial, validInitial } from '../../shared/human';
 import { RecapCard } from './Workshop';
@@ -286,11 +287,11 @@ export function RoomPage({
                     </button>
                   )}
                   {scene ? (
-                    <p>{scene.situation}</p>
+                    <Prose text={scene.situation} scene />
                   ) : latest ? (
                     <blockquote>
                       <small>Último fato · {nameOf(latest.authorId)}</small>
-                      {latest.body}
+                      <Prose text={latest.body} />
                     </blockquote>
                   ) : (
                     <p>
@@ -444,7 +445,7 @@ export function RoomPage({
                       <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                       <div>
                         <b>{nameOf(l.authorId)}</b>
-                        <p>{l.body}</p>
+                        <Prose text={l.body} />
                       </div>
                     </li>
                   ))}
